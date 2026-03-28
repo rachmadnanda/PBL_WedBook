@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Str;
+
+class Event extends Model
+{
+    protected $fillable = [
+        'user_id', 'title', 'slug', 'event_date', 'event_time',
+        'venue_name', 'venue_address', 'google_maps_link', 'cover_image', 'status'
+    ];
+
+    protected $casts = [
+        'event_date' => 'date',
+        'event_time' => 'datetime',
+    ];
+
+    protected static function boot()
+    {
+        parent::boot();
+        static::creating(function ($event) {
+            $event->slug = Str::slug($event->title . '-' . Str::random(5));
+        });
+    }
+
+    public function user(): BelongsTo
+    {
+        return $this->belongsTo(User::class);
+    }
+
+    public function guests(): HasMany
+    {
+        return $this->hasMany(Guest::class);
+    }
+}

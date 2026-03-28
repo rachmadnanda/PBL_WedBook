@@ -1,0 +1,52 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Event;
+use App\Models\Guest;
+use Illuminate\Support\Facades\Auth;
+
+class DashboardController extends Controller
+{
+    public function index()
+    {
+        $user = Auth::user();
+        
+        // Total events milik user
+        $totalEvents = Event::where('user_id', $user->id)->count();
+        
+        // Total guests dari semua events user
+        $totalGuests = Guest::whereHas('event', function($query) use ($user) {
+            $query->where('user_id', $user->id);
+        })->count();
+        
+        // Total check-in
+        $totalCheckIns = Guest::whereHas('event', function($query) use ($user) {
+            $query->where('user_id', $user->id);
+        })->where('check_in_status', true)->count();
+        
+        // Total souvenir diambil
+        $totalSouvenirs = Guest::whereHas('event', function($query) use ($user) {
+            $query->where('user_id', $user->id);
+        })->where('souvenir_taken', true)->count();
+        
+        // Recent events
+        $recentEvents = Event::where('user_id', $user->id)
+            ->latest()
+            ->take(5)
+            ->get();
+        
+        // Recent guests
+        $recentGuests = Guest::whereHas('event', function($query) use ($user) {
+            $query->where('user_id', $user->id);
+        })
+        ->latest()
+        ->take(10)
+        ->get();
+        
+        return view('dashboard', compact(
+            'totalEvents', 'totalGuests', 'totalCheckIns', 
+            'totalSouvenirs', 'recentEvents', 'recentGuests'
+        ));
+    }
+}
