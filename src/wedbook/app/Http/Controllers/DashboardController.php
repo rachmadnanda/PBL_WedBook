@@ -11,31 +11,36 @@ class DashboardController extends Controller
     public function index()
     {
         $user = Auth::user();
-        
+
+        // Redirect scanner to scanner interface
+        if ($user->role === 'scanner') {
+            return redirect()->route('scanner.index');
+        }
+
         // Total events milik user
         $totalEvents = Event::where('user_id', $user->id)->count();
-        
+
         // Total guests dari semua events user
         $totalGuests = Guest::whereHas('event', function($query) use ($user) {
             $query->where('user_id', $user->id);
         })->count();
-        
+
         // Total check-in
         $totalCheckIns = Guest::whereHas('event', function($query) use ($user) {
             $query->where('user_id', $user->id);
         })->where('check_in_status', true)->count();
-        
+
         // Total souvenir diambil
         $totalSouvenirs = Guest::whereHas('event', function($query) use ($user) {
             $query->where('user_id', $user->id);
         })->where('souvenir_taken', true)->count();
-        
+
         // Recent events
         $recentEvents = Event::where('user_id', $user->id)
             ->latest()
             ->take(5)
             ->get();
-        
+
         // Recent guests
         $recentGuests = Guest::whereHas('event', function($query) use ($user) {
             $query->where('user_id', $user->id);
@@ -43,9 +48,9 @@ class DashboardController extends Controller
         ->latest()
         ->take(10)
         ->get();
-        
+
         return view('dashboard', compact(
-            'totalEvents', 'totalGuests', 'totalCheckIns', 
+            'totalEvents', 'totalGuests', 'totalCheckIns',
             'totalSouvenirs', 'recentEvents', 'recentGuests'
         ));
     }

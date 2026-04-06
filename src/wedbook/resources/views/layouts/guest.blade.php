@@ -4,37 +4,71 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>WedBook - @yield('title', 'Login')</title>
-    
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
-    <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-    
+
+    <!-- Premium Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
     <style>
-        body {
-            font-family: 'Inter', sans-serif;
+        * {
+            font-family: 'Poppins', sans-serif;
         }
+
+        body {
+            background: linear-gradient(135deg, #f5f0e8 0%, #e8e0d5 100%);
+        }
+
         .font-serif {
             font-family: 'Playfair Display', serif;
         }
+
+        .font-outfit {
+            font-family: 'Outfit', sans-serif;
+        }
+
+        .login-card {
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.08);
+            backdrop-filter: blur(10px);
+        }
+
+        .login-input {
+            border: 1px solid #e8e0d5;
+            transition: all 0.3s ease;
+        }
+
+        .login-input:focus {
+            border-color: #d4b88c;
+            box-shadow: 0 0 0 3px rgba(212, 184, 140, 0.1);
+        }
+
+        .login-button {
+            background: linear-gradient(135deg, #d4b88c 0%, #c4a26a 100%);
+            transition: all 0.3s ease;
+        }
+
+        .login-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(212, 184, 140, 0.3);
+        }
     </style>
 </head>
-<body class="bg-gradient-to-r from-[#f5f0e8] to-[#e8e0d5]">
+<body>
     <div class="min-h-screen flex items-center justify-center p-4">
-        <div class="max-w-md w-full bg-white rounded-2xl shadow-2xl p-8">
-            <!-- Logo -->
-            <div class="text-center mb-8">
-                <div class="w-16 h-16 bg-gradient-to-br from-[#d4b88c] to-[#c4a26a] rounded-2xl flex items-center justify-center mx-auto mb-4">
-                    <i class="fas fa-ring text-white text-2xl"></i>
+        <div class="max-w-md w-full bg-white rounded-3xl login-card p-8 md:p-10">
+            <!-- Logo & Branding -->
+            <div class="text-center mb-10">
+                <div class="w-20 h-20 bg-gradient-to-br from-[#d4b88c] to-[#c4a26a] rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                    <i class="fas fa-ring text-white text-3xl"></i>
                 </div>
-                <h1 class="text-2xl font-serif font-bold text-[#3c2a1f]">WedBook</h1>
-                <p class="text-sm text-[#8b7355] mt-1">Guest Management System</p>
+                <h1 class="text-4xl font-serif font-bold text-[#3c2a1f] mb-2">WedBook</h1>
+                <p class="text-sm text-[#8b7355] font-light tracking-wide">Event Management & Guest Tracking</p>
             </div>
-            
+
             <!-- Content -->
             {{ $slot }}
         </div>

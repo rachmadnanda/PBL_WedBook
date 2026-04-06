@@ -136,6 +136,23 @@ class GuestController extends Controller
     }
 
     /**
+     * Display guest RSVP page by QR code token (PUBLIC)
+     */
+    public function showByQr($qrCode)
+    {
+        $guest = Guest::where('qr_code', $qrCode)->first();
+
+        if (!$guest) {
+            abort(404, 'Undangan tidak ditemukan');
+        }
+
+        $event = $guest->event;
+        $rsvp = $guest->rsvp()->first();
+
+        return view('guests.rsvp', compact('guest', 'event', 'rsvp'));
+    }
+
+    /**
      * Toggle check-in status for guest (for scanner page).
      */
     public function toggleCheckIn(Guest $guest)

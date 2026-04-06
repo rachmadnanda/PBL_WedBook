@@ -36,4 +36,14 @@ class Event extends Model
     {
         return $this->hasMany(Guest::class);
     }
+
+    public function eventScanners(): HasMany
+    {
+        return $this->hasMany(EventScanner::class);
+    }
+
+    public function scanners()
+    {
+        return $this->hasManyThrough(User::class, EventScanner::class, 'event_id', 'id', 'id', 'user_id');
+    }
 }
