@@ -5,6 +5,7 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\ScannerController;
+use App\Http\Controllers\InvitationTemplateController;
 
 Route::get('/', function () {
     return redirect('/dashboard');
@@ -19,8 +20,17 @@ Route::middleware(['auth'])->group(function () {
         Route::resource('events', EventController::class);
         Route::resource('guests', GuestController::class);
 
-        // Export routes
+        // Guest Import
+        Route::get('/guests/import/form', [GuestController::class, 'importForm'])->name('guests.import-form');
+        Route::post('/guests/import', [GuestController::class, 'import'])->name('guests.import');
+
+        // Export routes - Guests
+        Route::get('/guests/export/excel', [ExportController::class, 'allGuestsExcel'])->name('export.all-guests-excel');
+        Route::get('/guests/export/excel/{event}', [ExportController::class, 'guestsByEventExcel'])->name('export.guests-by-event-excel');
+
+        // Export routes - Events
         Route::get('/events/{event}/export/guest-list', [ExportController::class, 'guestListCsv'])->name('export.guest-list');
+        Route::get('/events/{event}/export/guest-list-excel', [ExportController::class, 'guestListExcel'])->name('export.guest-list-excel');
         Route::get('/events/{event}/export/checkin-report', [ExportController::class, 'checkInReportCsv'])->name('export.checkin-report');
         Route::get('/events/{event}/export/souvenir-report', [ExportController::class, 'souvenirReportCsv'])->name('export.souvenir-report');
         Route::get('/events/{event}/export/comprehensive', [ExportController::class, 'comprehensiveReportCsv'])->name('export.comprehensive');
@@ -33,6 +43,16 @@ Route::middleware(['auth'])->group(function () {
             }
             return view('dashboard.monitor', compact('event'));
         })->name('event.monitor');
+
+        // Invitation Templates
+        Route::prefix('events/{event}/templates')->group(function () {
+            Route::get('/', [InvitationTemplateController::class, 'index'])->name('invitation-templates.index');
+            Route::get('/create', [InvitationTemplateController::class, 'create'])->name('invitation-templates.create');
+            Route::post('/', [InvitationTemplateController::class, 'store'])->name('invitation-templates.store');
+            Route::get('/{template}/edit', [InvitationTemplateController::class, 'edit'])->name('invitation-templates.edit');
+            Route::put('/{template}', [InvitationTemplateController::class, 'update'])->name('invitation-templates.update');
+            Route::delete('/{template}', [InvitationTemplateController::class, 'destroy'])->name('invitation-templates.destroy');
+        });
     });
 
     // Scanner Interface (Scanner role)

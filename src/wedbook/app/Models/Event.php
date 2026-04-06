@@ -46,4 +46,18 @@ class Event extends Model
     {
         return $this->hasManyThrough(User::class, EventScanner::class, 'event_id', 'id', 'id', 'user_id');
     }
+
+    public function invitationTemplates(): HasMany
+    {
+        return $this->hasMany(InvitationTemplate::class);
+    }
+
+    public function activeTemplate()
+    {
+        try {
+            return $this->invitationTemplates()->first();
+        } catch (\Exception $e) {
+            return null;
+        }
+    }
 }

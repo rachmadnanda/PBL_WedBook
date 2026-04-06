@@ -29,7 +29,7 @@
                             {{ $event->event_date->format('d M Y') }}
                         </div>
                         @if($event->event_time)
-                            <div class="text-gray-600 mt-1">Pukul {{ \Illuminate\Support\Carbon::createFromFormat('H:i:s', $event->event_time)->format('H:i') }}</div>
+                            <div class="text-gray-600 mt-1">Pukul {{ \Carbon\Carbon::parse($event->event_time)->format('H:i') }}</div>
                         @endif
                     </div>
 

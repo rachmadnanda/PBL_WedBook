@@ -7,6 +7,7 @@ use App\Models\Guest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
+use Maatwebsite\Excel\Facades\Excel;
 
 class GuestController extends Controller
 {
@@ -186,5 +187,48 @@ class GuestController extends Controller
 
         $status = $guest->souvenir_taken ? 'taken' : 'returned';
         return back()->with('success', "Souvenir for {$guest->name} has been marked as {$status}.");
+    }
+
+    /**
+     * Show import form
+     */
+    public function importForm()
+    {
+        $events = Event::where('user_id', Auth::id())->get();
+        return view('guests.import', compact('events'));
+    }
+
+    /**
+     * Handle Excel import
+     */
+    public function import(Request $request)
+    {
+        $validated = $request->validate([
+            'file' => 'required|file|mimes:xlsx,xls,csv',
+            'event_id' => 'required|exists:events,id',
+        ]);
+
+        // Check if user owns the event
+        $event = Event::find($validated['event_id']);
+        if ($event->user_id !== Auth::id()) {
+            abort(403);
+        }
+
+        $file = $request->file('file');
+        $import = new \App\Imports\GuestImport($event);
+
+        Excel::import($import, $file);
+
+        $successfully = $import->successfullyImported;
+        $errors = $import->errors;
+
+        if (count($errors) > 0) {
+            return redirect()->route('guests.index', ['event_id' => $event->id])
+                ->with('success', "Imported {$successfully} guests successfully!")
+                ->with('errors', $errors);
+        }
+
+        return redirect()->route('guests.index', ['event_id' => $event->id])
+            ->with('success', "Successfully imported {$successfully} guests!");
     }
 }

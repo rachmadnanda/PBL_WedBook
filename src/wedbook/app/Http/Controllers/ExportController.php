@@ -6,6 +6,7 @@ use App\Models\Event;
 use App\Models\Guest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Maatwebsite\Excel\Facades\Excel;
 
 class ExportController extends Controller
 {
@@ -172,5 +173,39 @@ class ExportController extends Controller
 
             fclose($handle);
         }, $filename, ['Content-Type' => 'text/csv']);
+    }
+
+    /**
+     * Export guest list to Excel
+     */
+    public function guestListExcel($eventId)
+    {
+        $event = Event::findOrFail($eventId);
+        $this->authorize('view', $event);
+
+        $filename = "guest-list-{$event->slug}-" . now()->format('YmdHis') . ".xlsx";
+
+        return Excel::download(new \App\Exports\GuestExport($event), $filename);
+    }
+
+    /**
+     * Export all guests to Excel
+     */
+    public function allGuestsExcel()
+    {
+        $filename = "all-guests-" . now()->format('YmdHis') . ".xlsx";
+        return Excel::download(new \App\Exports\AllGuestsExport(), $filename);
+    }
+
+    /**
+     * Export guests by event to Excel
+     */
+    public function guestsByEventExcel($eventId)
+    {
+        $event = Event::findOrFail($eventId);
+        $this->authorize('view', $event);
+
+        $filename = "guests-{$event->slug}-" . now()->format('YmdHis') . ".xlsx";
+        return Excel::download(new \App\Exports\GuestExport($event), $filename);
     }
 }

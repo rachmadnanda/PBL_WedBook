@@ -1,130 +1,125 @@
 @extends('layouts.app')
 
-@section('title', 'Admin Dashboard')
+@section('title', 'Dashboard')
 
 @section('content')
-<!-- Header Section -->
-<div class="bg-gradient-to-r from-[#faf7f2] to-white rounded-3xl p-8 mb-10 border border-[#e8e0d5]" data-aos="fade-up">
-    <div class="flex justify-between items-start">
+<!-- Welcome Section -->
+<div class="mb-8">
+    <div class="flex items-center justify-between">
         <div>
-            <h1 class="text-5xl font-serif font-bold text-[#3c2a1f] mb-3">Welcome Back, {{ Auth::user()->name }}! 👋</h1>
-            <p class="text-lg text-[#8b7355] font-light">Here's what's happening with your events today.</p>
-        </div>
-        <div class="hidden md:block">
-            <div class="text-6xl opacity-10">📊</div>
+            <h1 class="text-4xl font-bold text-gray-900 dark:text-white">Welcome back, {{ Auth::user()->name }}! 👋</h1>
+            <p class="text-gray-600 dark:text-gray-400 mt-2">Here's an overview of your events and guests</p>
         </div>
     </div>
 </div>
 
-<!-- Main Stats Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
-    <!-- Total Events Card -->
-    <div class="bg-white rounded-3xl shadow-sm p-8 card-premium border border-[#e8e0d5] hover:border-[#d4b88c] transition-all" data-aos="fade-up" data-aos-delay="0">
-        <div class="flex items-center justify-between mb-6">
-            <div class="w-16 h-16 bg-gradient-to-br from-[#d4b88c] to-[#c4a26a] rounded-2xl flex items-center justify-center shadow-lg">
-                <i class="fas fa-calendar-alt text-white text-2xl"></i>
+<!-- Stats Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+    <!-- Total Events -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 card-premium">
+        <div class="flex items-center justify-between mb-4">
+            <div class="w-14 h-14 bg-gradient-to-br from-amber-100 to-amber-200 dark:from-amber-900/30 dark:to-amber-800/30 rounded-xl flex items-center justify-center">
+                <i class="fas fa-calendar-days text-2xl text-amber-700 dark:text-amber-400"></i>
             </div>
-            <span class="text-sm font-semibold bg-green-100 text-green-700 px-3 py-1 rounded-full">Active</span>
+            <span class="px-3 py-1 bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 text-xs font-semibold rounded-full">Active</span>
         </div>
-        <p class="text-[#8b7355] text-sm uppercase font-semibold tracking-wide mb-2">Total Events</p>
-        <p class="text-5xl font-bold text-[#3c2a1f] mb-4">{{ $totalEvents ?? 0 }}</p>
-        <div class="w-full bg-[#e8e0d5] rounded-full h-2">
-            <div class="bg-gradient-to-r from-[#d4b88c] to-[#c4a26a] h-2 rounded-full" style="width: {{ ($totalEvents ?? 0) > 0 ? min(100, ($totalEvents / 20) * 100) : 0 }}%"></div>
-        </div>
-    </div>
-
-    <!-- Total Guests Card -->
-    <div class="bg-white rounded-3xl shadow-sm p-8 card-premium border border-[#e8e0d5] hover:border-[#d4b88c] transition-all" data-aos="fade-up" data-aos-delay="100">
-        <div class="flex items-center justify-between mb-6">
-            <div class="w-16 h-16 bg-gradient-to-br from-blue-400 to-blue-600 rounded-2xl flex items-center justify-center shadow-lg">
-                <i class="fas fa-users text-white text-2xl"></i>
-            </div>
-            <span class="text-sm font-semibold bg-blue-100 text-blue-700 px-3 py-1 rounded-full">Total</span>
-        </div>
-        <p class="text-[#8b7355] text-sm uppercase font-semibold tracking-wide mb-2">Total Guests</p>
-        <p class="text-5xl font-bold text-[#3c2a1f] mb-4">{{ $totalGuests ?? 0 }}</p>
-        <div class="w-full bg-[#e8e0d5] rounded-full h-2">
-            <div class="bg-gradient-to-r from-blue-400 to-blue-600 h-2 rounded-full" style="width: {{ ($totalGuests ?? 0) > 0 ? min(100, ($totalGuests / 200) * 100) : 0 }}%"></div>
-        </div>
-    </div>
-
-    <!-- Checked In Card -->
-    <div class="bg-white rounded-3xl shadow-sm p-8 card-premium border border-[#e8e0d5] hover:border-green-400 transition-all" data-aos="fade-up" data-aos-delay="200">
-        <div class="flex items-center justify-between mb-6">
-            <div class="w-16 h-16 bg-gradient-to-br from-green-400 to-green-600 rounded-2xl flex items-center justify-center shadow-lg">
-                <i class="fas fa-check-circle text-white text-2xl"></i>
-            </div>
-            <span class="text-sm font-semibold bg-green-100 text-green-700 px-3 py-1 rounded-full">{{ ($totalGuests ?? 0) > 0 ? round((($totalCheckIns ?? 0) / ($totalGuests ?? 1)) * 100) : 0 }}%</span>
-        </div>
-        <p class="text-[#8b7355] text-sm uppercase font-semibold tracking-wide mb-2">Checked In</p>
-        <p class="text-5xl font-bold text-[#3c2a1f] mb-4">{{ $totalCheckIns ?? 0 }}</p>
-        <p class="text-sm text-green-600 font-medium">
-            <i class="fas fa-arrow-up mr-1"></i>
-            {{ ($totalGuests ?? 0) > 0 ? round((($totalCheckIns ?? 0) / ($totalGuests ?? 1)) * 100) : 0 }}% Attendance
+        <p class="text-gray-500 dark:text-gray-400 text-sm font-medium uppercase tracking-wide mb-1">Total Events</p>
+        <p class="text-3xl font-bold text-gray-900 dark:text-white">{{ $totalEvents ?? 0 }}</p>
+        <p class="text-xs text-amber-600 dark:text-amber-400 font-medium mt-3">
+            <i class="fas fa-calendar-plus mr-1"></i> Manage your events
         </p>
     </div>
 
-    <!-- Souvenirs Taken Card -->
-    <div class="bg-white rounded-3xl shadow-sm p-8 card-premium border border-[#e8e0d5] hover:border-amber-400 transition-all" data-aos="fade-up" data-aos-delay="300">
-        <div class="flex items-center justify-between mb-6">
-            <div class="w-16 h-16 bg-gradient-to-br from-amber-400 to-amber-600 rounded-2xl flex items-center justify-center shadow-lg">
-                <i class="fas fa-gift text-white text-2xl"></i>
+    <!-- Total Guests -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 card-premium">
+        <div class="flex items-center justify-between mb-4">
+            <div class="w-14 h-14 bg-gradient-to-br from-orange-100 to-orange-200 dark:from-orange-900/30 dark:to-orange-800/30 rounded-xl flex items-center justify-center">
+                <i class="fas fa-users text-2xl text-orange-700 dark:text-orange-400"></i>
             </div>
-            <span class="text-sm font-semibold bg-amber-100 text-amber-700 px-3 py-1 rounded-full">Distributed</span>
+            <span class="px-3 py-1 bg-orange-100 dark:bg-orange-900/30 text-orange-700 dark:text-orange-300 text-xs font-semibold rounded-full">Total</span>
         </div>
-        <p class="text-[#8b7355] text-sm uppercase font-semibold tracking-wide mb-2">Souvenirs Given</p>
-        <p class="text-5xl font-bold text-[#3c2a1f] mb-4">{{ $totalSouvenirs ?? 0 }}</p>
-        <p class="text-sm text-amber-600 font-medium">
-            <i class="fas fa-check mr-1"></i>
-            {{ ($totalGuests ?? 0) > 0 ? round((($totalSouvenirs ?? 0) / ($totalGuests ?? 1)) * 100) : 0 }}% Distributed
+        <p class="text-gray-500 dark:text-gray-400 text-sm font-medium uppercase tracking-wide mb-1">Total Guests</p>
+        <p class="text-3xl font-bold text-gray-900 dark:text-white">{{ $totalGuests ?? 0 }}</p>
+        <p class="text-xs text-orange-600 dark:text-orange-400 font-medium mt-3">
+            <i class="fas fa-users-line mr-1"></i> Across all events
+        </p>
+    </div>
+
+    <!-- Checked In -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 card-premium">
+        <div class="flex items-center justify-between mb-4">
+            <div class="w-14 h-14 bg-gradient-to-br from-green-100 to-green-200 dark:from-green-900/30 dark:to-green-800/30 rounded-xl flex items-center justify-center">
+                <i class="fas fa-check-circle text-2xl text-green-700 dark:text-green-400"></i>
+            </div>
+            <span class="px-3 py-1 bg-green-100 dark:bg-green-900/30 text-green-700 dark:text-green-300 text-xs font-semibold rounded-full">{{ ($totalGuests ?? 0) > 0 ? round((($totalCheckIns ?? 0) / ($totalGuests ?? 1)) * 100) : 0 }}%</span>
+        </div>
+        <p class="text-gray-500 dark:text-gray-400 text-sm font-medium uppercase tracking-wide mb-1">Checked In</p>
+        <p class="text-3xl font-bold text-gray-900 dark:text-white">{{ $totalCheckIns ?? 0 }}</p>
+        <p class="text-xs text-green-600 dark:text-green-400 font-medium mt-3">
+            <i class="fas fa-arrow-trend-up mr-1"></i> {{ ($totalGuests ?? 0) > 0 ? round((($totalCheckIns ?? 0) / ($totalGuests ?? 1)) * 100) : 0 }}% Attendance
+        </p>
+    </div>
+
+    <!-- Souvenirs -->
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 p-6 card-premium">
+        <div class="flex items-center justify-between mb-4">
+            <div class="w-14 h-14 bg-gradient-to-br from-rose-100 to-rose-200 dark:from-rose-900/30 dark:to-rose-800/30 rounded-xl flex items-center justify-center">
+                <i class="fas fa-gift text-2xl text-rose-700 dark:text-rose-400"></i>
+            </div>
+            <span class="px-3 py-1 bg-rose-100 dark:bg-rose-900/30 text-rose-700 dark:text-rose-300 text-xs font-semibold rounded-full">Distributed</span>
+        </div>
+        <p class="text-gray-500 dark:text-gray-400 text-sm font-medium uppercase tracking-wide mb-1">Souvenirs Given</p>
+        <p class="text-3xl font-bold text-gray-900 dark:text-white">{{ $totalSouvenirs ?? 0 }}</p>
+        <p class="text-xs text-rose-600 dark:text-rose-400 font-medium mt-3">
+            <i class="fas fa-package mr-1"></i> {{ ($totalGuests ?? 0) > 0 ? round((($totalSouvenirs ?? 0) / ($totalGuests ?? 1)) * 100) : 0 }}% Distributed
         </p>
     </div>
 </div>
 
 <!-- Recent Activity Section -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
     <!-- Recent Events -->
-    <div class="bg-white rounded-3xl shadow-sm border border-[#e8e0d5] overflow-hidden hover:shadow-lg transition-all" data-aos="fade-up" data-aos-delay="400">
-        <div class="px-8 py-6 border-b border-[#e8e0d5] flex justify-between items-center bg-gradient-to-r from-white to-[#fefaf5]">
-            <h2 class="font-serif font-bold text-2xl text-[#3c2a1f] flex items-center gap-3">
-                <i class="fas fa-calendar text-[#d4b88c] text-2xl"></i> Recent Events
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden card-premium">
+        <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-gray-50 to-white dark:from-gray-700/50 dark:to-gray-800 flex justify-between items-center">
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-3">
+                <i class="fas fa-calendar-days text-amber-600 dark:text-amber-400"></i> Recent Events
             </h2>
-            <a href="{{ route('events.index') }}" class="text-sm text-[#c4a26a] hover:text-[#d4b88c] font-semibold transition-all flex items-center gap-1">
+            <a href="{{ route('events.index') }}" class="text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 text-sm font-medium flex items-center gap-1 transition-all">
                 View All <i class="fas fa-arrow-right text-xs"></i>
             </a>
         </div>
-        <div class="divide-y divide-[#e8e0d5]">
+        <div class="divide-y divide-gray-200 dark:divide-gray-700">
             @forelse($recentEvents ?? [] as $event)
-            <div class="px-8 py-5 hover:bg-[#faf7f2] transition-all group cursor-pointer">
+            <div class="px-6 py-4 hover:bg-amber-50 dark:hover:bg-gray-700/50 transition-all group">
                 <div class="flex justify-between items-start mb-2">
                     <div>
-                        <p class="font-semibold text-lg text-[#3c2a1f] group-hover:text-[#d4b88c] transition">{{ $event->title }}</p>
-                        <div class="flex items-center gap-2 mt-2">
-                            <span class="inline-flex items-center gap-1 text-sm text-[#8b7355]">
-                                <i class="fas fa-users text-[#d4b88c]"></i>
-                                {{ $event->guests->count() }} guests
+                        <p class="font-semibold text-gray-900 dark:text-white group-hover:text-amber-600 dark:group-hover:text-amber-400 transition">{{ $event->title }}</p>
+                        <div class="flex items-center gap-4 mt-2 text-sm text-gray-600 dark:text-gray-400">
+                            <span class="flex items-center gap-1">
+                                <i class="fas fa-users text-amber-600 dark:text-amber-400"></i>
+                                {{ $event->guests->count() }} RSVP
                             </span>
-                            <span class="inline-flex items-center gap-1 text-sm text-[#8b7355]">
-                                <i class="fas fa-check-circle text-green-600"></i>
-                                {{ $event->guests->where('check_in_status', true)->count() }} checked in
+                            <span class="flex items-center gap-1">
+                                <i class="fas fa-check text-emerald-500 dark:text-emerald-400"></i>
+                                {{ $event->guests->where('check_in_status', true)->count() }} Checked
                             </span>
                         </div>
                     </div>
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold {{ $event->status == 'published' ? 'bg-green-100 text-green-700' : 'bg-gray-100 text-gray-600' }}">
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold {{ $event->status == 'published' ? 'bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300' : 'bg-gray-100 dark:bg-gray-700 text-gray-700 dark:text-gray-300' }}">
                         {{ ucfirst($event->status) }}
                     </span>
                 </div>
-                <div class="flex items-center gap-4 text-xs text-[#8b7355] mt-3 pt-3 border-t border-[#e8e0d5]">
-                    <span><i class="fas fa-calendar-alt mr-1"></i> {{ \Carbon\Carbon::parse($event->event_date)->format('d M Y') }}</span>
-                    <span><i class="fas fa-map-marker-alt mr-1"></i> {{ $event->venue_name }}</span>
+                <div class="flex items-center gap-4 text-xs text-gray-500 dark:text-gray-400 mt-3 pt-3 border-t border-gray-100 dark:border-gray-700">
+                    <span><i class="fas fa-calendar mr-1"></i> {{ \Carbon\Carbon::parse($event->event_date)->format('d M Y') }}</span>
+                    <span><i class="fas fa-map-pin mr-1"></i> {{ $event->venue_name }}</span>
                 </div>
             </div>
             @empty
-            <div class="px-8 py-16 text-center text-[#8b7355]">
-                <i class="fas fa-calendar-plus text-6xl mb-4 opacity-20"></i>
-                <p class="font-semibold text-lg">No events yet</p>
-                <p class="text-sm mt-2 font-light">Create your first event to get started</p>
-                <a href="{{ route('events.create') }}" class="inline-block mt-5 btn-gradient text-white px-6 py-3 rounded-xl text-sm hover:shadow-lg transition-all font-semibold">
+            <div class="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
+                <i class="fas fa-calendar-plus text-5xl mb-3 opacity-20"></i>
+                <p class="font-semibold">No events yet</p>
+                <p class="text-sm mt-1">Create your first event to get started</p>
+                <a href="{{ route('events.create') }}" class="inline-block mt-4 btn-gradient px-5 py-2 rounded-lg text-sm text-white hover:shadow-lg transition-all font-medium">
                     <i class="fas fa-plus mr-2"></i> Create Event
                 </a>
             </div>
@@ -133,55 +128,50 @@
     </div>
 
     <!-- Recent Guests -->
-    <div class="bg-white rounded-3xl shadow-sm border border-[#e8e0d5] overflow-hidden hover:shadow-lg transition-all" data-aos="fade-up" data-aos-delay="500">
-        <div class="px-8 py-6 border-b border-[#e8e0d5] flex justify-between items-center bg-gradient-to-r from-white to-[#fefaf5]">
-            <h2 class="font-serif font-bold text-2xl text-[#3c2a1f] flex items-center gap-3">
-                <i class="fas fa-user-group text-[#d4b88c] text-2xl"></i> Recent Guests
+    <div class="bg-white dark:bg-gray-800 rounded-xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden card-premium">
+        <div class="px-6 py-5 border-b border-gray-200 dark:border-gray-700 bg-gradient-to-r from-gray-50 to-white dark:from-gray-700/50 dark:to-gray-800 flex justify-between items-center">
+            <h2 class="text-lg font-semibold text-gray-900 dark:text-white flex items-center gap-3">
+                <i class="fas fa-people-group text-orange-600 dark:text-orange-400"></i> Recent Guests
             </h2>
-            <a href="{{ route('guests.index') }}" class="text-sm text-[#c4a26a] hover:text-[#d4b88c] font-semibold transition-all flex items-center gap-1">
+            <a href="{{ route('guests.index') }}" class="text-amber-600 dark:text-amber-400 hover:text-amber-700 dark:hover:text-amber-300 text-sm font-medium flex items-center gap-1 transition-all">
                 View All <i class="fas fa-arrow-right text-xs"></i>
             </a>
         </div>
-        <div class="divide-y divide-[#e8e0d5] max-h-96 overflow-y-auto">
+        <div class="divide-y divide-gray-200 dark:divide-gray-700 max-h-96 overflow-y-auto">
             @forelse($recentGuests ?? [] as $guest)
-            <div class="px-8 py-4 hover:bg-[#faf7f2] transition-all group cursor-pointer">
-                <div class="flex justify-between items-center">
+            <div class="px-6 py-4 hover:bg-orange-50 dark:hover:bg-gray-700/50 transition-all group">
+                <div class="flex justify-between items-start">
                     <div class="flex-1">
-                        <p class="font-semibold text-[#3c2a1f] group-hover:text-[#d4b88c] transition">{{ $guest->name }}</p>
-                        <div class="flex items-center gap-3 mt-2">
-                            <span class="text-xs text-[#8b7355] flex items-center gap-1">
-                                <i class="fas fa-phone"></i> {{ $guest->phone ?? '-' }}
-                            </span>
-                            <span class="text-xs text-[#8b7355]">
-                                <i class="fas fa-calendar"></i> {{ \Carbon\Carbon::parse($guest->created_at)->format('d M Y') }}
-                            </span>
+                        <p class="font-semibold text-gray-900 dark:text-white group-hover:text-orange-600 dark:group-hover:text-orange-400 transition">{{ $guest->name }}</p>
+                        <div class="flex items-center gap-3 mt-2 text-xs text-gray-600 dark:text-gray-400">
+                            <span><i class="fas fa-phone text-gray-400 dark:text-gray-500"></i> {{ $guest->phone ?? '-' }}</span>
+                            <span><i class="fas fa-calendar text-gray-400 dark:text-gray-500"></i> {{ \Carbon\Carbon::parse($guest->created_at)->format('d M') }}</span>
                         </div>
                     </div>
                     <div class="flex gap-2 ml-3">
                         @if($guest->check_in_status)
-                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700 whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold bg-emerald-100 dark:bg-emerald-900/30 text-emerald-700 dark:text-emerald-300 whitespace-nowrap">
                             <i class="fas fa-check-circle"></i> Checked
                         </span>
                         @else
-                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 whitespace-nowrap">
                             <i class="fas fa-clock"></i> Pending
                         </span>
                         @endif
-
                         @if($guest->souvenir_taken)
-                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700 whitespace-nowrap">
-                            <i class="fas fa-gift"></i> Given
+                        <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-900/30 text-amber-700 dark:text-amber-300 whitespace-nowrap">
+                            <i class="fas fa-gift"></i> Received
                         </span>
                         @endif
                     </div>
                 </div>
             </div>
             @empty
-            <div class="px-8 py-16 text-center text-[#8b7355]">
-                <i class="fas fa-user-plus text-6xl mb-4 opacity-20"></i>
-                <p class="font-semibold text-lg">No guests yet</p>
-                <p class="text-sm mt-2 font-light">Add guests to manage their check-ins</p>
-                <a href="{{ route('guests.create') }}" class="inline-block mt-5 btn-gradient text-white px-6 py-3 rounded-xl text-sm hover:shadow-lg transition-all font-semibold">
+            <div class="px-6 py-12 text-center text-gray-500 dark:text-gray-400">
+                <i class="fas fa-user-plus text-5xl mb-3 opacity-20"></i>
+                <p class="font-semibold">No guests yet</p>
+                <p class="text-sm mt-1">Start adding guests to get them checked in</p>
+                <a href="{{ route('guests.create') }}" class="inline-block mt-4 btn-gradient px-5 py-2 rounded-lg text-sm text-white hover:shadow-lg transition-all font-medium">
                     <i class="fas fa-plus mr-2"></i> Add Guest
                 </a>
             </div>
@@ -190,27 +180,27 @@
     </div>
 </div>
 
-<!-- Quick Actions Footer -->
-<div class="bg-gradient-to-r from-[#f5f0e8] via-white to-[#e8e0d5] rounded-3xl p-8 border border-[#e8e0d5]" data-aos="fade-up" data-aos-delay="600">
-    <h3 class="font-serif font-bold text-xl text-[#3c2a1f] mb-6 flex items-center gap-3">
-        <i class="fas fa-lightning text-[#d4b88c] text-2xl"></i> Quick Actions
+<!-- Quick Actions -->
+<div class="bg-gradient-to-r from-amber-600 to-orange-700 dark:from-amber-900 dark:to-orange-900 rounded-xl shadow-lg p-8 text-white">
+    <h3 class="text-2xl font-bold mb-6 flex items-center gap-3">
+        <i class="fas fa-lightning"></i> Quick Actions
     </h3>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <a href="{{ route('events.create') }}" class="px-5 py-4 bg-white rounded-2xl shadow-sm hover:shadow-lg hover:scale-105 transition-all text-[#3c2a1f] flex flex-col items-center gap-2 font-medium border border-[#e8e0d5] hover:border-[#d4b88c]">
-            <i class="fas fa-calendar-plus text-[#d4b88c] text-lg"></i>
-            <span class="text-xs">Create Event</span>
+        <a href="{{ route('events.create') }}" class="px-4 py-3 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-lg text-white text-center font-medium transition-all flex flex-col items-center gap-2">
+            <i class="fas fa-calendar-plus text-lg"></i>
+            <span class="text-sm">Create Event</span>
         </a>
-        <a href="{{ route('guests.create') }}" class="px-5 py-4 bg-white rounded-2xl shadow-sm hover:shadow-lg hover:scale-105 transition-all text-[#3c2a1f] flex flex-col items-center gap-2 font-medium border border-[#e8e0d5] hover:border-[#d4b88c]">
-            <i class="fas fa-user-plus text-blue-600 text-lg"></i>
-            <span class="text-xs">Add Guest</span>
+        <a href="{{ route('guests.create') }}" class="px-4 py-3 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-lg text-white text-center font-medium transition-all flex flex-col items-center gap-2">
+            <i class="fas fa-user-plus text-lg"></i>
+            <span class="text-sm">Add Guest</span>
         </a>
-        <a href="{{ route('events.index') }}" class="px-5 py-4 bg-white rounded-2xl shadow-sm hover:shadow-lg hover:scale-105 transition-all text-[#3c2a1f] flex flex-col items-center gap-2 font-medium border border-[#e8e0d5] hover:border-[#d4b88c]">
-            <i class="fas fa-list-check text-green-600 text-lg"></i>
-            <span class="text-xs">View Events</span>
+        <a href="{{ route('guests.import-form') }}" class="px-4 py-3 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-lg text-white text-center font-medium transition-all flex flex-col items-center gap-2">
+            <i class="fas fa-upload text-lg"></i>
+            <span class="text-sm">Import Guests</span>
         </a>
-        <a href="{{ route('scanner.index') }}" class="px-5 py-4 bg-white rounded-2xl shadow-sm hover:shadow-lg hover:scale-105 transition-all text-[#3c2a1f] flex flex-col items-center gap-2 font-medium border border-[#e8e0d5] hover:border-[#d4b88c]">
-            <i class="fas fa-qrcode text-purple-600 text-lg"></i>
-            <span class="text-xs">QR Scanner</span>
+        <a href="{{ route('guests.index') }}" class="px-4 py-3 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-lg text-white text-center font-medium transition-all flex flex-col items-center gap-2">
+            <i class="fas fa-list text-lg"></i>
+            <span class="text-sm">View All</span>
         </a>
     </div>
 </div>
