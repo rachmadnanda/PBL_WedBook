@@ -9,11 +9,11 @@ Kami telah membuat sistem lengkap untuk **Scanner User** dalam WedBook. Scanner 
 ## 1. **Three-Tier User Role System**
 
 ### User Roles:
+
 - **👔 Super Admin** (`role: 'super_admin'`)
   - Kontrol penuh atas semua event di sistem
   - Dapat membuat/edit/delete event
   - Dapat mengelola user scanners
-  
 - **📋 Admin/Event Organizer** (`role: 'admin'`)
   - Membuat dan mengelola event mereka
   - Mengelola guest list dan undangan
@@ -32,6 +32,7 @@ Kami telah membuat sistem lengkap untuk **Scanner User** dalam WedBook. Scanner 
 Sidebar secara otomatis menampilkan menu berbeda berdasarkan role:
 
 **Admin View:**
+
 - Dashboard
 - Events
 - Guests
@@ -39,6 +40,7 @@ Sidebar secara otomatis menampilkan menu berbeda berdasarkan role:
 - Settings
 
 **Scanner View:**
+
 - Dashboard
 - QR Scanner
 - Settings
@@ -48,28 +50,34 @@ Sidebar secara otomatis menampilkan menu berbeda berdasarkan role:
 ## 3. **Scanner Interface Page** (`/scanner`)
 
 ### Features:
+
 ✅ **QR Code Input**
+
 - Scanner hardware support
 - Manual entry fallback
 - Auto-submit on Enter
 
 ✅ **Real-Time Statistics**
+
 - Total Guests
 - Checked In count
 - Souvenir Given count
 - Pending count
 
 ✅ **Event Information Display**
+
 - Event title & date
 - Venue name & address
 - Event time
 
 ✅ **Recent Scans Log**
+
 - Last 10 scans with timestamp
 - Guest name & category
 - "time ago" format (e.g., "5 minutes ago")
 
 ✅ **Light-Mode Only**
+
 - Fully converted to light styling
 - No dark mode classes
 - Clean, professional interface
@@ -81,6 +89,7 @@ Sidebar secara otomatis menampilkan menu berbeda berdasarkan role:
 ### Location: `/admin/scanners`
 
 **Available Actions:**
+
 1. **List all scanners** - View all scanner users with their assignments
 2. **Create scanner** - Add new scanner user with email/password
 3. **View scanner details** - See scan history and statistics
@@ -89,6 +98,7 @@ Sidebar secara otomatis menampilkan menu berbeda berdasarkan role:
 6. **Reassign to event** - Change event assignment
 
 ### Admin Pages Created:
+
 - `resources/views/admin/scanners/index.blade.php` - List scanners
 - `resources/views/admin/scanners/create.blade.php` - Create form
 - `resources/views/admin/scanners/show.blade.php` - View details
@@ -101,11 +111,13 @@ Sidebar secara otomatis menampilkan menu berbeda berdasarkan role:
 Updated file: `app/Http/Controllers/ScannerController.php`
 
 **New Methods:**
+
 - `index()` - Get assigned event & show statistics
 - `checkIn()` - Verify AND validate event assignment
 - Additional event-scoped security checks
 
 **Security Features:**
+
 - ✅ Validates scanner is assigned to event
 - ✅ Prevents double check-in
 - ✅ Event-scoped guest lookup
@@ -118,6 +130,7 @@ Updated file: `app/Http/Controllers/ScannerController.php`
 File: `app/Http/Controllers/ScannerManagementController.php`
 
 Handles admin operations:
+
 - Create scanner users
 - Assign to events
 - Update scanner details
@@ -129,11 +142,12 @@ Handles admin operations:
 ## 7. **Database Relations**
 
 ### Tables Used:
+
 ```
 ✅ users
    - id, name, email, password, role
 
-✅ event_scanners  
+✅ event_scanners
    - Links scanner to their assigned event
    - Unique constraint: one scanner per event
 
@@ -147,6 +161,7 @@ Handles admin operations:
 ## 8. **Routes Added**
 
 ### For Admin:
+
 ```php
 Route::prefix('admin/scanners')->name('admin.scanners.')->group(function () {
     Route::resource('', ScannerManagementController::class);
@@ -155,6 +170,7 @@ Route::prefix('admin/scanners')->name('admin.scanners.')->group(function () {
 ```
 
 ### For Scanner:
+
 ```php
 Route::middleware('role:scanner')->group(function () {
     Route::get('/scanner', [ScannerController::class, 'index'])->name('scanner.index');
@@ -171,6 +187,7 @@ Route::middleware('role:scanner')->group(function () {
 File: `app/Console/Commands/CreateScannerUser.php`
 
 ### Usage:
+
 ```bash
 # Interactive mode
 php artisan scanner:create
@@ -190,6 +207,7 @@ php artisan scanner:create \
 File: `SCANNER_DOCUMENTATION.md`
 
 Includes:
+
 - System overview
 - User roles & permissions
 - Creating scanner users (multiple methods)
@@ -207,6 +225,7 @@ Includes:
 ### Creating First Scanner (as Admin):
 
 **Method 1: Via Web Interface**
+
 1. Go to `/admin/scanners`
 2. Click "Create Scanner"
 3. Fill in: Name, Email, Password
@@ -214,17 +233,20 @@ Includes:
 5. Click "Create Scanner"
 
 **Method 2: Via Artisan Command**
+
 ```bash
 php artisan scanner:create
 ```
 
 ### Scanner Login:
+
 1. Go to `/login`
 2. Use scanner email & password
 3. System auto-redirects to `/scanner` page
 4. Scanner can now scan QR codes
 
 ### Admin View All Scanners:
+
 1. Go to `/admin/scanners`
 2. View all scanner accounts
 3. Click scanner name to see details
@@ -259,18 +281,22 @@ ADMIN SCANNER MANAGEMENT
 ## 🔐 Security Features
 
 ✅ **Role-Based Access Control**
+
 - Role validation on every page
 - Middleware checks `role` field
 
 ✅ **Event-Scoped Access**
+
 - Scanner only sees their assigned event
 - Cannot scan guests from other events
 
 ✅ **Double Check-in Prevention**
+
 - System checks if guest already checked in
 - Prevents duplicate entries
 
 ✅ **Authorization Validation**
+
 - Every scan validates event assignment
 - Logs all scan attempts
 
@@ -279,6 +305,7 @@ ADMIN SCANNER MANAGEMENT
 ## 📝 Files Created/Modified
 
 ### New Files:
+
 ```
 ✅ app/Console/Commands/CreateScannerUser.php
 ✅ app/Http/Controllers/ScannerManagementController.php
@@ -291,6 +318,7 @@ ADMIN SCANNER MANAGEMENT
 ```
 
 ### Modified Files:
+
 ```
 ✅ app/Http/Controllers/ScannerController.php
    - Enhanced with event validation
