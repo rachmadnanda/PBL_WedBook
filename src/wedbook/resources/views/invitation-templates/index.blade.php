@@ -3,68 +3,130 @@
 @section('title', 'Invitation Templates')
 
 @section('content')
-<div class="flex justify-between items-center mb-6">
-    <div>
-        <h1 class="text-4xl font-bold text-gray-900 dark:text-white">Invitation Templates</h1>
-        <p class="text-gray-600 dark:text-gray-400 mt-2">Customize your wedding invitation design</p>
+<div class="max-w-6xl mx-auto">
+    <!-- Header -->
+    <div class="mb-12">
+        <h1 class="text-4xl font-bold text-gray-900">Invitation Templates</h1>
+        <p class="text-gray-600 mt-2">Choose an event to create and manage invitation templates</p>
     </div>
-    <a href="{{ route('invitation-templates.create', $event) }}" class="btn-gradient text-white px-5 py-2 rounded-xl hover:shadow-lg transition-all flex items-center gap-2">
-        <i class="fas fa-plus"></i> Create Template
-    </a>
-</div>
 
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-    @forelse($templates as $template)
-        <div class="bg-white dark:bg-gray-800 rounded-2xl shadow-sm border border-gray-200 dark:border-gray-700 overflow-hidden hover:shadow-lg transition-all">
-            <!-- Template Preview -->
-            <div class="p-6" style="background-color: {{ $template->background_color }}">
-                <div class="text-center space-y-3">
-                    <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center mx-auto">
-                        <i class="fas fa-ring text-xl" style="color: {{ $template->accent_color }}"></i>
+    @if($events->count() > 0)
+        <!-- Events Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            @foreach($events as $event)
+                <div class="bg-white rounded-xl shadow-sm border border-gray-200 overflow-hidden hover:shadow-lg transition-all group">
+                    <!-- Event Header -->
+                    <div class="bg-gradient-to-r from-amber-500 to-orange-600 h-32 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-10">
+                            <i class="fas fa-ring text-9xl absolute -top-10 -right-10" style="color: white;"></i>
+                        </div>
                     </div>
-                    <h3 class="font-semibold" style="color: {{ $template->text_color }}">{{ $template->template_name }}</h3>
-                    <p class="text-sm" style="color: {{ $template->text_color }}; opacity: 0.8">{{ Str::limit($template->message, 50) }}</p>
-                </div>
-            </div>
 
-            <!-- Template Info -->
-            <div class="p-4 space-y-3 border-t border-gray-200 dark:border-gray-700">
-                <div class="flex items-center gap-2 text-sm text-gray-600 dark:text-gray-400">
-                    <i class="fas fa-palette w-4"></i>
-                    <span>Colors: 
-                        <span class="inline-block w-3 h-3 rounded-full" style="background-color: {{ $template->accent_color }}"></span>
-                    </span>
-                </div>
-                @if($template->include_qr_code)
-                    <div class="flex items-center gap-2 text-sm text-green-600 dark:text-green-400">
-                        <i class="fas fa-check-circle w-4"></i> QR Code Included
+                    <!-- Event Info -->
+                    <div class="p-6 -mt-12 relative">
+                        <!-- Event Title Badge -->
+                        <div class="mb-4">
+                            <div class="inline-block bg-white rounded-lg p-3 shadow-md mb-3 border-2 border-amber-200">
+                                <h3 class="font-bold text-gray-900">{{ $event->title }}</h3>
+                            </div>
+                        </div>
+
+                        <!-- Event Details -->
+                        <div class="space-y-2 text-sm mb-6">
+                            <div class="flex items-center gap-2 text-gray-600">
+                                <i class="fas fa-calendar text-amber-600 w-4"></i>
+                                <span>{{ $event->event_date->format('d M Y') }}</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-gray-600">
+                                <i class="fas fa-map-marker-alt text-amber-600 w-4"></i>
+                                <span class="truncate">{{ $event->venue_name }}</span>
+                            </div>
+                            <div class="flex items-center gap-2 text-gray-600">
+                                <i class="fas fa-users text-amber-600 w-4"></i>
+                                <span><strong>{{ $event->guests()->count() }}</strong> guests</span>
+                            </div>
+                        </div>
+
+                        <!-- Couple Names (if set) -->
+                        @if($event->groom_name || $event->bride_name)
+                            <div class="bg-pink-50 rounded-lg p-3 mb-6 border border-pink-200">
+                                <p class="text-xs text-pink-700 font-semibold mb-1">👰 COUPLE</p>
+                                <p class="text-sm text-pink-900 font-medium">
+                                    {{ $event->groom_name ?? '?' }} & {{ $event->bride_name ?? '?' }}
+                                </p>
+                            </div>
+                        @endif
+
+                        <!-- Statistics -->
+                        <div class="grid grid-cols-2 gap-2 mb-6">
+                            <div class="text-center p-2 bg-blue-50 rounded-lg">
+                                <p class="text-2xl font-bold text-blue-600">{{ $event->invitationTemplates()->count() }}</p>
+                                <p class="text-xs text-blue-700">Templates</p>
+                            </div>
+                            <div class="text-center p-2 bg-green-50 rounded-lg">
+                                <p class="text-2xl font-bold text-green-600">{{ $event->guests()->count() }}</p>
+                                <p class="text-xs text-green-700">Guests</p>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="space-y-2">
+                            <a href="{{ route('invitation-templates.index', $event) }}" class="block w-full bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 rounded-lg transition text-center">
+                                <i class="fas fa-arrow-right mr-2"></i> Manage Templates
+                            </a>
+                            @if($event->guests()->count() > 0)
+                                <a href="{{ route('invitation-templates.create', $event) }}" class="block w-full bg-green-50 hover:bg-green-100 text-green-700 font-bold py-2 rounded-lg transition text-center text-sm border border-green-200">
+                                    <i class="fas fa-plus mr-2"></i> Create Template
+                                </a>
+                            @else
+                                <button disabled class="w-full bg-gray-100 text-gray-500 font-bold py-2 rounded-lg text-sm cursor-not-allowed">
+                                    <i class="fas fa-user-slash mr-2"></i> No guests yet
+                                </button>
+                            @endif
+                            <a href="{{ route('events.edit', $event) }}" class="block w-full bg-gray-50 hover:bg-gray-100 text-gray-700 font-medium py-2 rounded-lg transition text-center text-sm border border-gray-200">
+                                <i class="fas fa-cog mr-2"></i> Edit Event
+                            </a>
+                        </div>
                     </div>
-                @endif
 
-                <!-- Actions -->
-                <div class="flex gap-2 pt-2">
-                    <a href="{{ route('invitation-templates.edit', [$event, $template]) }}" class="flex-1 bg-blue-500 text-white text-sm py-2 rounded-lg hover:bg-blue-600 transition text-center">
-                        <i class="fas fa-edit mr-1"></i> Edit
-                    </a>
-                    <form action="{{ route('invitation-templates.destroy', [$event, $template]) }}" method="POST" class="flex-1">
-                        @csrf
-                        @method('DELETE')
-                        <button type="submit" class="w-full bg-red-500 text-white text-sm py-2 rounded-lg hover:bg-red-600 transition" onclick="return confirm('Delete this template?')">
-                            <i class="fas fa-trash mr-1"></i> Delete
-                        </button>
-                    </form>
+                    <!-- Status Badge -->
+                    <div class="px-6 py-3 bg-gray-50 border-t border-gray-200 text-xs">
+                        <span class="inline-block px-2 py-1 rounded-full" style="background-color: {{ $event->status === 'published' ? '#dcfce7' : '#fef3c7' }}; color: {{ $event->status === 'published' ? '#166534' : '#92400e' }};">
+                            {{ ucfirst($event->status) }}
+                        </span>
+                    </div>
+                </div>
+            @endforeach
+        </div>
+
+        <!-- Quick Tips -->
+        <div class="mt-12 bg-blue-50 rounded-xl p-8 border border-blue-200">
+            <h3 class="text-lg font-bold text-blue-900 mb-4">💡 Quick Guide</h3>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-sm text-blue-800">
+                <div>
+                    <p class="font-semibold mb-2">1️⃣ Select Event</p>
+                    <p>Choose the event you want to create invitations for</p>
+                </div>
+                <div>
+                    <p class="font-semibold mb-2">2️⃣ Create Template</p>
+                    <p>Design template using presets or upload from Canva</p>
+                </div>
+                <div>
+                    <p class="font-semibold mb-2">3️⃣ Export Invitations</p>
+                    <p>Generate PDFs for all guests with their QR codes</p>
                 </div>
             </div>
         </div>
-    @empty
-        <div class="col-span-full bg-gradient-to-br from-amber-50 to-orange-50 dark:from-gray-800 dark:to-gray-900 rounded-2xl p-12 text-center border-2 border-dashed border-amber-200 dark:border-gray-700">
-            <i class="fas fa-palette text-4xl text-amber-400 mb-3"></i>
-            <h3 class="text-xl font-semibold text-gray-900 dark:text-white mb-2">No Templates Yet</h3>
-            <p class="text-gray-600 dark:text-gray-400 mb-4">Create your first invitation template to customize your guest invitations</p>
-            <a href="{{ route('invitation-templates.create', $event) }}" class="btn-gradient text-white px-6 py-2 rounded-xl inline-flex items-center gap-2">
-                <i class="fas fa-plus"></i> Create First Template
+    @else
+        <!-- No Events -->
+        <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-16 text-center border-2 border-dashed border-amber-200">
+            <div class="text-6xl mb-4">📋</div>
+            <h2 class="text-2xl font-bold text-gray-900 mb-2">No Events Yet</h2>
+            <p class="text-gray-600 mb-6">Create an event first to start designing invitation templates</p>
+            <a href="{{ route('events.create') }}" class="inline-block bg-amber-600 hover:bg-amber-700 text-white font-semibold py-3 px-6 rounded-lg transition">
+                <i class="fas fa-plus mr-2"></i> Create New Event
             </a>
         </div>
-    @endforelse
+    @endif
 </div>
 @endsection

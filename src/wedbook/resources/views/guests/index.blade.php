@@ -35,7 +35,7 @@
         <a href="{{ request('event_id') ? route('export.guests-by-event-excel', request('event_id')) : route('export.all-guests-excel') }}" class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-xl transition flex items-center gap-2 text-sm">
             <i class="fas fa-download"></i> Export
         </a>
-        <a href="{{ route('guests.create') }}" class="btn-gradient text-white px-4 py-2 rounded-xl transition flex items-center gap-2 text-sm">
+        <a href="{{ route('guests.create') }}" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded-xl transition flex items-center gap-2 text-sm font-medium">
             <i class="fas fa-plus"></i> Add Guest
         </a>
     </div>
