@@ -9,23 +9,6 @@ return new class extends Migration
 {
     public function up(): void
     {
-        // Create table if not exists
-        if (!Schema::hasTable('invitation_templates')) {
-            Schema::create('invitation_templates', function (Blueprint $table) {
-                $table->id();
-                $table->foreignId('event_id')->constrained()->cascadeOnDelete();
-                $table->string('template_name')->default('Default');
-                $table->text('message')->default('You are cordially invited to our special celebration');
-                $table->string('background_color')->default('#ffffff');
-                $table->string('text_color')->default('#1a1a1a');
-                $table->string('accent_color')->default('#d4b88c');
-                $table->json('custom_fields')->nullable();
-                $table->boolean('include_qr_code')->default(true);
-                $table->boolean('include_map_link')->default(true);
-                $table->timestamps();
-            });
-        }
-
         // Create test event
         $admin = DB::table('users')->where('email', 'kelompok1@gmail.com')->first();
         
@@ -46,14 +29,14 @@ return new class extends Migration
 
             // Create guests
             $guests = [
-                ['name' => 'Siti Nurhaliza', 'phone' => '081234567890', 'email' => 'siti@email.com', 'category' => 'Family'],
-                ['name' => 'Ahmad Wijaya', 'phone' => '081245678901', 'email' => 'ahmad@email.com', 'category' => 'Friends'],
-                ['name' => 'Dewi Lestari', 'phone' => '081256789012', 'email' => 'dewi@email.com', 'category' => 'Family'],
-                ['name' => 'Budi Santoso', 'phone' => '081267890123', 'email' => 'budi@email.com', 'category' => 'Colleagues'],
-                ['name' => 'Rini Handayani', 'phone' => '081278901234', 'email' => 'rini@email.com', 'category' => 'Friends'],
-                ['name' => 'Hendra Gunawan', 'phone' => '081289012345', 'email' => 'hendra@email.com', 'category' => 'Family'],
-                ['name' => 'Maya Kusuma', 'phone' => '081290123456', 'email' => 'maya@email.com', 'category' => 'Friends'],
-                ['name' => 'Edi Suryanto', 'phone' => '081201234567', 'email' => 'edi@email.com', 'category' => 'Colleagues'],
+                ['name' => 'Siti Nurhaliza', 'phone' => '081234567890', 'email' => 'siti@email.com'],
+                ['name' => 'Ahmad Wijaya', 'phone' => '081245678901', 'email' => 'ahmad@email.com'],
+                ['name' => 'Dewi Lestari', 'phone' => '081256789012', 'email' => 'dewi@email.com'],
+                ['name' => 'Budi Santoso', 'phone' => '081267890123', 'email' => 'budi@email.com'],
+                ['name' => 'Rini Handayani', 'phone' => '081278901234', 'email' => 'rini@email.com'],
+                ['name' => 'Hendra Gunawan', 'phone' => '081289012345', 'email' => 'hendra@email.com'],
+                ['name' => 'Maya Kusuma', 'phone' => '081290123456', 'email' => 'maya@email.com'],
+                ['name' => 'Edi Suryanto', 'phone' => '081201234567', 'email' => 'edi@email.com'],
             ];
 
             foreach ($guests as $guest) {
@@ -62,7 +45,6 @@ return new class extends Migration
                     'name' => $guest['name'],
                     'phone' => $guest['phone'],
                     'email' => $guest['email'],
-                    'category' => $guest['category'],
                     'qr_code' => \Illuminate\Support\Str::random(32),
                     'notes' => 'Welcome to our special day!',
                     'created_at' => now(),
@@ -74,6 +56,6 @@ return new class extends Migration
 
     public function down(): void
     {
-        Schema::dropIfExists('invitation_templates');
+        // Seed-only migration, no schema rollback required.
     }
 };

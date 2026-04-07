@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>WedBook - @yield('title', 'Dashboard')</title>
-    
+
     <!-- Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-    
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
     <!-- Tailwind CSS CDN -->
     <script>
         tailwind.config = {
@@ -16,131 +16,124 @@
         }
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
+
     <!-- AOS Animation -->
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
-    
+
     <style>
-        /* Modern Color Palette - Dark Brown */
         :root {
-            --primary-dark: #6B4423;
-            --primary: #8B5A2B;
-            --primary-light: #A0826D;
-            --secondary: #5D4037;
-            --accent: #D2691E;
-            --gray-50: #f9fafb;
-            --gray-100: #f3f4f6;
-            --gray-200: #e5e7eb;
-            --gray-300: #d1d5db;
-            --gray-400: #9ca3af;
-            --gray-500: #6b7280;
-            --gray-600: #4b5563;
-            --gray-700: #374151;
-            --gray-800: #1f2937;
-            --gray-900: #111827;
-            --dark-bg: #0f172a;
-            --dark-card: #1e293b;
+            --primary-500: #8b5a2b;
+            --primary-600: #7a4f25;
+            --primary-700: #663f1d;
+            --surface-light: #f7f3ec;
+            --surface-light-alt: #efe6d9;
+            --surface-dark: #10151e;
+            --surface-dark-alt: #182131;
+            --card-light: #ffffff;
+            --card-dark: #1f2937;
+            --text-light: #1f2937;
+            --text-dark: #e5e7eb;
+            --border-light: #e5ded2;
+            --border-dark: #334155;
         }
-        
+
         * {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
         }
-        
+
         .font-serif {
-            font-family: 'Georgia', serif;
+            font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
         }
-        
+
         body {
-            background: linear-gradient(135deg, #fefbf0 0%, #faf5ed 100%);
-            color: #1a1a1a;
+            background: linear-gradient(140deg, var(--surface-light) 0%, var(--surface-light-alt) 100%);
+            color: var(--text-light);
             transition: background-color 0.3s ease, color 0.3s ease;
         }
 
-        body.dark-mode {
-            background: linear-gradient(135deg, var(--dark-bg) 0%, #111b2d 100%);
-            color: #e5e7eb;
+        html.dark body {
+            background: linear-gradient(140deg, var(--surface-dark) 0%, var(--surface-dark-alt) 100%);
+            color: var(--text-dark);
         }
 
-        /* Floating Hearts Animation */
-        .heart {
-            position: fixed;
-            font-size: 20px;
-            animation: floatHeart 4s ease-in-out forwards;
-            z-index: 9999;
-            pointer-events: none;
-            opacity: 0.6;
-        }
-        
-        @keyframes floatHeart {
-            0% {
-                transform: translateY(0) rotate(0deg);
-                opacity: 1;
-            }
-            100% {
-                transform: translateY(-100vh) rotate(360deg);
-                opacity: 0;
-            }
+        .app-main {
+            background: linear-gradient(140deg, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.28) 100%);
         }
 
-        /* Card Hover Effect */
+        html.dark .app-main {
+            background: linear-gradient(140deg, rgba(24, 33, 49, 0.75) 0%, rgba(16, 21, 30, 0.9) 100%);
+        }
+
         .card-premium {
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            border: 1px solid var(--gray-200);
-            background: white;
+            border: 1px solid var(--border-light);
+            background: var(--card-light);
         }
 
-        body.dark-mode .card-premium {
-            background: var(--dark-card);
-            border-color: #334155;
+        html.dark .card-premium {
+            background: var(--card-dark);
+            border-color: var(--border-dark);
         }
-        
+
         .card-premium:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1);
-            border-color: var(--primary);
-        }
-
-        body.dark-mode .card-premium:hover {
-            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
-        }
-        
-        /* Sidebar Active */
-        .sidebar-active {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-light) 100%);
-            color: white;
-            box-shadow: 0 4px 12px rgba(139, 90, 43, 0.3);
-        }
-        
-        /* Button Gradient */
-        .btn-gradient {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
-            color: white;
-            transition: all 0.3s ease;
-        }
-        
-        .btn-gradient:hover {
             transform: translateY(-2px);
-            box-shadow: 0 10px 20px rgba(139, 90, 43, 0.3);
+            box-shadow: 0 14px 22px -12px rgba(15, 23, 42, 0.45);
+            border-color: var(--primary-500);
         }
 
-        /* Explicit Light and Dark Mode Styling */
-        body {
-            background: linear-gradient(135deg, #fefbf0 0%, #faf5ed 100%);
+        .sidebar-active {
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+            color: white;
+            box-shadow: 0 8px 16px -10px rgba(122, 79, 37, 0.6);
         }
 
-        body main {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.3) 0%, rgba(255, 255, 255, 0.2) 100%);
+        .btn-unified {
+            background: linear-gradient(135deg, var(--primary-500) 0%, var(--primary-600) 100%);
+            color: #ffffff;
+            border: 1px solid transparent;
+            transition: all 0.2s ease;
         }
 
-        body.dark-mode main {
-            background: linear-gradient(135deg, #111b2d 0%, #0f172a 100%);
+        .btn-unified:hover {
+            background: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-700) 100%);
+        }
+
+        .btn-unified:focus-visible {
+            outline: 2px solid rgba(139, 90, 43, 0.35);
+            outline-offset: 2px;
+        }
+
+        /* Normalize legacy colored button classes into one unified tone */
+        a[class*="bg-blue-"][class*="text-white"],
+        a[class*="bg-green-"][class*="text-white"],
+        a[class*="bg-red-"][class*="text-white"],
+        button[class*="bg-blue-"][class*="text-white"],
+        button[class*="bg-green-"][class*="text-white"],
+        button[class*="bg-red-"][class*="text-white"],
+        input[type="submit"][class*="bg-blue-"][class*="text-white"],
+        input[type="submit"][class*="bg-green-"][class*="text-white"],
+        input[type="submit"][class*="bg-red-"][class*="text-white"] {
+            background-color: var(--primary-500) !important;
+            border-color: transparent !important;
+        }
+
+        a[class*="bg-blue-"][class*="text-white"]:hover,
+        a[class*="bg-green-"][class*="text-white"]:hover,
+        a[class*="bg-red-"][class*="text-white"]:hover,
+        button[class*="bg-blue-"][class*="text-white"]:hover,
+        button[class*="bg-green-"][class*="text-white"]:hover,
+        button[class*="bg-red-"][class*="text-white"]:hover,
+        input[type="submit"][class*="bg-blue-"][class*="text-white"]:hover,
+        input[type="submit"][class*="bg-green-"][class*="text-white"]:hover,
+        input[type="submit"][class*="bg-red-"][class*="text-white"]:hover {
+            background-color: var(--primary-600) !important;
         }
     </style>
 </head>
-<body class="bg-gradient-to-br from-gray-50 to-gray-100" id="app-body">
+<body id="app-body">
     <div class="flex h-screen overflow-hidden">
         <!-- Sidebar -->
         <aside class="w-72 bg-white shadow-lg border-r border-gray-200 relative z-10 flex flex-col transition-colors dark:bg-gray-900 dark:border-gray-800" id="sidebar">
@@ -156,7 +149,7 @@
                     </div>
                 </div>
             </div>
-            
+
             <!-- Navigation -->
             <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all group {{ request()->routeIs('dashboard') ? 'sidebar-active text-white dark:text-white' : '' }}">
@@ -170,6 +163,14 @@
                 <a href="{{ route('guests.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all {{ request()->routeIs('guests.*') ? 'sidebar-active text-white dark:text-white' : '' }}">
                     <i class="fas fa-users w-5"></i>
                     <span class="font-medium text-sm">Guests</span>
+                </a>
+                <a href="{{ route('invitation-templates.home') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all {{ request()->routeIs('invitation-templates.*') ? 'sidebar-active text-white dark:text-white' : '' }}">
+                    <i class="fas fa-envelope-open-text w-5"></i>
+                    <span class="font-medium text-sm">Invitation Templates</span>
+                </a>
+                <a href="{{ route('settings') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800 transition-all {{ request()->routeIs('settings') || request()->routeIs('profile.*') ? 'sidebar-active text-white dark:text-white' : '' }}">
+                    <i class="fas fa-gear w-5"></i>
+                    <span class="font-medium text-sm">Settings</span>
                 </a>
             </nav>
 
@@ -186,7 +187,7 @@
             <div class="p-4 border-t border-gray-200 dark:border-gray-700">
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button type="submit" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 dark:text-gray-300 hover:bg-red-50 dark:hover:bg-red-900/20 hover:text-red-600 dark:hover:text-red-400 transition-all w-full text-sm font-medium">
+                    <button type="submit" class="btn-unified flex items-center justify-center gap-3 px-4 py-3 rounded-lg w-full text-sm font-medium">
                         <i class="fas fa-sign-out-alt w-5"></i>
                         <span>Logout</span>
                     </button>
@@ -195,96 +196,53 @@
         </aside>
 
         <!-- Main Content -->
-        <main class="flex-1 overflow-y-auto bg-gradient-to-br from-white/30 to-white/20 transition-colors" id="main-content">
+        <main class="app-main flex-1 overflow-y-auto transition-colors" id="main-content">
             <div class="p-8">
                 @if(session('success'))
                     <div class="mb-6 bg-gradient-to-r from-emerald-50 to-green-50 border-l-4 border-emerald-500 text-emerald-700 p-4 rounded-lg shadow-sm" data-aos="fade-down">
                         <i class="fas fa-check-circle mr-2 font-semibold"></i> {{ session('success') }}
                     </div>
                 @endif
-                
+
                 @if(session('error'))
                     <div class="mb-6 bg-gradient-to-r from-red-50 to-rose-50 border-l-4 border-red-500 text-red-700 p-4 rounded-lg shadow-sm" data-aos="fade-down">
                         <i class="fas fa-exclamation-circle mr-2 font-semibold"></i> {{ session('error') }}
                     </div>
                 @endif
-                
+
                 @yield('content')
             </div>
         </main>
     </div>
 
-    <!-- Dark Mode Toggle Script -->
     <script>
-        // Initialize dark mode from localStorage
         function initDarkMode() {
             const isDark = localStorage.getItem('dark-mode') === 'true';
-            
-            if (isDark) {
-                document.documentElement.classList.add('dark');
-                document.body.classList.add('dark-mode');
-            } else {
-                document.documentElement.classList.remove('dark');
-                document.body.classList.remove('dark-mode');
-            }
-            
-            updateThemeText();
+            document.documentElement.classList.toggle('dark', isDark);
+            updateThemeText(isDark);
         }
 
         function toggleDarkMode() {
-            const isDark = localStorage.getItem('dark-mode') === 'true';
-            const newState = !isDark;
-            
+            const newState = !(localStorage.getItem('dark-mode') === 'true');
             localStorage.setItem('dark-mode', newState);
-            
-            if (newState) {
-                document.documentElement.classList.add('dark');
-                document.body.classList.add('dark-mode');
-            } else {
-                document.documentElement.classList.remove('dark');
-                document.body.classList.remove('dark-mode');
-            }
-            
-            updateThemeText();
+            document.documentElement.classList.toggle('dark', newState);
+            updateThemeText(newState);
         }
 
-        function updateThemeText() {
-            const isDark = localStorage.getItem('dark-mode') === 'true';
+        function updateThemeText(isDark) {
             const themeText = document.getElementById('theme-text');
             if (themeText) {
                 themeText.textContent = isDark ? 'Light Mode' : 'Dark Mode';
             }
         }
 
-        // Initialize on page load
         window.addEventListener('DOMContentLoaded', initDarkMode);
-        initDarkMode();
     </script>
 
-    <!-- Floating Hearts Animation Script -->
-    <script>
-        function createHeart() {
-            const heart = document.createElement('div');
-            heart.innerHTML = ['❤️', '💖', '💗', '💕', '🌸', '🌹'][Math.floor(Math.random() * 6)];
-            heart.classList.add('heart');
-            heart.style.left = Math.random() * 100 + 'vw';
-            heart.style.animationDuration = Math.random() * 3 + 3 + 's';
-            heart.style.fontSize = Math.random() * 20 + 15 + 'px';
-            heart.style.opacity = Math.random() * 0.5 + 0.3;
-            document.body.appendChild(heart);
-            
-            setTimeout(() => {
-                heart.remove();
-            }, 4000);
-        }
-        
-        setInterval(createHeart, 800);
-    </script>
-    
     <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
     <script>
-        AOS.init({ 
-            duration: 800, 
+        AOS.init({
+            duration: 800,
             once: true,
             offset: 50
         });

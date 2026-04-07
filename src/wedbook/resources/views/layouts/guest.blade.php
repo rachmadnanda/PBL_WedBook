@@ -11,24 +11,21 @@
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
-    <!-- Premium Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&family=Playfair+Display:wght@400;500;600;700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Minimalist Sans Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
     <style>
         * {
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
         }
 
         body {
             background: linear-gradient(135deg, #f5f0e8 0%, #e8e0d5 100%);
         }
 
-        .font-serif {
-            font-family: 'Playfair Display', serif;
-        }
-
+        .font-serif,
         .font-outfit {
-            font-family: 'Outfit', sans-serif;
+            font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
         }
 
         .login-card {
@@ -58,20 +55,24 @@
     </style>
 </head>
 <body>
-    <div class="min-h-screen flex items-center justify-center p-4">
-        <div class="max-w-md w-full bg-white rounded-3xl login-card p-8 md:p-10">
-            <!-- Logo & Branding -->
-            <div class="text-center mb-10">
-                <div class="w-20 h-20 bg-gradient-to-br from-[#d4b88c] to-[#c4a26a] rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
-                    <i class="fas fa-ring text-white text-3xl"></i>
+    @isset($slot)
+        <div class="min-h-screen flex items-center justify-center p-4">
+            <div class="max-w-md w-full bg-white rounded-3xl login-card p-8 md:p-10">
+                <!-- Logo & Branding -->
+                <div class="text-center mb-10">
+                    <div class="w-20 h-20 bg-gradient-to-br from-[#d4b88c] to-[#c4a26a] rounded-2xl flex items-center justify-center mx-auto mb-6 shadow-lg">
+                        <i class="fas fa-ring text-white text-3xl"></i>
+                    </div>
+                    <h1 class="text-4xl font-serif font-bold text-[#3c2a1f] mb-2">WedBook</h1>
+                    <p class="text-sm text-[#8b7355] font-light tracking-wide">Event Management & Guest Tracking</p>
                 </div>
-                <h1 class="text-4xl font-serif font-bold text-[#3c2a1f] mb-2">WedBook</h1>
-                <p class="text-sm text-[#8b7355] font-light tracking-wide">Event Management & Guest Tracking</p>
-            </div>
 
-            <!-- Content -->
-            {{ $slot }}
+                <!-- Content -->
+                {{ $slot }}
+            </div>
         </div>
-    </div>
+    @else
+        @yield('content')
+    @endisset
 </body>
 </html>

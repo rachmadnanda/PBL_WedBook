@@ -6,6 +6,11 @@ use App\Http\Controllers\ExportController;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\ScannerController;
 use App\Http\Controllers\InvitationTemplateController;
+use App\Http\Controllers\ProfileController;
+use App\Models\Event;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return redirect('/dashboard');
@@ -14,6 +19,12 @@ Route::get('/', function () {
 Route::middleware(['auth'])->group(function () {
     // Dashboard
     Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Settings (profile)
+    Route::get('/settings', [ProfileController::class, 'edit'])->name('settings');
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 
     // Event & Guest Management (Admin only)
     Route::middleware('role:admin')->group(function () {
@@ -45,6 +56,16 @@ Route::middleware(['auth'])->group(function () {
         })->name('event.monitor');
 
         // Invitation Templates
+        Route::get('/invitation-templates', function () {
+            $firstEventId = Event::where('user_id', Auth::id())->orderBy('id')->value('id');
+
+            if (!$firstEventId) {
+                return Redirect::route('events.index')->with('error', 'Please create an event first to manage invitation templates.');
+            }
+
+            return Redirect::route('invitation-templates.index', ['event' => $firstEventId]);
+        })->name('invitation-templates.home');
+
         Route::prefix('events/{event}/templates')->group(function () {
             Route::get('/', [InvitationTemplateController::class, 'index'])->name('invitation-templates.index');
             Route::get('/create', [InvitationTemplateController::class, 'create'])->name('invitation-templates.create');
