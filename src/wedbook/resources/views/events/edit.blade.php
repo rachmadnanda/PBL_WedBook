@@ -47,6 +47,19 @@
                 @error('status')<p class="text-red-500 text-sm mt-1">{{ $message }}</p>@enderror
             </div>
             
+            <!-- Couple Names (Optional) -->
+            <div>
+                <label class="block text-gray-700 font-semibold mb-2">Groom Name (Optional)</label>
+                <input type="text" name="groom_name" class="w-full border border-gray-300 bg-white rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:border-amber-600 focus:ring-1 focus:ring-amber-600 transition" value="{{ old('groom_name', $event->groom_name) }}" placeholder="e.g., Rino">
+                @error('groom_name')<p class="text-red-500 text-sm mt-1">{{ $message }}</p>@enderror
+            </div>
+            
+            <div>
+                <label class="block text-gray-700 font-semibold mb-2">Bride Name (Optional)</label>
+                <input type="text" name="bride_name" class="w-full border border-gray-300 bg-white rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:border-amber-600 focus:ring-1 focus:ring-amber-600 transition" value="{{ old('bride_name', $event->bride_name) }}" placeholder="e.g., Budi">
+                @error('bride_name')<p class="text-red-500 text-sm mt-1">{{ $message }}</p>@enderror
+            </div>
+            
             <div class="md:col-span-2">
                 <label class="block text-gray-700 font-semibold mb-2">Venue Name *</label>
                 <input type="text" name="venue_name" class="w-full border border-gray-300 bg-white rounded-xl px-4 py-3 text-gray-900 focus:outline-none focus:border-amber-600 focus:ring-1 focus:ring-amber-600 transition" value="{{ old('venue_name', $event->venue_name) }}" required>
@@ -81,11 +94,6 @@
             <a href="{{ route('events.index') }}" class="px-6 py-2 border border-gray-300 bg-white text-gray-700 rounded-xl hover:bg-gray-50 transition font-medium">Cancel</a>
             <button type="submit" class="btn-gradient text-white px-6 py-2 rounded-xl transition font-medium">
                 <i class="fas fa-save mr-2"></i> Update Event
-            </button>
-        </div>
-    </form>
-</div>
-@endsection
             </button>
         </div>
     </form>

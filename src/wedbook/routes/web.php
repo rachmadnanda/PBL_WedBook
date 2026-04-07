@@ -60,15 +60,7 @@ Route::middleware(['auth'])->group(function () {
         })->name('event.monitor');
 
         // Invitation Templates
-        Route::get('/invitation-templates', function () {
-            $firstEventId = Event::where('user_id', Auth::id())->orderBy('id')->value('id');
-
-            if (!$firstEventId) {
-                return Redirect::route('events.index')->with('error', 'Please create an event first to manage invitation templates.');
-            }
-
-            return Redirect::route('invitation-templates.index', ['event' => $firstEventId]);
-        })->name('invitation-templates.home');
+        Route::get('/invitation-templates', [InvitationTemplateController::class, 'home'])->name('invitation-templates.home');
 
         Route::prefix('events/{event}/templates')->group(function () {
             Route::get('/', [InvitationTemplateController::class, 'index'])->name('invitation-templates.index');
@@ -77,6 +69,7 @@ Route::middleware(['auth'])->group(function () {
             Route::get('/{template}/edit', [InvitationTemplateController::class, 'edit'])->name('invitation-templates.edit');
             Route::put('/{template}', [InvitationTemplateController::class, 'update'])->name('invitation-templates.update');
             Route::delete('/{template}', [InvitationTemplateController::class, 'destroy'])->name('invitation-templates.destroy');
+            Route::get('/{template}/preview', [InvitationTemplateController::class, 'preview'])->name('invitation-templates.preview');
         });
 
         // Scanner Management (Admin/Super Admin only)
@@ -103,5 +96,8 @@ Route::middleware(['auth'])->group(function () {
 
 // Guest QR Code page (public)
 Route::get('/guest/{code}', [GuestController::class, 'showByQr'])->name('guest.show');
+
+// Guest Invitation page (public)
+Route::get('/invitation/{eventSlug}/{guestId}', [InvitationTemplateController::class, 'showInvitation'])->name('invitation.show');
 
 require __DIR__.'/auth.php';

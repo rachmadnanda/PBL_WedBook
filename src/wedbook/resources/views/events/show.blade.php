@@ -29,6 +29,21 @@
             </div>
 
             <div class="space-y-6">
+                <!-- Couple Names (if set) -->
+                @if($event->groom_name || $event->bride_name)
+                    <div class="bg-gradient-to-r from-pink-50 to-rose-50 rounded-xl p-6 border-2 border-pink-200">
+                        <h3 class="text-sm font-semibold text-pink-700 uppercase tracking-wider mb-3">👰 The Couple</h3>
+                        <div class="space-y-2">
+                            @if($event->groom_name)
+                                <p class="text-lg font-bold text-pink-900">🤵 {{ $event->groom_name }}</p>
+                            @endif
+                            @if($event->bride_name)
+                                <p class="text-lg font-bold text-pink-900">👰 {{ $event->bride_name }}</p>
+                            @endif
+                        </div>
+                    </div>
+                @endif
+
                 <div>
                     <h3 class="text-sm font-semibold text-gray-500 uppercase tracking-wider mb-2">Date & Time</h3>
                     <p class="text-2xl font-bold text-gray-900">{{ \Carbon\Carbon::parse($event->event_date)->format('l, d F Y') }}</p>
@@ -148,51 +163,6 @@
             {{ $event->guests->count() > 0 ? round(($event->guests->where('check_in_status', true)->count() / $event->guests->count()) * 100) : 0 }}%
         </div>
         <p class="text-sm font-semibold text-gray-600">Attendance</p>
-    </div>
-</div>
-@endsection
-                                <form action="{{ route('invitation-templates.destroy', [$event, $template]) }}" method="POST" class="inline">
-                                    @csrf @method('DELETE')
-                                    <button type="submit" class="text-red-500 hover:text-red-700 text-sm" onclick="return confirm('Delete?')">Delete</button>
-                                </form>
-                            </div>
-                        </div>
-                    @endforeach
-                </div>
-            @else
-                <p class="text-[#8b7355] text-sm">No templates yet. <a href="{{ route('invitation-templates.create', $event) }}" class="text-[#d4b88c] hover:text-[#c4a26a] font-medium">Create one →</a></p>
-            @endif
-        </div>
-    </div>
-
-    @if($event->cover_image)
-    <div>
-        <div class="bg-white rounded-2xl shadow-sm border border-[#e8e0d5] p-4">
-            <img src="{{ asset('storage/' . $event->cover_image) }}" class="w-full rounded-xl">
-        </div>
-    </div>
-    @endif
-</div>
-
-<!-- Guests Statistics -->
-<div class="grid grid-cols-4 gap-4 mt-6">
-    <div class="bg-white rounded-2xl shadow-sm border border-[#e8e0d5] p-4 text-center">
-        <p class="text-sm text-[#8b7355]">Total Guests</p>
-        <p class="text-3xl font-bold text-[#3c2a1f]">{{ $event->guests->count() }}</p>
-    </div>
-    <div class="bg-white rounded-2xl shadow-sm border border-[#e8e0d5] p-4 text-center">
-        <p class="text-sm text-[#8b7355]">Checked In</p>
-        <p class="text-3xl font-bold text-green-600">{{ $event->guests->where('check_in_status', true)->count() }}</p>
-    </div>
-    <div class="bg-white rounded-2xl shadow-sm border border-[#e8e0d5] p-4 text-center">
-        <p class="text-sm text-[#8b7355]">Souvenir Given</p>
-        <p class="text-3xl font-bold text-purple-600">{{ $event->guests->where('souvenir_taken', true)->count() }}</p>
-    </div>
-    <div class="bg-white rounded-2xl shadow-sm border border-[#e8e0d5] p-4 text-center">
-        <p class="text-sm text-[#8b7355]">Attendance %</p>
-        <p class="text-3xl font-bold text-blue-600">
-            {{ $event->guests->count() > 0 ? round(($event->guests->where('check_in_status', true)->count() / $event->guests->count()) * 100) : 0 }}%
-        </p>
     </div>
 </div>
 @endsection
