@@ -7,14 +7,17 @@ use App\Http\Controllers\GuestController;
 use App\Http\Controllers\ScannerController;
 use App\Http\Controllers\InvitationTemplateController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\LandingController;
 use App\Models\Event;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return redirect('/dashboard');
-});
+// Landing Page
+Route::get('/', [LandingController::class, 'index'])->name('landing');
+
+// Redirect ke landing jika user belum login, ke dashboard jika sudah
+Route::redirect('/home', '/dashboard');
 
 Route::middleware(['auth'])->group(function () {
     // Dashboard
