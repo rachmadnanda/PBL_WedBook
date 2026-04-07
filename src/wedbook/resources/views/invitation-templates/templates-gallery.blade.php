@@ -53,9 +53,9 @@
                                 </button>
                             </form>
                         </div>
-                        <button onclick="previewTemplate({{ $template->id }}, '{{ $template->template_name }}')" class="w-full border border-gray-300 dark:border-gray-600 py-2 px-3 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition">
+                        <a href="{{ route('invitation-templates.preview', [$event, $template]) }}" class="w-full border border-gray-300 dark:border-gray-600 py-2 px-3 rounded-lg text-sm hover:bg-gray-100 dark:hover:bg-gray-700 transition block text-center">
                             <i class="fas fa-eye mr-1"></i> Preview
-                        </button>
+                        </a>
                     </div>
                 </div>
             @empty
@@ -71,6 +71,27 @@
     <!-- Right Sidebar -->
     <aside class="w-80 hidden lg:block">
         <div class="sticky top-20 space-y-6">
+            <!-- Bride & Groom Names -->
+            <div class="bg-gradient-to-br from-pink-50 to-red-50 dark:from-pink-900/20 dark:to-red-900/20 rounded-2xl p-6 border border-pink-200 dark:border-pink-800">
+                <h3 class="font-bold text-gray-900 dark:text-white mb-4 flex items-center gap-2">
+                    <i class="fas fa-heart text-red-600"></i> Couple Names
+                </h3>
+                <form method="POST" action="{{ route('events.update', $event) }}" class="space-y-3">
+                    @csrf @method('PUT')
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Groom Name</label>
+                        <input type="text" name="groom_name" value="{{ $event->groom_name }}" placeholder="Enter groom name" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white focus:ring-pink-500 focus:border-pink-500">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">Bride Name</label>
+                        <input type="text" name="bride_name" value="{{ $event->bride_name }}" placeholder="Enter bride name" class="w-full px-3 py-2 border border-gray-300 dark:border-gray-600 rounded-lg dark:bg-gray-700 dark:text-white focus:ring-pink-500 focus:border-pink-500">
+                    </div>
+                    <button type="submit" class="w-full bg-pink-600 hover:bg-pink-700 text-white font-semibold py-2 px-4 rounded-lg transition">
+                        <i class="fas fa-save mr-2"></i> Save Names
+                    </button>
+                </form>
+            </div>
+
             <!-- Create Template Card -->
             <div class="bg-gradient-to-br from-amber-500 to-orange-600 rounded-2xl p-6 text-white shadow-lg">
                 <div class="text-3xl mb-2">✨</div>
@@ -140,8 +161,6 @@
 </div>
 
 <script>
-function previewTemplate(templateId, templateName) {
-    alert('Preview for: ' + templateName + '\nFeature coming soon!');
-}
+// Preview functionality handled by route links
 </script>
 @endsection

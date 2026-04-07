@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Event;
+use App\Models\Guest;
 use App\Models\InvitationTemplate;
 use Illuminate\Http\Request;
 
@@ -81,5 +82,38 @@ class InvitationTemplateController extends Controller
         $template->delete();
 
         return redirect()->route('events.show', $event)->with('success', 'Invitation template deleted successfully!');
+    }
+
+    public function preview(Event $event, InvitationTemplate $template)
+    {
+        $this->authorize('view', $event);
+        
+        // Get first guest for preview
+        $guest = $event->guests()->first();
+        
+        if (!$guest) {
+            return redirect()->route('invitation-templates.index', $event)
+                ->with('error', 'No guests found for preview');
+        }
+        
+        return view('invitation-templates.preview', compact('event', 'template', 'guest'));
+    }
+
+    public function showInvitation($eventSlug, $guestId)
+    {
+        $event = Event::where('slug', $eventSlug)->firstOrFail();
+        $guest = Guest::findOrFail($guestId);
+        
+        if ($guest->event_id !== $event->id) {
+            abort(403);
+        }
+        
+        $template = $event->activeTemplate() ?? $event->invitationTemplates()->first();
+        
+        if (!$template) {
+            abort(404, 'No invitation template found');
+        }
+        
+        return view('invitation-templates.show', compact('event', 'template', 'guest'));
     }
 }

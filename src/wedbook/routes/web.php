@@ -76,6 +76,7 @@ Route::middleware(['auth'])->group(function () {
             Route::get('/{template}/edit', [InvitationTemplateController::class, 'edit'])->name('invitation-templates.edit');
             Route::put('/{template}', [InvitationTemplateController::class, 'update'])->name('invitation-templates.update');
             Route::delete('/{template}', [InvitationTemplateController::class, 'destroy'])->name('invitation-templates.destroy');
+            Route::get('/{template}/preview', [InvitationTemplateController::class, 'preview'])->name('invitation-templates.preview');
         });
     });
 
@@ -90,5 +91,8 @@ Route::middleware(['auth'])->group(function () {
 
 // Guest QR Code page (public)
 Route::get('/guest/{code}', [GuestController::class, 'showByQr'])->name('guest.show');
+
+// Guest Invitation page (public)
+Route::get('/invitation/{eventSlug}/{guestId}', [InvitationTemplateController::class, 'showInvitation'])->name('invitation.show');
 
 require __DIR__.'/auth.php';

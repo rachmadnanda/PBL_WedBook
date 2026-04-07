@@ -10,7 +10,7 @@ use Illuminate\Support\Str;
 class Event extends Model
 {
     protected $fillable = [
-        'user_id', 'title', 'slug', 'event_date', 'event_time',
+        'user_id', 'title', 'groom_name', 'bride_name', 'slug', 'event_date', 'event_time',
         'venue_name', 'venue_address', 'google_maps_link', 'cover_image', 'status'
     ];
 
