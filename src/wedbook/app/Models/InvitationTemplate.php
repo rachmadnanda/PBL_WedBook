@@ -8,9 +8,9 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class InvitationTemplate extends Model
 {
     protected $fillable = [
-        'event_id', 'template_name', 'message', 'background_color',
+        'event_id', 'template_name', 'template_image', 'message', 'background_color',
         'text_color', 'accent_color', 'custom_fields', 'include_qr_code',
-        'include_map_link'
+        'include_map_link', 'qr_position', 'guest_name_position'
     ];
 
     protected $casts = [
