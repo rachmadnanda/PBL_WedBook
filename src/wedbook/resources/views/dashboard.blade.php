@@ -202,20 +202,20 @@
         <i class="fas fa-lightning"></i> Quick Actions
     </h3>
     <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <a href="{{ route('events.create') }}" class="px-4 py-3 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-lg text-white text-center font-medium transition-all flex flex-col items-center gap-2">
-            <i class="fas fa-calendar-plus text-lg"></i>
+        <a href="{{ route('events.create') }}" class="px-4 py-3 bg-white rounded-lg text-gray-900 text-center font-medium transition-all flex flex-col items-center gap-2 hover:bg-gray-50 hover:shadow-md">
+            <i class="fas fa-calendar-plus text-lg text-amber-600"></i>
             <span class="text-sm">Create Event</span>
         </a>
-        <a href="{{ route('guests.create') }}" class="px-4 py-3 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-lg text-white text-center font-medium transition-all flex flex-col items-center gap-2">
-            <i class="fas fa-user-plus text-lg"></i>
+        <a href="{{ route('guests.create') }}" class="px-4 py-3 bg-white rounded-lg text-gray-900 text-center font-medium transition-all flex flex-col items-center gap-2 hover:bg-gray-50 hover:shadow-md">
+            <i class="fas fa-user-plus text-lg text-amber-600"></i>
             <span class="text-sm">Add Guest</span>
         </a>
-        <a href="{{ route('guests.import-form') }}" class="px-4 py-3 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-lg text-white text-center font-medium transition-all flex flex-col items-center gap-2">
-            <i class="fas fa-upload text-lg"></i>
+        <a href="{{ route('guests.import-form') }}" class="px-4 py-3 bg-white rounded-lg text-gray-900 text-center font-medium transition-all flex flex-col items-center gap-2 hover:bg-gray-50 hover:shadow-md">
+            <i class="fas fa-upload text-lg text-amber-600"></i>
             <span class="text-sm">Import Guests</span>
         </a>
-        <a href="{{ route('guests.index') }}" class="px-4 py-3 bg-white bg-opacity-20 hover:bg-opacity-30 rounded-lg text-white text-center font-medium transition-all flex flex-col items-center gap-2">
-            <i class="fas fa-list text-lg"></i>
+        <a href="{{ route('guests.index') }}" class="px-4 py-3 bg-white rounded-lg text-gray-900 text-center font-medium transition-all flex flex-col items-center gap-2 hover:bg-gray-50 hover:shadow-md">
+            <i class="fas fa-list text-lg text-amber-600"></i>
             <span class="text-sm">View All</span>
         </a>
     </div>

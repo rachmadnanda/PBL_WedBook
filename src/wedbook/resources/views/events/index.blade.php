@@ -28,7 +28,7 @@
         <h1 class="text-4xl font-bold text-gray-900">My Events</h1>
         <p class="text-gray-600 mt-2">Manage and organize your events</p>
     </div>
-    <a href="{{ route('events.create') }}" class="btn-gradient text-white px-5 py-2 rounded-xl transition flex items-center gap-2">
+    <a href="{{ route('events.create') }}" class="bg-amber-600 hover:bg-amber-700 text-white px-5 py-2 rounded-xl transition flex items-center gap-2 font-medium">
         <i class="fas fa-plus"></i> Create Event
     </a>
 </div>
@@ -53,7 +53,11 @@
         <tbody class="divide-y divide-gray-200">
             @forelse($events as $event)
             <tr class="hover:bg-gray-50 transition">
-                <td class="px-6 py-4 font-medium text-gray-900">{{ $event->title }}</td>
+                <td class="px-6 py-4 font-medium">
+                    <a href="{{ route('events.show', $event->id) }}" class="text-amber-600 hover:text-amber-700 hover:underline transition">
+                        {{ $event->title }}
+                    </a>
+                </td>
                 <td class="px-6 py-4 text-gray-600">{{ \Carbon\Carbon::parse($event->event_date)->format('d M Y') }}</td>
                 <td class="px-6 py-4 text-gray-600">{{ $event->venue_name }}</td>
                 <td class="px-6 py-4">
