@@ -5,6 +5,7 @@ use App\Http\Controllers\EventController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\ScannerController;
+use App\Http\Controllers\ScannerManagementController;
 use App\Http\Controllers\InvitationTemplateController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\LandingController;
@@ -76,6 +77,18 @@ Route::middleware(['auth'])->group(function () {
             Route::get('/{template}/edit', [InvitationTemplateController::class, 'edit'])->name('invitation-templates.edit');
             Route::put('/{template}', [InvitationTemplateController::class, 'update'])->name('invitation-templates.update');
             Route::delete('/{template}', [InvitationTemplateController::class, 'destroy'])->name('invitation-templates.destroy');
+        });
+
+        // Scanner Management (Admin/Super Admin only)
+        Route::prefix('admin/scanners')->name('admin.scanners.')->group(function () {
+            Route::get('/', [ScannerManagementController::class, 'index'])->name('index');
+            Route::get('/create', [ScannerManagementController::class, 'create'])->name('create');
+            Route::post('/', [ScannerManagementController::class, 'store'])->name('store');
+            Route::get('/{scanner}', [ScannerManagementController::class, 'show'])->name('show');
+            Route::get('/{scanner}/edit', [ScannerManagementController::class, 'edit'])->name('edit');
+            Route::put('/{scanner}', [ScannerManagementController::class, 'update'])->name('update');
+            Route::delete('/{scanner}', [ScannerManagementController::class, 'destroy'])->name('destroy');
+            Route::post('/{scanner}/reassign', [ScannerManagementController::class, 'reassign'])->name('reassign');
         });
     });
 

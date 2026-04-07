@@ -122,10 +122,14 @@
             </div>
 
             <nav class="flex-1 p-4 space-y-1 overflow-y-auto">
+                {{-- All users can access dashboard --}}
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition-all group {{ request()->routeIs('dashboard') ? 'sidebar-active text-white' : '' }}">
                     <i class="fas fa-chart-line w-5"></i>
                     <span class="font-medium text-sm">Dashboard</span>
                 </a>
+
+                {{-- Admin menu --}}
+                @if(Auth::user()->role === 'admin' || Auth::user()->role === 'super_admin')
                 <a href="{{ route('events.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition-all {{ request()->routeIs('events.*') ? 'sidebar-active text-white' : '' }}">
                     <i class="fas fa-calendar-check w-5"></i>
                     <span class="font-medium text-sm">Events</span>
@@ -138,6 +142,17 @@
                     <i class="fas fa-envelope-open-text w-5"></i>
                     <span class="font-medium text-sm">Invitation Templates</span>
                 </a>
+                @endif
+
+                {{-- Scanner menu --}}
+                @if(Auth::user()->role === 'scanner')
+                <a href="{{ route('scanner.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition-all {{ request()->routeIs('scanner.*') ? 'sidebar-active text-white' : '' }}">
+                    <i class="fas fa-qrcode w-5"></i>
+                    <span class="font-medium text-sm">QR Scanner</span>
+                </a>
+                @endif
+
+                {{-- Settings for all users --}}
                 <a href="{{ route('settings') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition-all {{ request()->routeIs('settings') || request()->routeIs('profile.*') ? 'sidebar-active text-white' : '' }}">
                     <i class="fas fa-gear w-5"></i>
                     <span class="font-medium text-sm">Settings</span>

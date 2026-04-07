@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Event;
+use App\Models\EventScanner;
 use App\Models\Guest;
 use App\Models\ScanLog;
 use Illuminate\Http\Request;
@@ -9,9 +11,38 @@ use Illuminate\Support\Facades\Auth;
 
 class ScannerController extends Controller
 {
+    /**
+     * Get the event assigned to current scanner
+     */
+    private function getAssignedEvent()
+    {
+        $assignment = EventScanner::where('user_id', Auth::id())->first();
+        
+        if (!$assignment) {
+            abort(403, 'You are not assigned to any event');
+        }
+        
+        return $assignment->event;
+    }
+
     public function index()
     {
-        return view('scanner.index');
+        $event = $this->getAssignedEvent();
+        
+        $totalGuests = $event->guests()->count();
+        $checkedIn = $event->guests()->where('check_in_status', true)->count();
+        $souvenirGiven = $event->guests()->where('souvenir_taken', true)->count();
+        $pending = $totalGuests - $checkedIn;
+        
+        // Get recent scans from this event
+        $recentScans = ScanLog::whereIn('guest_id', $event->guests()->pluck('id'))
+            ->where('scanner_id', Auth::id())
+            ->orderByDesc('scanned_at')
+            ->limit(10)
+            ->with('guest')
+            ->get();
+        
+        return view('scanner.index', compact('event', 'totalGuests', 'checkedIn', 'souvenirGiven', 'pending', 'recentScans'));
     }
 
     /**
@@ -19,10 +50,14 @@ class ScannerController extends Controller
      */
     public function checkIn(Request $request)
     {
-        $guest = Guest::where('qr_code', $request->qr_code)->first();
+        $event = $this->getAssignedEvent();
+        
+        $guest = Guest::where('qr_code', $request->qr_code)
+            ->where('event_id', $event->id)
+            ->first();
 
         if (!$guest) {
-            return response()->json(['error' => 'Guest tidak ditemukan'], 404);
+            return response()->json(['error' => 'Guest tidak ditemukan di event ini'], 404);
         }
 
         // Prevent double check-in
@@ -49,7 +84,8 @@ class ScannerController extends Controller
         return response()->json([
             'success' => true,
             'message' => "Selamat datang, {$guest->name}! Souvenir diberikan.",
-            'guest' => $guest
+            'guest' => $guest,
+            'category' => $guest->category
         ]);
     }
 
@@ -63,7 +99,11 @@ class ScannerController extends Controller
 
     public function scan(Request $request)
     {
-        $guest = Guest::where('qr_code', $request->qr_code)->first();
+        $event = $this->getAssignedEvent();
+        
+        $guest = Guest::where('qr_code', $request->qr_code)
+            ->where('event_id', $event->id)
+            ->first();
 
         if (!$guest) {
             return response()->json(['error' => 'Invalid QR Code'], 404);
