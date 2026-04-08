@@ -146,7 +146,7 @@
                 <div>
                     <div class="w-6 h-6 bg-white/80 rounded mb-6"></div>
                     <h3 class="serif-font text-3xl font-normal mb-4">Souvenir & Gift Tracking</h3>
-                    <p class="text-white/80 text-sm mb-6">Manage distribution logs and gift registries in real-time. Ensure every guest leaves with a memory.</p>
+                    <p class="text-white/80 text-sm mb-6">Manage Distribution logs and gift registries in real-time. Ensure every guest leaves with a memory.</p>
                 </div>
                 <div>
                     <div class="w-full h-1 bg-white/20 rounded-full mb-4 overflow-hidden">
