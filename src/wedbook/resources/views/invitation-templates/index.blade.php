@@ -7,7 +7,7 @@
     <!-- Header -->
     <div class="mb-12">
         <h1 class="text-4xl font-bold text-gray-900">Invitation Templates</h1>
-        <p class="text-gray-600 mt-2">Choose an event to create and manage invitation templates</p>
+        <p class="text-gray-600 mt-2">Choose an event to Create and manage invitation templates</p>
     </div>
 
     @if($events->count() > 0)

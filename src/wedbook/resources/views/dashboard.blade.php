@@ -1,223 +1,296 @@
-@extends('layouts.app')
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Wedbook Curator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Liberation+Serif&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Manrope', sans-serif; background-color: #ffffff; }
+        .serif-font { font-family: 'Liberation Serif', serif; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-stone-900">
 
-@section('title', 'Dashboard')
-
-@section('content')
-<style>
-    .dashboard-panel {
-        background: #ffffff;
-        border: 1px solid #e5e7eb;
-    }
-
-    .dashboard-panel-header {
-        background: linear-gradient(to right, #f9fafb, #ffffff);
-        border-bottom: 1px solid #e5e7eb;
-    }
-
-    .dashboard-row:hover {
-        background: #f9fafb;
-    }
-</style>
-
-<!-- Welcome Section -->
-<div class="mb-8">
-    <div class="flex items-center justify-between">
-        <div>
-            <h1 class="text-4xl font-bold text-gray-900">Welcome back, {{ Auth::user()->name }}! 👋</h1>
-            <p class="text-gray-600 mt-2">Here's an overview of your events and guests</p>
+    <aside class="w-64 bg-[#f8f6f4] h-full flex flex-col shadow-[4px_0_24px_rgba(0,0,0,0.02)] z-20 flex-shrink-0">
+        <div class="p-8 pb-4">
+            <h1 class="serif-font text-2xl text-[#8b7355] mb-1">Wedbook</h1>
+            <p class="text-[10px] text-stone-500 font-bold uppercase tracking-widest">The Heritage Curator</p>
         </div>
-    </div>
-</div>
 
-<!-- Stats Grid -->
-<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
-    <!-- Total Events -->
-    <div class="dashboard-panel rounded-xl shadow-sm p-6 card-premium">
-        <div class="flex items-center justify-between mb-4">
-            <div class="w-14 h-14 bg-gradient-to-br from-amber-100 to-amber-200 rounded-xl flex items-center justify-center">
-                <i class="fas fa-calendar-days text-2xl text-amber-700"></i>
-            </div>
-            <span class="px-3 py-1 bg-amber-100 text-amber-700 text-xs font-semibold rounded-full">Active</span>
-        </div>
-        <p class="text-gray-500 text-sm font-medium uppercase tracking-wide mb-1">Total Events</p>
-        <p class="text-3xl font-bold text-gray-900">{{ $totalEvents ?? 0 }}</p>
-        <p class="text-xs text-amber-600 font-medium mt-3">
-            <i class="fas fa-calendar-plus mr-1"></i> Manage your events
-        </p>
-    </div>
-
-    <!-- Total Guests -->
-    <div class="dashboard-panel rounded-xl shadow-sm p-6 card-premium">
-        <div class="flex items-center justify-between mb-4">
-            <div class="w-14 h-14 bg-gradient-to-br from-orange-100 to-orange-200 rounded-xl flex items-center justify-center">
-                <i class="fas fa-users text-2xl text-orange-700"></i>
-            </div>
-            <span class="px-3 py-1 bg-orange-100 text-orange-700 text-xs font-semibold rounded-full">Total</span>
-        </div>
-        <p class="text-gray-500 text-sm font-medium uppercase tracking-wide mb-1">Total Guests</p>
-        <p class="text-3xl font-bold text-gray-900">{{ $totalGuests ?? 0 }}</p>
-        <p class="text-xs text-orange-600 font-medium mt-3">
-            <i class="fas fa-users-line mr-1"></i> Across all events
-        </p>
-    </div>
-
-    <!-- Checked In -->
-    <div class="dashboard-panel rounded-xl shadow-sm p-6 card-premium">
-        <div class="flex items-center justify-between mb-4">
-            <div class="w-14 h-14 bg-gradient-to-br from-green-100 to-green-200 rounded-xl flex items-center justify-center">
-                <i class="fas fa-check-circle text-2xl text-green-700"></i>
-            </div>
-            <span class="px-3 py-1 bg-green-100 text-green-700 text-xs font-semibold rounded-full">{{ ($totalGuests ?? 0) > 0 ? round((($totalCheckIns ?? 0) / ($totalGuests ?? 1)) * 100) : 0 }}%</span>
-        </div>
-        <p class="text-gray-500 text-sm font-medium uppercase tracking-wide mb-1">Checked In</p>
-        <p class="text-3xl font-bold text-gray-900">{{ $totalCheckIns ?? 0 }}</p>
-        <p class="text-xs text-green-600 font-medium mt-3">
-            <i class="fas fa-arrow-trend-up mr-1"></i> {{ ($totalGuests ?? 0) > 0 ? round((($totalCheckIns ?? 0) / ($totalGuests ?? 1)) * 100) : 0 }}% Attendance
-        </p>
-    </div>
-
-    <!-- Souvenirs -->
-    <div class="dashboard-panel rounded-xl shadow-sm p-6 card-premium">
-        <div class="flex items-center justify-between mb-4">
-            <div class="w-14 h-14 bg-gradient-to-br from-rose-100 to-rose-200 rounded-xl flex items-center justify-center">
-                <i class="fas fa-gift text-2xl text-rose-700"></i>
-            </div>
-            <span class="px-3 py-1 bg-rose-100 text-rose-700 text-xs font-semibold rounded-full">Distributed</span>
-        </div>
-        <p class="text-gray-500 text-sm font-medium uppercase tracking-wide mb-1">Souvenirs Given</p>
-        <p class="text-3xl font-bold text-gray-900">{{ $totalSouvenirs ?? 0 }}</p>
-        <p class="text-xs text-rose-600 font-medium mt-3">
-            <i class="fas fa-package mr-1"></i> {{ ($totalGuests ?? 0) > 0 ? round((($totalSouvenirs ?? 0) / ($totalGuests ?? 1)) * 100) : 0 }}% Distributed
-        </p>
-    </div>
-</div>
-
-<!-- Recent Activity Section -->
-<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-    <!-- Recent Events -->
-    <div class="dashboard-panel rounded-xl shadow-sm overflow-hidden card-premium">
-        <div class="dashboard-panel-header px-6 py-5 flex justify-between items-center">
-            <h2 class="text-lg font-semibold text-gray-900 flex items-center gap-3">
-                <i class="fas fa-calendar-days text-amber-600"></i> Recent Events
-            </h2>
-            <a href="{{ route('events.index') }}" class="text-amber-600 hover:text-amber-700 text-sm font-medium flex items-center gap-1 transition-all">
-                View All <i class="fas fa-arrow-right text-xs"></i>
+        <nav class="flex-1 px-4 pt-6 space-y-1">
+            <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-4 py-3 bg-white rounded-xl shadow-sm text-[#7a5d47] font-bold">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+                Dashboard
             </a>
+            <a href="{{ route('events.index') }}" class="flex items-center gap-3 px-4 py-3 text-stone-600 hover:bg-stone-200/50 rounded-xl transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                Acara
+            </a>
+            <a href="{{ route('guests.index') }}" class="flex items-center gap-3 px-4 py-3 text-stone-600 hover:bg-stone-200/50 rounded-xl transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                Daftar Tamu
+            </a>
+            <a href="{{ route('invitation-templates.home') }}" class="flex items-center gap-3 px-4 py-3 text-stone-600 hover:bg-stone-200/50 rounded-xl transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+                Template Undangan
+            </a>
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-stone-600 hover:bg-stone-200/50 rounded-xl transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                Reports
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-stone-200 space-y-2">
+            <a href="#" class="flex items-center gap-3 px-4 py-3 text-stone-600 hover:bg-stone-200/50 rounded-xl transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                Help Center
+            </a>
+            <form method="POST" action="{{ route('logout') }}" class="w-full">
+                @csrf
+                <button type="submit" class="w-full flex items-center gap-3 px-4 py-3 bg-[#7a5d47] text-white rounded-xl hover:bg-[#6a4f3d] transition-colors font-bold">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+                    Log out
+                </button>
+            </form>
         </div>
-        <div class="divide-y divide-gray-200">
-            @forelse($recentEvents ?? [] as $event)
-            <div class="dashboard-row px-6 py-4 transition-all group">
-                <div class="flex justify-between items-start mb-2">
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full overflow-hidden bg-white">
+        
+        <header class="h-20 px-10 flex items-center justify-end flex-shrink-0">
+            <div class="flex items-center gap-4">
+                <div class="text-right">
+                    <p class="text-sm font-bold text-stone-900">Eleanor Vance</p>
+                    <p class="text-[10px] font-bold text-stone-500 uppercase tracking-widest">Lead Curator</p>
+                </div>
+                <img src="https://ui-avatars.com/api/?name=Eleanor+Vance&background=1c1917&color=fff" alt="Profile" class="w-10 h-10 rounded-full border border-stone-200">
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-10 pt-4">
+            
+            <div class="mb-10">
+                <h2 class="serif-font text-5xl text-stone-900 mb-2">Welcome back, Curator.</h2>
+                <p class="text-stone-500 text-base">Here is your heritage landscape for June 12th, 2024.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12">
+                
+                <div class="bg-[#fceded] rounded-2xl p-6 flex flex-col justify-between h-40">
+                    <p class="text-[10px] font-bold text-stone-600 uppercase tracking-widest">Total Acara Yang Dikelola</p>
+                    <div class="flex items-end gap-3">
+                        <span class="serif-font text-6xl text-[#7a5d47]">42</span>
+                        <span class="text-sm font-bold text-[#7a5d47] mb-2">+3 this<br>week</span>
+                    </div>
+                </div>
+
+                <div class="bg-[#7a5d47] rounded-2xl p-6 flex flex-col justify-between h-40 shadow-lg shadow-[#7a5d47]/20">
+                    <p class="text-[10px] font-bold text-white/80 uppercase tracking-widest">Active Guest Base</p>
+                    <span class="serif-font text-6xl text-white">1,284</span>
+                </div>
+
+                <div class="bg-[#ccfbf1] rounded-2xl p-6 flex items-center justify-between h-40">
+                    <div class="flex flex-col justify-between h-full">
+                        <p class="text-[10px] font-bold text-teal-800 uppercase tracking-widest">Rata-Rata<br>Kehadiran Tamu</p>
+                        <span class="serif-font text-6xl text-teal-900">88<span class="text-3xl">%</span></span>
+                    </div>
+                    <div class="relative w-20 h-20 flex items-center justify-center">
+                        <svg class="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
+                            <path class="text-teal-200" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                            <path class="text-teal-600" stroke-dasharray="88, 100" stroke-width="3" stroke="currentColor" fill="none" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" />
+                        </svg>
+                        <span class="absolute text-teal-900 font-bold text-xs">QR</span>
+                    </div>
+                </div>
+
+                <div class="bg-[#fed7aa] rounded-2xl p-6 flex flex-col justify-between h-40">
+                    <p class="text-[10px] font-bold text-orange-800 uppercase tracking-widest">Souvenirs Delivered</p>
                     <div>
-                        <p class="font-semibold text-gray-900 group-hover:text-amber-600 transition">{{ $event->title }}</p>
-                        <div class="flex items-center gap-4 mt-2 text-sm text-gray-600">
-                            <span class="flex items-center gap-1">
-                                <i class="fas fa-users text-amber-600"></i>
-                                {{ $event->guests->count() }} RSVP
-                            </span>
-                            <span class="flex items-center gap-1">
-                                <i class="fas fa-check text-emerald-500"></i>
-                                {{ $event->guests->where('check_in_status', true)->count() }} Checked
-                            </span>
+                        <span class="serif-font text-6xl text-orange-950 block leading-tight">942</span>
+                        <span class="inline-block px-2 py-1 bg-orange-900/10 text-orange-800 text-[10px] font-bold rounded uppercase">80% Target</span>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                
+                <div class="lg:col-span-2">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="serif-font text-3xl text-stone-900">Active Heritage Tracks</h3>
+                        <a href="{{ route('events.index') }}" class="text-sm font-bold text-stone-500 hover:text-stone-900 uppercase tracking-widest underline">Lihat Arsip</a>
+                    </div>
+
+                    <div class="bg-[#faf9f8] rounded-2xl overflow-hidden border border-stone-200/60">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-stone-200/50 text-[10px] font-bold text-stone-500 uppercase tracking-widest border-b border-stone-200/60">
+                                    <th class="px-6 py-4 font-bold">Acara</th>
+                                    <th class="px-6 py-4 font-bold">Kehadiran Tamu</th>
+                                    <th class="px-6 py-4 font-bold">Status</th>
+                                    <th class="px-6 py-4 text-right font-bold">Aktivitas</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-stone-200/60">
+                                <tr class="hover:bg-white transition-colors">
+                                    <td class="px-6 py-5">
+                                        <div class="flex items-center gap-4">
+                                            <div class="w-10 h-12 bg-stone-200 rounded-lg flex items-center justify-center text-stone-500">
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-sm text-stone-900">Daud dan Rosa Intimate Wedding</p>
+                                                <p class="text-xs text-stone-500 mt-0.5">Convention Hall A • June 14</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        <span class="serif-font text-2xl text-stone-900">450</span>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        <span class="inline-block px-3 py-1 bg-blue-100 text-blue-700 text-[10px] font-bold rounded-full uppercase">Active</span>
+                                    </td>
+                                    <td class="px-6 py-5 text-right">
+                                        <div class="flex justify-end -space-x-2">
+                                            <img class="w-8 h-8 rounded-full border-2 border-white" src="https://i.pravatar.cc/100?img=11" alt="Avatar">
+                                            <img class="w-8 h-8 rounded-full border-2 border-white" src="https://i.pravatar.cc/100?img=12" alt="Avatar">
+                                            <div class="w-8 h-8 rounded-full border-2 border-white bg-[#7a5d47] flex items-center justify-center text-[10px] font-bold text-white z-10">+42</div>
+                                        </div>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-white transition-colors">
+                                    <td class="px-6 py-5">
+                                        <div class="flex items-center gap-4">
+                                            <div class="w-10 h-12 bg-stone-200 rounded-lg flex items-center justify-center text-stone-500">
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l9-5-9-5-9 5 9 5z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z"></path></svg>
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-sm text-stone-900">Class of 2024 Graduation</p>
+                                                <p class="text-xs text-stone-500 mt-0.5">Ivy Ridge University • June 18</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        <span class="serif-font text-2xl text-stone-900">820</span>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        <span class="inline-block px-3 py-1 bg-stone-200 text-stone-600 text-[10px] font-bold rounded-full uppercase">Drafting</span>
+                                    </td>
+                                    <td class="px-6 py-5 text-right">
+                                        <span class="text-xs font-bold text-stone-500">Awaiting RSVP</span>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-white transition-colors">
+                                    <td class="px-6 py-5">
+                                        <div class="flex items-center gap-4">
+                                            <div class="w-10 h-12 bg-stone-200 rounded-lg flex items-center justify-center text-stone-500">
+                                                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+                                            </div>
+                                            <div>
+                                                <p class="font-bold text-sm text-stone-900">Miller Family Reunion</p>
+                                                <p class="text-xs text-stone-500 mt-0.5">Sunset Estate • June 22</p>
+                                            </div>
+                                        </div>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        <span class="serif-font text-2xl text-stone-900">120</span>
+                                    </td>
+                                    <td class="px-6 py-5">
+                                        <span class="inline-block px-3 py-1 bg-orange-100 text-orange-700 text-[10px] font-bold rounded-full uppercase">Ready</span>
+                                    </td>
+                                    <td class="px-6 py-5 text-right flex justify-end">
+                                        <svg class="w-6 h-6 text-stone-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z"></path></svg>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    
+                    <div>
+                        <h3 class="serif-font text-3xl text-stone-900 mb-6">Live Journal</h3>
+                        <div class="bg-stone-50/80 backdrop-blur-sm border border-stone-200 rounded-2xl p-6">
+                            
+                            <div class="space-y-6 relative before:absolute before:inset-0 before:ml-5 before:-translate-x-px md:before:mx-auto md:before:translate-x-0 before:h-full before:w-0.5 before:bg-gradient-to-b before:from-transparent before:via-stone-300 before:to-transparent mb-6">
+                                
+                                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-white shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-sm z-10">
+                                        <img class="w-full h-full rounded-full" src="https://i.pravatar.cc/100?img=5" alt="Avatar">
+                                        <div class="absolute bottom-0 right-0 w-3 h-3 bg-[#7a5d47] border-2 border-white rounded-full"></div>
+                                    </div>
+                                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] pl-4 md:pl-0 md:group-odd:pr-4 md:group-even:pl-4">
+                                        <div class="flex items-center justify-between">
+                                            <p class="text-sm font-bold text-stone-900">Diana Ross</p>
+                                            <button class="text-stone-400 hover:text-stone-600">•••</button>
+                                        </div>
+                                        <p class="text-[10px] font-bold text-stone-500 uppercase tracking-wide mt-1">Checked in at Miller Reunion</p>
+                                        <p class="text-[10px] text-stone-400 mt-1">2 MINUTES AGO</p>
+                                    </div>
+                                </div>
+
+                                <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-white shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-sm z-10">
+                                        <img class="w-full h-full rounded-full" src="https://i.pravatar.cc/100?img=11" alt="Avatar">
+                                        <div class="absolute bottom-0 right-0 w-3 h-3 bg-stone-600 border-2 border-white rounded-full"></div>
+                                    </div>
+                                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] pl-4 md:pl-0 md:group-odd:pr-4 md:group-even:pl-4">
+                                        <div class="flex items-center justify-between">
+                                            <p class="text-sm font-bold text-stone-900">Marcus Thorne</p>
+                                            <button class="text-stone-400 hover:text-stone-600">•••</button>
+                                        </div>
+                                        <p class="text-[10px] font-bold text-stone-500 uppercase tracking-wide mt-1">Received "Tech Gold" Souvenir</p>
+                                        <p class="text-[10px] text-stone-400 mt-1">14 MINUTES AGO</p>
+                                    </div>
+                                </div>
+
+                                 <div class="relative flex items-center justify-between md:justify-normal md:odd:flex-row-reverse group is-active">
+                                    <div class="flex items-center justify-center w-10 h-10 rounded-full border-4 border-white bg-white shrink-0 md:order-1 md:group-odd:-translate-x-1/2 md:group-even:translate-x-1/2 shadow-sm z-10">
+                                        <img class="w-full h-full rounded-full" src="https://i.pravatar.cc/100?img=9" alt="Avatar">
+                                        <div class="absolute bottom-0 right-0 w-3 h-3 bg-[#7a5d47] border-2 border-white rounded-full"></div>
+                                    </div>
+                                    <div class="w-[calc(100%-4rem)] md:w-[calc(50%-2.5rem)] pl-4 md:pl-0 md:group-odd:pr-4 md:group-even:pl-4">
+                                        <div class="flex items-center justify-between">
+                                            <p class="text-sm font-bold text-stone-900">Lydia Grey</p>
+                                            <button class="text-stone-400 hover:text-stone-600">•••</button>
+                                        </div>
+                                        <p class="text-[10px] font-bold text-stone-500 uppercase tracking-wide mt-1">Checked in at Miller Reunion</p>
+                                        <p class="text-[10px] text-stone-400 mt-1">28 MINUTES AGO</p>
+                                    </div>
+                                </div>
+
+                            </div>
+
+                            <button class="w-full py-3 bg-stone-200/50 hover:bg-stone-200 text-stone-600 text-[10px] font-bold uppercase tracking-widest rounded-xl transition-colors">
+                                View Activity Stream
+                            </button>
                         </div>
                     </div>
-                    <span class="px-3 py-1 rounded-full text-xs font-semibold {{ $event->status == 'published' ? 'bg-emerald-100 text-emerald-700' : 'bg-gray-100 text-gray-700' }}">
-                        {{ ucfirst($event->status) }}
-                    </span>
-                </div>
-                <div class="flex items-center gap-4 text-xs text-gray-500 mt-3 pt-3 border-t border-gray-100">
-                    <span><i class="fas fa-calendar mr-1"></i> {{ \Carbon\Carbon::parse($event->event_date)->format('d M Y') }}</span>
-                    <span><i class="fas fa-map-pin mr-1"></i> {{ $event->venue_name }}</span>
-                </div>
-            </div>
-            @empty
-            <div class="px-6 py-12 text-center text-gray-500">
-                <i class="fas fa-calendar-plus text-5xl mb-3 opacity-20"></i>
-                <p class="font-semibold">No events yet</p>
-                <p class="text-sm mt-1">Create your first event to get started</p>
-                <a href="{{ route('events.create') }}" class="inline-block mt-4 btn-gradient px-5 py-2 rounded-lg text-sm text-white hover:shadow-lg transition-all font-medium">
-                    <i class="fas fa-plus mr-2"></i> Create Event
-                </a>
-            </div>
-            @endforelse
-        </div>
-    </div>
 
-    <!-- Recent Guests -->
-    <div class="dashboard-panel rounded-xl shadow-sm overflow-hidden card-premium">
-        <div class="dashboard-panel-header px-6 py-5 flex justify-between items-center">
-            <h2 class="text-lg font-semibold text-gray-900 flex items-center gap-3">
-                <i class="fas fa-people-group text-orange-600"></i> Recent Guests
-            </h2>
-            <a href="{{ route('guests.index') }}" class="text-amber-600 hover:text-amber-700 text-sm font-medium flex items-center gap-1 transition-all">
-                View All <i class="fas fa-arrow-right text-xs"></i>
-            </a>
-        </div>
-        <div class="divide-y divide-gray-200 max-h-96 overflow-y-auto">
-            @forelse($recentGuests ?? [] as $guest)
-            <div class="dashboard-row px-6 py-4 transition-all group">
-                <div class="flex justify-between items-start">
-                    <div class="flex-1">
-                        <p class="font-semibold text-gray-900 group-hover:text-orange-600 transition">{{ $guest->name }}</p>
-                        <div class="flex items-center gap-3 mt-2 text-xs text-gray-600">
-                            <span><i class="fas fa-phone text-gray-400"></i> {{ $guest->phone ?? '-' }}</span>
-                            <span><i class="fas fa-calendar text-gray-400"></i> {{ \Carbon\Carbon::parse($guest->created_at)->format('d M') }}</span>
+                    <a href="{{ route('events.create') }}" class="relative bg-[#7a5d47] rounded-2xl p-8 overflow-hidden group hover:shadow-lg transition-shadow cursor-pointer block">
+                        <div class="absolute -right-8 -top-8 w-40 h-40 bg-white/10 rounded-full blur-2xl"></div>
+                        <div class="relative z-10">
+                            <h4 class="serif-font text-3xl text-white mb-6">Plan a new<br>heritage chapter.</h4>
+                            <div class="flex items-center gap-2 text-white border-b border-white/30 pb-2 w-max group-hover:border-white transition-colors">
+                                <span class="text-[10px] font-bold uppercase tracking-widest">Create Event</span>
+                                <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                            </div>
                         </div>
-                    </div>
-                    <div class="flex gap-2 ml-3">
-                        @if($guest->check_in_status)
-                        <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-700 whitespace-nowrap">
-                            <i class="fas fa-check-circle"></i> Checked
-                        </span>
-                        @else
-                        <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold bg-gray-100 text-gray-600 whitespace-nowrap">
-                            <i class="fas fa-clock"></i> Pending
-                        </span>
-                        @endif
-                        @if($guest->souvenir_taken)
-                        <span class="inline-flex items-center gap-1 px-2 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-700 whitespace-nowrap">
-                            <i class="fas fa-gift"></i> Received
-                        </span>
-                        @endif
-                    </div>
+                    </a>
+
                 </div>
             </div>
-            @empty
-            <div class="px-6 py-12 text-center text-gray-500">
-                <i class="fas fa-user-plus text-5xl mb-3 opacity-20"></i>
-                <p class="font-semibold">No guests yet</p>
-                <p class="text-sm mt-1">Start adding guests to get them checked in</p>
-                <a href="{{ route('guests.create') }}" class="inline-block mt-4 btn-gradient px-5 py-2 rounded-lg text-sm text-white hover:shadow-lg transition-all font-medium">
-                    <i class="fas fa-plus mr-2"></i> Add Guest
-                </a>
-            </div>
-            @endforelse
-        </div>
-    </div>
-</div>
 
-<!-- Quick Actions -->
-<div class="bg-gradient-to-r from-amber-600 to-orange-700 rounded-xl shadow-lg p-8 text-white">
-    <h3 class="text-2xl font-bold mb-6 flex items-center gap-3">
-        <i class="fas fa-lightning"></i> Quick Actions
-    </h3>
-    <div class="grid grid-cols-2 md:grid-cols-4 gap-3">
-        <a href="{{ route('events.create') }}" class="px-4 py-3 bg-white rounded-lg text-gray-900 text-center font-medium transition-all flex flex-col items-center gap-2 hover:bg-gray-50 hover:shadow-md">
-            <i class="fas fa-calendar-plus text-lg text-amber-600"></i>
-            <span class="text-sm">Create Event</span>
-        </a>
-        <a href="{{ route('guests.create') }}" class="px-4 py-3 bg-white rounded-lg text-gray-900 text-center font-medium transition-all flex flex-col items-center gap-2 hover:bg-gray-50 hover:shadow-md">
-            <i class="fas fa-user-plus text-lg text-amber-600"></i>
-            <span class="text-sm">Add Guest</span>
-        </a>
-        <a href="{{ route('guests.import-form') }}" class="px-4 py-3 bg-white rounded-lg text-gray-900 text-center font-medium transition-all flex flex-col items-center gap-2 hover:bg-gray-50 hover:shadow-md">
-            <i class="fas fa-upload text-lg text-amber-600"></i>
-            <span class="text-sm">Import Guests</span>
-        </a>
-        <a href="{{ route('guests.index') }}" class="px-4 py-3 bg-white rounded-lg text-gray-900 text-center font-medium transition-all flex flex-col items-center gap-2 hover:bg-gray-50 hover:shadow-md">
-            <i class="fas fa-list text-lg text-amber-600"></i>
-            <span class="text-sm">View All</span>
-        </a>
-    </div>
-</div>
-@endsection
+        </div>
+
+    </main>
+
+    <button class="fixed bottom-8 right-8 w-14 h-14 bg-[#7a5d47] text-white rounded-full shadow-xl shadow-[#7a5d47]/30 flex items-center justify-center hover:scale-105 active:scale-95 transition-all lg:hidden z-50">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+    </button>
+
+</body>
+</html>
