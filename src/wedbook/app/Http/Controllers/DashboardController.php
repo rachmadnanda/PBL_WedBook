@@ -12,6 +12,11 @@ class DashboardController extends Controller
     {
         $user = Auth::user();
 
+        // Redirect superadmin to superadmin dashboard
+        if ($user->role === 'super_admin') {
+            return redirect()->route('superadmin.dashboard');
+        }
+
         // Redirect scanner to scanner interface
         if ($user->role === 'scanner') {
             return redirect()->route('scanner.index');

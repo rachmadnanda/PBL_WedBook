@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard - Evently Curator</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Liberation+Serif&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Manrope', sans-serif; background-color: #ffffff; }
-        .serif-font { font-family: 'Liberation Serif', serif; }
+        body { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; background-color: #ffffff; }
+        .serif-font, h1, h2, h3, h4, h5, h6 { font-family: 'Merriweather', serif; font-weight: 700; }
     </style>
 </head>
 <body class="flex h-screen overflow-hidden text-stone-900">
@@ -16,8 +16,7 @@
     <aside class="w-64 bg-[#f8f6f4] h-full flex flex-col shadow-[4px_0_24px_rgba(0,0,0,0.02)] z-20 flex-shrink-0">
         <div class="p-8 pb-4">
             <h1 class="serif-font text-2xl text-[#8b7355] mb-1">Evently</h1>
-            <p class="text-[10px] text-stone-500 font-bold uppercase tracking-widest">Curator</p>
-        </div>
+            <p class="text-[10px] text-stone-500 font-bold uppercase tracking-widest">Admin Dashboard</p>
 
         <nav class="flex-1 px-4 pt-6 space-y-1">
             <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-4 py-3 bg-white rounded-xl shadow-sm text-[#7a5d47] font-bold">

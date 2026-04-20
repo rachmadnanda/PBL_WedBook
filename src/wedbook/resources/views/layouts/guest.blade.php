@@ -3,21 +3,26 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>WedBook - @yield('title', 'Portal Akses')</title>
+    <title>Evently - @yield('title', 'Portal Akses')</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
 
     <style>
         * {
             font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
         }
 
-        .font-serif {
+        body {
             font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6, .font-serif {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
         }
 
         /* --- SUNTIKAN CSS: Memperbesar Ukuran Form Bawaan Laravel --- */
@@ -84,7 +89,7 @@
                         <i class="fas fa-ring text-white text-2xl"></i>
                     </div>
                     <div>
-                        <h1 class="text-4xl font-bold font-serif text-[#3c2a1f] tracking-tight">WedBook.</h1>
+                        <h1 class="text-4xl font-bold font-serif text-[#3c2a1f] tracking-tight">Evently.</h1>
                     </div>
                 </div>
                 <h2 class="text-2xl font-bold text-[#3c2a1f] mb-2">Selamat Datang Kembali</h2>
@@ -102,7 +107,7 @@
             </div>
 
             <div class="mt-16 text-sm text-[#8b7355] font-medium border-t border-[#e8e0d5] pt-6">
-                &copy; {{ date('Y') }} WedBook SaaS. PBL Kelompok 1 TI-2F.
+                &copy; {{ date('Y') }} Evently SaaS. PBL Kelompok 1 TI-2F.
             </div>
             
         </div>
@@ -127,7 +132,7 @@
             </div>
             
             <blockquote class="text-3xl text-white font-normal leading-snug mb-4 font-serif">
-                "Wedbook mengubah kerumitan antrean buku tamu menjadi keramahan yang elegan dan profesional."
+                "Evently mengubah kerumitan antrean buku tamu menjadi keramahan yang elegan dan profesional."
             </blockquote>
         </div>
     </div>
