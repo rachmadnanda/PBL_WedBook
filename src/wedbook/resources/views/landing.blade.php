@@ -326,11 +326,11 @@
 
             <div class="snap-center shrink-0 w-[85vw] sm:w-[90vw] md:w-[400px] relative group">
                 <div class="relative bg-white rounded-xl sm:rounded-2xl shadow-lg overflow-hidden h-64 sm:h-72 md:h-80">
-                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=500&h=400&fit=crop" alt="Rachmad & Ningsih" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
+                    <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?w=500&h=400&fit=crop" alt="Rachmad & Adeline" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105">
                     <div class="absolute inset-0 bg-gradient-to-t from-stone-900/80 via-stone-900/20 to-transparent"></div>
                     <div class="absolute bottom-0 left-0 p-4 sm:p-6">
                         <span class="text-stone-300 text-xs uppercase tracking-wider mb-1 sm:mb-2 block">Pre-Wedding</span>
-                        <h3 class="serif-font text-base sm:text-lg md:text-xl font-normal text-white">Rachmad & Ningsih di TNBTS</h3>
+                        <h3 class="serif-font text-base sm:text-lg md:text-xl font-normal text-white">Rachmad & Adeline di TNBTS</h3>
                     </div>
                 </div>
             </div>
