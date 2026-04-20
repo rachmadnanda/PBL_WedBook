@@ -1,8 +1,56 @@
-@extends('layouts.app')
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QR Scanner - {{ $event->title }}</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Liberation+Serif&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        body { font-family: 'Manrope', sans-serif; background-color: #ffffff; }
+        .serif-font { font-family: 'Liberation Serif', serif; }
+    </style>
+</head>
+<body class="flex h-screen overflow-hidden text-stone-900">
 
-@section('title', 'QR Scanner - ' . $event->title)
+    <aside class="w-64 bg-[#f8f6f4] h-full flex flex-col shadow-[4px_0_24px_rgba(0,0,0,0.02)] z-20 flex-shrink-0">
+        <div class="p-8 pb-4">
+            <h1 class="serif-font text-2xl text-[#8b7355] mb-1">Wedbook</h1>
+            <p class="text-[10px] text-stone-500 font-bold uppercase tracking-widest">Evently</p>
+        </div>
 
-@section('content')
+        <nav class="flex-1 px-4 pt-6 space-y-1">
+            <a href="{{ route('scanner.index') }}" class="flex items-center gap-3 px-4 py-3 bg-white rounded-xl shadow-sm text-[#7a5d47] font-bold">
+                <i class="fas fa-qrcode w-5 h-5"></i>
+                Scanner
+            </a>
+            <a href="{{ route('guests.index') }}" class="flex items-center gap-3 px-4 py-3 text-stone-600 hover:bg-stone-200/50 rounded-xl transition-colors">
+                <i class="fas fa-users w-5 h-5"></i>
+                Bantuan
+            </a>
+        </nav>
+
+        <div class="p-4 border-t border-stone-200">
+            <form method="POST" action="{{ route('logout') }}" class="w-full">
+                @csrf
+                <button type="submit" class="w-full flex items-center gap-3 px-4 py-3 bg-[#7a5d47] text-white rounded-xl hover:bg-[#6a4f3d] transition-colors font-bold">
+                    <i class="fas fa-sign-out-alt w-5 h-5"></i>
+                    Log out
+                </button>
+            </form>
+        </div>
+    </aside>
+
+    <main class="flex-1 flex flex-col h-full overflow-hidden bg-white">
+        <header class="h-20 px-10 flex items-center justify-between flex-shrink-0 border-b border-stone-200/60">
+            <div>
+                <h2 class="serif-font text-2xl text-stone-900 font-bold">QR Scanner</h2>
+                <p class="text-xs text-stone-500 mt-1">Check-in tamu secara langsung</p>
+            </div>
+        </header>
+
+        <div class="flex-1 overflow-y-auto p-10 pt-6">
 <div class="max-w-6xl mx-auto">
     <!-- Header Section -->
     <div class="mb-8">
@@ -114,7 +162,7 @@
                         <select id="cameraSelect" class="w-full border border-gray-300 rounded-lg px-4 py-3 bg-white text-gray-900 focus:outline-none focus:border-amber-600">
                             <option value="">Memuat daftar kamera...</option>
                         </select>
-                        <p class="text-xs text-gray-500 mt-2">Jika ada DroidCam dan kamera USB, pilih kamera USB/laptop utama di sini.</p>
+                        <p class="text-xs text-gray-500 mt-2">Pilih opsi kamera yang tersedia.</p>
                     </div>
                     <div id="camera-reader" class="hidden w-full max-w-md mx-auto rounded-lg overflow-hidden border border-gray-300"></div>
                 </div>
@@ -486,4 +534,7 @@
         border-bottom: 1px dotted #d1d5db;
     }
 </style>
-@endsection
+        </div>
+    </main>
+</body>
+</html>
