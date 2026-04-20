@@ -11,13 +11,22 @@ class Event extends Model
 {
     protected $fillable = [
         'user_id', 'title', 'groom_name', 'bride_name', 'slug', 'event_date', 'event_time',
-        'venue_name', 'venue_address', 'google_maps_link', 'cover_image', 'status'
+        'venue_name', 'venue_address', 'google_maps_link', 'cover_image', 'status',
+        // 'approval_status', 'approved_by', 'approved_at'
     ];
 
     protected $casts = [
         'event_date' => 'date',
         'event_time' => 'datetime',
+        // 'approved_at' => 'datetime',
     ];
+
+    protected $appends = ['approval_status'];
+
+    public function getApprovalStatusAttribute()
+    {
+        return 'approved';
+    }
 
     protected static function boot()
     {
@@ -59,5 +68,10 @@ class Event extends Model
         } catch (\Exception $e) {
             return null;
         }
+    }
+
+    public function approver(): BelongsTo
+    {
+        return $this->belongsTo(User::class, 'approved_by');
     }
 }

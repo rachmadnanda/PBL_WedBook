@@ -53,6 +53,7 @@ class EventController extends Controller
 
         $validated['user_id'] = Auth::id();
         $validated['slug'] = Str::slug($request->title . '-' . Str::random(5));
+        // $validated['approval_status'] = 'pending'; // Default pending approval
 
         Event::create($validated);
 
