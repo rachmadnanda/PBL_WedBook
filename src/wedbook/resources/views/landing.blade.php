@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wedbook - Sistem Manajemen Tamu Digital</title>
+    <title>Evently - Sistem Manajemen Tamu Digital</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -87,11 +87,11 @@
                         Wedbook
                     </div>
                     <div class="hidden md:flex items-center gap-4 lg:gap-6">
-                        <a href="{{ route('dashboard') }}" class="text-stone-600 text-xs sm:text-sm lg:text-base font-bold hover:text-stone-900">Dasbor</a>
-                        <a href="#" class="text-stone-500 text-xs sm:text-sm lg:text-base font-normal hover:text-stone-900">Statistik</a>
-                        <a href="#paket-harga" class="text-stone-500 text-xs sm:text-sm lg:text-base font-normal hover:text-stone-900">Harga</a>
-                        <a href="#" class="text-stone-500 text-xs sm:text-sm lg:text-base font-normal hover:text-stone-900">Check-in</a>
-                        <a href="#" class="text-stone-500 text-xs sm:text-sm lg:text-base font-normal hover:text-stone-900">Suvenir</a>
+                        <a href="{{ route('dashboard') }}" class="text-black text-xs sm:text-sm lg:text-base font-bold hover:text-stone-900">Beranda</a>
+                        <a href="#paket-harga" class="text-black text-xs sm:text-sm lg:text-base font-normal hover:text-stone-900">Paket Harga</a>
+                        <a href="#" class="text-black text-xs sm:text-sm lg:text-base font-normal hover:text-stone-900">Galeri</a>
+                        <a href="#" class="text-black text-xs sm:text-sm lg:text-base font-normal hover:text-stone-900">Benefit dan Layanan</a>
+                        <a href="#" class="text-black text-xs sm:text-sm lg:text-base font-normal hover:text-stone-900">Panduan Pengguna</a>
                     </div>
                 </div>
                 <div class="flex items-center gap-2 sm:gap-4">
@@ -121,7 +121,7 @@
                 </h1>
 
                 <p class="text-stone-700 text-base sm:text-xl leading-6 sm:leading-7 max-w-md">
-                    Mulai dari pernikahan intim hingga konferensi bergengsi, Wedbook menghadirkan arsitektur digital untuk merangkai momen yang tak terlupakan.
+                    Mulai dari pernikahan intim hingga konferensi bergengsi, Evently menghadirkan arsitektur digital untuk merangkai momen yang tak terlupakan.
                 </p>
 
                 <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4">
@@ -169,7 +169,7 @@
                             <svg class="w-6 h-6 text-stone-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
                         </div>
                         <h3 class="serif-font text-xl sm:text-2xl font-normal text-stone-900 mb-3 sm:mb-4">Undangan Digital & Check-in QR</h3>
-                        <p class="text-stone-600 text-xs sm:text-sm mb-6 sm:mb-8 leading-relaxed">Akses masuk tamu yang mulus melalui kode QR terenkripsi via undangan digital premium. Tanpa antrean, murni keramahan.</p>
+                        <p class="text-stone-600 text-xl sm:text-sm mb-6 sm:mb-8 leading-relaxed">Akses masuk tamu yang mulus melalui kode QR terenkripsi via undangan digital premium. Tanpa antrean, murni keramahan.</p>
                         
                         <div class="bg-stone-50 border border-stone-200 p-3 rounded-2xl inline-flex items-center gap-4 w-max">
                             <div class="w-10 h-10 bg-white rounded-xl shadow-sm flex items-center justify-center border border-stone-100">
@@ -229,6 +229,56 @@
                     </div>
                 </div>
 
+            </div>
+        </div>
+    </section>
+        <section class="px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-32 bg-white">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 lg:gap-20 items-center">
+            
+            <div class="relative w-full py-4 sm:py-8 pr-4 sm:pr-8 md:pr-12 hidden md:block">
+                <div class="absolute top-0 right-0 w-2/3 h-3/4 border-t-2 border-r-2 border-stone-200"></div>
+                
+                <div class="w-3/4 relative z-10">
+                    <img src="https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=600&h=600&fit=crop" alt="Physical Invitation" class="w-full rounded-2xl shadow-xl object-cover aspect-square">
+                </div>
+                
+                <div class="absolute right-0 top-1/2 -translate-y-1/2 w-[45%] z-20">
+                    <div class="bg-[#f3ba9e] p-3 sm:p-4 md:p-5 rounded-xl sm:rounded-2xl md:rounded-[2rem] shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&h=700&fit=crop" alt="Digital QR Pass" class="w-full rounded-xl sm:rounded-2xl shadow-inner object-cover aspect-[9/18]">
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-4 sm:space-y-6">
+                <div>
+                    <p class="text-stone-600 text-xs font-normal uppercase tracking-wider">Pengalaman Tanpa Hambatan</p>
+                </div>
+                <h2 class="serif-font text-3xl sm:text-4xl font-normal text-stone-900">
+                    Penyambutan Tamu, Disempurnakan.
+                </h2>
+                <p class="text-stone-700 text-sm sm:text-base leading-6">
+                    Ucapkan selamat tinggal pada papan jalan yang berantakan dan daftar tamu yang membingungkan. Evently mengubah ritual kedatangan menjadi momen keramahan. Tamu cukup menunjukkan akses digital mereka, dan meja check-in eksklusif kami akan mengurus sisanya.
+                </p>
+                <div class="space-y-3 sm:space-y-4 pt-2 sm:pt-4">
+                    <div class="flex gap-3 sm:gap-4 items-start sm:items-center">
+                        <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full bg-stone-600 flex-shrink-0 mt-1.5 sm:mt-0"></div>
+                        <p class="text-stone-900 text-xs sm:text-base">Sinkronisasi daftar tamu instan di berbagai perangkat</p>
+                    </div>
+                    <div class="flex gap-3 sm:gap-4 items-start sm:items-center">
+                        <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full bg-stone-600 flex-shrink-0 mt-1.5 sm:mt-0"></div>
+                        <p class="text-stone-900 text-xs sm:text-base">Notifikasi kedatangan tamu VIP untuk panitia</p>
+                    </div>
+                    <div class="flex gap-3 sm:gap-4 items-start sm:items-center">
+                        <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full bg-stone-600 flex-shrink-0 mt-1.5 sm:mt-0"></div>
+                        <p class="text-stone-900 text-xs sm:text-base">Penempatan meja dinamis dan peringatan alergi makanan</p>
+                    </div>
+                </div>
+                <button class="text-stone-600 text-xs sm:text-sm font-normal uppercase tracking-wider pt-4 sm:pt-6 flex items-center gap-2 hover-lift transition-all active:scale-95">
+                    Pelajari Lebih Lanjut
+                    <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 10l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </button>
             </div>
         </div>
     </section>
@@ -312,56 +362,6 @@
         </div>
     </section>
 
-    <section class="px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-32 bg-white">
-        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 lg:gap-20 items-center">
-            
-            <div class="relative w-full py-4 sm:py-8 pr-4 sm:pr-8 md:pr-12 hidden md:block">
-                <div class="absolute top-0 right-0 w-2/3 h-3/4 border-t-2 border-r-2 border-stone-200"></div>
-                
-                <div class="w-3/4 relative z-10">
-                    <img src="https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=600&h=600&fit=crop" alt="Physical Invitation" class="w-full rounded-2xl shadow-xl object-cover aspect-square">
-                </div>
-                
-                <div class="absolute right-0 top-1/2 -translate-y-1/2 w-[45%] z-20">
-                    <div class="bg-[#f3ba9e] p-3 sm:p-4 md:p-5 rounded-xl sm:rounded-2xl md:rounded-[2rem] shadow-2xl">
-                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&h=700&fit=crop" alt="Digital QR Pass" class="w-full rounded-xl sm:rounded-2xl shadow-inner object-cover aspect-[9/18]">
-                    </div>
-                </div>
-            </div>
-
-            <div class="space-y-4 sm:space-y-6">
-                <div>
-                    <p class="text-stone-600 text-xs font-normal uppercase tracking-wider">Pengalaman Tanpa Hambatan</p>
-                </div>
-                <h2 class="serif-font text-3xl sm:text-4xl font-normal text-stone-900">
-                    Penyambutan Tamu, Disempurnakan.
-                </h2>
-                <p class="text-stone-700 text-sm sm:text-base leading-6">
-                    Ucapkan selamat tinggal pada papan jalan yang berantakan dan daftar tamu yang membingungkan. HeritageEvents mengubah ritual kedatangan menjadi momen keramahan. Tamu cukup menunjukkan akses digital mereka, dan meja check-in eksklusif kami akan mengurus sisanya.
-                </p>
-                <div class="space-y-3 sm:space-y-4 pt-2 sm:pt-4">
-                    <div class="flex gap-3 sm:gap-4 items-start sm:items-center">
-                        <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full bg-stone-600 flex-shrink-0 mt-1.5 sm:mt-0"></div>
-                        <p class="text-stone-900 text-xs sm:text-base">Sinkronisasi daftar tamu instan di berbagai perangkat</p>
-                    </div>
-                    <div class="flex gap-3 sm:gap-4 items-start sm:items-center">
-                        <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full bg-stone-600 flex-shrink-0 mt-1.5 sm:mt-0"></div>
-                        <p class="text-stone-900 text-xs sm:text-base">Notifikasi kedatangan tamu VIP untuk panitia</p>
-                    </div>
-                    <div class="flex gap-3 sm:gap-4 items-start sm:items-center">
-                        <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full bg-stone-600 flex-shrink-0 mt-1.5 sm:mt-0"></div>
-                        <p class="text-stone-900 text-xs sm:text-base">Penempatan meja dinamis dan peringatan alergi makanan</p>
-                    </div>
-                </div>
-                <button class="text-stone-600 text-xs sm:text-sm font-normal uppercase tracking-wider pt-4 sm:pt-6 flex items-center gap-2 hover-lift transition-all active:scale-95">
-                    Jelajahi Fitur Check-in
-                    <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 10l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
-                    </svg>
-                </button>
-            </div>
-        </div>
-    </section>
 
     <section id="paket-harga" class="px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-32 bg-white">
         <div class="max-w-7xl mx-auto">
@@ -553,8 +553,8 @@
         <div class="max-w-7xl mx-auto border-t border-stone-600/10 pt-8 sm:pt-12">
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-8 sm:mb-12">
                 <div>
-                    <h3 class="serif-font text-xl sm:text-2xl font-normal text-stone-600 mb-4 sm:mb-6">Wedbook</h3>
-                    <p class="text-stone-600 text-xs leading-5">© 2026 Wedbook. Dirancang untuk perayaan bermakna. Dikelola sempurna bagi mereka yang menghargai keindahan detail.</p>
+                    <h3 class="serif-font text-xl sm:text-2xl font-normal text-stone-600 mb-4 sm:mb-6"></h3>
+                    <p class="text-stone-600 text-xs leading-5">© 2026 Evently. Dirancang untuk perayaan bermakna. Dikelola sempurna bagi mereka yang menghargai keindahan detail.</p>
                 </div>
                 <div class="flex flex-col sm:flex-row sm:justify-end">
                     <div class="space-y-4 sm:space-y-6">
