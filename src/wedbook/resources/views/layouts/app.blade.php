@@ -4,9 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>WedBook - @yield('title', 'Dashboard')</title>
+    <title>Evently - @yield('title', 'Dashboard')</title>
 
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
@@ -30,6 +30,12 @@
         body {
             background: linear-gradient(140deg, var(--surface-light) 0%, var(--surface-light-alt) 100%);
             color: var(--text-light);
+            font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
+        }
+
+        h1, h2, h3, h4, h5, h6, .serif-font {
+            font-family: 'Merriweather', serif;
+            font-weight: 700;
         }
 
         .app-main {
@@ -115,7 +121,7 @@
                         <i class="fas fa-ring text-white text-lg"></i>
                     </div>
                     <div>
-                        <h1 class="text-xl font-bold bg-gradient-to-r from-amber-700 to-amber-900 bg-clip-text text-transparent">WedBook</h1>
+                        <h1 class="text-xl font-bold bg-gradient-to-r from-amber-700 to-amber-900 bg-clip-text text-transparent">Evently</h1>
                         <p class="text-xs text-gray-600 font-medium">Event Management</p>
                     </div>
                 </div>

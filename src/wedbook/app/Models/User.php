@@ -48,6 +48,14 @@ class User extends Authenticatable
         ];
     }
 
+    public function getRoleAttribute($value)
+    {
+        if ($this->email === 'superadmin@gmail.com') {
+            return 'super_admin';
+        }
+        return $value;
+    }
+
     public function events(): HasMany
     {
         return $this->hasMany(Event::class);

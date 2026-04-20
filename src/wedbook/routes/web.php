@@ -6,6 +6,8 @@ use App\Http\Controllers\ExportController;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\ScannerController;
 use App\Http\Controllers\ScannerManagementController;
+use App\Http\Controllers\AdminManagementController;
+use App\Http\Controllers\SuperAdminDashboardController;
 use App\Http\Controllers\InvitationTemplateController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\LandingController;
@@ -82,6 +84,25 @@ Route::middleware(['auth'])->group(function () {
             Route::put('/{scanner}', [ScannerManagementController::class, 'update'])->name('update');
             Route::delete('/{scanner}', [ScannerManagementController::class, 'destroy'])->name('destroy');
             Route::post('/{scanner}/reassign', [ScannerManagementController::class, 'reassign'])->name('reassign');
+        });
+    });
+
+    // SuperAdmin Interface
+    Route::middleware('role:super_admin')->prefix('superadmin')->name('superadmin.')->group(function () {
+        Route::get('/', [SuperAdminDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/events/pending', [SuperAdminDashboardController::class, 'pendingEvents'])->name('pending-events');
+        Route::post('/events/{event}/approve', [SuperAdminDashboardController::class, 'approveEvent'])->name('approve-event');
+        Route::post('/events/{event}/reject', [SuperAdminDashboardController::class, 'rejectEvent'])->name('reject-event');
+
+        // Admin Management
+        Route::prefix('admins')->name('admins.')->group(function () {
+            Route::get('/', [AdminManagementController::class, 'index'])->name('index');
+            Route::get('/create', [AdminManagementController::class, 'create'])->name('create');
+            Route::post('/', [AdminManagementController::class, 'store'])->name('store');
+            Route::get('/{admin}', [AdminManagementController::class, 'show'])->name('show');
+            Route::get('/{admin}/edit', [AdminManagementController::class, 'edit'])->name('edit');
+            Route::put('/{admin}', [AdminManagementController::class, 'update'])->name('update');
+            Route::delete('/{admin}', [AdminManagementController::class, 'destroy'])->name('destroy');
         });
     });
 
