@@ -133,9 +133,9 @@
                     <img src="{{ asset('img/logo.png') }}" alt="Logo Evently" class="h-8 sm:h-10 w-auto object-contain">
                     <div class="hidden md:flex items-center gap-2 lg:gap-3 ml-4">
                         <a href="#" class="text-black text-xs sm:text-sm lg:text-base font-bold hover:text-gray-700 px-2 py-1">Beranda</a>
-                        <a href="#paket-harga" class="text-black text-xs sm:text-sm lg:text-base font-normal hover:text-gray-700 px-2 py-1">Paket Harga</a>
-                        <a href="#portofolio" class="text-black text-xs sm:text-sm lg:text-base font-normal hover:text-gray-700 px-2 py-1">Galeri</a>
                         <a href="#benefit" class="text-black text-xs sm:text-sm lg:text-base font-normal hover:text-gray-700 px-2 py-1">Benefit dan Layanan</a>
+                        <a href="#portofolio" class="text-black text-xs sm:text-sm lg:text-base font-normal hover:text-gray-700 px-2 py-1">Galeri</a>
+                        <a href="#paket-harga" class="text-black text-xs sm:text-sm lg:text-base font-normal hover:text-gray-700 px-2 py-1">Paket Harga</a>
                         <a href="#panduan" class="text-black text-xs sm:text-sm lg:text-base font-normal hover:text-gray-700 px-2 py-1">Panduan Pengguna</a>
                     </div>
                 </div>
@@ -199,10 +199,10 @@
             </div>
         </div>
     </section>
-
-    <section id="benefit" class="px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24 bg-stone-100">
+    
+    <section id="benefit" class="px-4 sm:px-6 lg:px-8 py-12 sm:py-16 lg:py-20 bg-stone-100">
         <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-12 sm:mb-16">
+            <div class="text-center mb-10 sm:mb-12">
                 <h2 class="serif-font text-3xl sm:text-4xl font-normal text-stone-900 mb-3 sm:mb-4">Benefit dan Jasa Terbaik</h2>
                 <p class="text-stone-700 text-sm sm:text-2xl">Solusi khusus yang dirancang untuk pernikahan, rapat, reuni, dan kelulusan.</p>
             </div>
@@ -273,63 +273,37 @@
                         <div class="w-8 h-8 sm:w-10 sm:h-10 bg-[#826b52] rounded-full border-2 border-stone-100 shadow-sm z-10 -ml-3 sm:-ml-4"></div>
                     </div>
                 </div>
-
             </div>
-        </div>
-    </section>
 
-    <section id="panduan" class="px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-32 bg-white">
-        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 lg:gap-20 items-center">
+            <div class="mt-6 sm:mt-8 bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden grid md:grid-cols-2">
+                <div class="p-8 sm:p-12 lg:p-16 flex flex-col justify-between">
+                    <div>
+                        <h2 class="serif-font text-2xl sm:text-3xl lg:text-4xl font-normal text-stone-900 mb-4 sm:mb-6">Logistik Suvenir & Hadiah</h2>
+                        <p class="text-stone-700 text-xs sm:text-sm lg:text-base leading-6 mb-4 sm:mb-6">
+                            Kelola pemberian suvenir acara Anda dengan presisi tinggi. Sistem pelacakan kami menangani semuanya, dari pembaruan daftar hingga log distribusi fisik di pintu keluar.
+                        </p>
+                    </div>
+                    <div class="flex gap-3 sm:gap-4 lg:gap-6">
+                        <div class="bg-gray-200 p-4 sm:p-5 lg:p-6 rounded-xl sm:rounded-2xl flex-1">
+                            <p class="serif-font text-2xl sm:text-3xl font-normal text-stone-600">250+</p>
+                            <p class="text-stone-500 text-xs font-normal uppercase tracking-wide mt-1 sm:mt-2">Barang Tercatat</p>
+                        </div>
+                        <div class="bg-gray-200 p-4 sm:p-5 lg:p-6 rounded-xl sm:rounded-2xl flex-1">
+                            <p class="serif-font text-2xl sm:text-3xl font-normal text-stone-600">100%</p>
+                            <p class="text-stone-500 text-xs font-normal uppercase tracking-wide mt-1 sm:mt-2">Akurasi Pelacakan</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="relative min-h-64 sm:min-h-96">
+                    <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=608&h=436&fit=crop" alt="Gifts" class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-stone-600/10 mix-blend-multiply"></div>
+                </div>
+            </div>
             
-            <div class="relative w-full py-4 sm:py-8 pr-4 sm:pr-8 md:pr-12 hidden md:block">
-                <div class="absolute top-0 right-0 w-2/3 h-3/4 border-t-2 border-r-2 border-stone-200"></div>
-                
-                <div class="w-3/4 relative z-10">
-                    <img src="https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=600&h=600&fit=crop" alt="Physical Invitation" class="w-full rounded-2xl shadow-xl object-cover aspect-square">
-                </div>
-                
-                <div class="absolute right-0 top-1/2 -translate-y-1/2 w-[45%] z-20">
-                    <div class="bg-[#f3ba9e] p-3 sm:p-4 md:p-5 rounded-xl sm:rounded-2xl md:rounded-[2rem] shadow-2xl">
-                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&h=700&fit=crop" alt="Digital QR Pass" class="w-full rounded-xl sm:rounded-2xl shadow-inner object-cover aspect-[9/18]">
-                    </div>
-                </div>
-            </div>
-
-            <div class="space-y-4 sm:space-y-6">
-                <div>
-                    <p class="text-black-600 text-[24px] font-normal uppercase tracking-wider">Pengalaman Tanpa Hambatan</p>
-                </div>
-                <h2 class="serif-font text-3xl sm:text-4xl font-normal text-stone-900">
-                    Penyambutan Tamu, Disempurnakan.
-                </h2>
-                <p class="text-stone-700 text-[20px] sm:text-base leading-6">
-                    Ucapkan selamat tinggal pada papan jalan yang berantakan dan daftar tamu yang membingungkan. Evently mengubah ritual kedatangan menjadi momen keramahan. Tamu cukup menunjukkan akses digital mereka, dan meja check-in eksklusif kami akan mengurus sisanya.
-                </p>
-                <div class="space-y-3 sm:space-y-4 pt-2 sm:pt-4">
-                    <div class="flex gap-3 sm:gap-4 items-start sm:items-center">
-                        <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full bg-stone-600 flex-shrink-0 mt-1.5 sm:mt-0"></div>
-                        <p class="text-stone-900 text-[16px] sm:text-base">Sinkronisasi daftar tamu instan di berbagai perangkat</p>
-                    </div>
-                    <div class="flex gap-3 sm:gap-4 items-start sm:items-center">
-                        <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full bg-stone-600 flex-shrink-0 mt-1.5 sm:mt-0"></div>
-                        <p class="text-stone-900 text-[16px] sm:text-base">Notifikasi kedatangan tamu VIP untuk panitia</p>
-                    </div>
-                    <div class="flex gap-3 sm:gap-4 items-start sm:items-center">
-                        <div class="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 rounded-full bg-stone-600 flex-shrink-0 mt-1.5 sm:mt-0"></div>
-                        <p class="text-stone-900 text-[16px] sm:text-base">Penempatan meja dinamis dan peringatan alergi makanan</p>
-                    </div>
-                </div>
-                <a href="#panduan" class="inline-flex text-stone-600 text-xs sm:text-sm font-normal uppercase tracking-wider pt-4 sm:pt-6 items-center gap-2 hover-lift transition-all active:scale-95">
-                    Pelajari Lebih Lanjut
-                    <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 10l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
-                    </svg>
-                </a>
-            </div>
         </div>
     </section>
 
-    <section id="portofolio" class="py-16 sm:py-20 lg:py-24 bg-stone-100 overflow-hidden">
+    <section id="portofolio" class="py-12 sm:py-16 bg-stone-100 overflow-hidden">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center mb-10 sm:mb-12">
                 <h2 class="serif-font text-3xl sm:text-4xl font-normal text-stone-900 mb-3 sm:mb-4">Portofolio Kami</h2>
@@ -560,16 +534,16 @@
             </div>
         </div>
     </section>
-    <section id="paket-harga" class="px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-32 bg-white">
+    <section id="paket-harga" class="px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 lg:pt-20 pb-8 sm:pb-10 bg-white">
         <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-12 sm:mb-16">
+            <div class="text-center mb-10 sm:mb-12">
                 <h2 class="serif-font text-3xl sm:text-4xl lg:text-5xl font-normal text-stone-900 mb-3 sm:mb-4">Paket Harga Terjangkau</h2>
                 <p class="text-stone-700 text-sm sm:text-base max-w-2xl mx-auto">Pilih paket yang sesuai dengan kebutuhan acara Anda dan mulai ciptakan pengalaman tak terlupakan.</p>
             </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
-                <div class="bg-stone-50 border border-stone-200 rounded-2xl sm:rounded-3xl p-8 sm:p-10 flex flex-col hover:shadow-lg transition-shadow duration-300">
-                    <div class="mb-6 sm:mb-8">
+                <div class="bg-stone-50 border border-stone-200 rounded-2xl sm:rounded-3xl p-8 flex flex-col hover:shadow-lg transition-shadow duration-300">
+                    <div class="mb-6">
                         <h3 class="serif-font text-2xl sm:text-3xl font-normal text-stone-900 mb-2">Paket Basic</h3>
                         <p class="text-stone-600 text-sm mb-6">Cocok untuk acara kecil dan intim</p>
                         <div class="flex items-baseline gap-2">
@@ -578,7 +552,7 @@
                         </div>
                     </div>
 
-                    <ul class="space-y-3 sm:space-y-4 mb-8 sm:mb-12 flex-grow">
+                    <ul class="space-y-3 sm:space-y-4 mb-8 flex-grow">
                         <li class="flex gap-3">
                             <svg class="w-5 h-5 text-stone-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
@@ -610,12 +584,12 @@
                     </button>
                 </div>
 
-                <div class="bg-stone-900 text-white rounded-2xl sm:rounded-3xl p-8 sm:p-10 flex flex-col border-2 border-stone-900 hover:shadow-2xl transition-shadow duration-300 relative lg:scale-105">
+                <div class="bg-stone-900 text-white rounded-2xl sm:rounded-3xl p-8 flex flex-col border-2 border-stone-900 hover:shadow-2xl transition-shadow duration-300 relative lg:scale-105">
                     <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-stone-600 text-white px-4 py-1 rounded-full text-xs font-medium uppercase tracking-wider">
                         Paling Populer
                     </div>
 
-                    <div class="mb-6 sm:mb-8 mt-4">
+                    <div class="mb-6 mt-4">
                         <h3 class="serif-font text-2xl sm:text-3xl font-normal text-white mb-2">Paket Professional</h3>
                         <p class="text-white/80 text-sm mb-6">Paket lengkap untuk acara standar</p>
                         <div class="flex items-baseline gap-2">
@@ -624,7 +598,7 @@
                         </div>
                     </div>
 
-                    <ul class="space-y-3 sm:space-y-4 mb-8 sm:mb-12 flex-grow">
+                    <ul class="space-y-3 sm:space-y-4 mb-8 flex-grow">
                         <li class="flex gap-3">
                             <svg class="w-5 h-5 text-white flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
@@ -662,22 +636,22 @@
                     </button>
                 </div>
 
-                <div class="bg-stone-50 border border-stone-200 rounded-2xl sm:rounded-3xl p-8 sm:p-10 flex flex-col hover:shadow-lg transition-shadow duration-300">
-                    <div class="mb-6 sm:mb-8">
+                <div class="bg-stone-50 border border-stone-200 rounded-2xl sm:rounded-3xl p-8 flex flex-col hover:shadow-lg transition-shadow duration-300">
+                    <div class="mb-6">
                         <h3 class="serif-font text-2xl sm:text-3xl font-normal text-stone-900 mb-2">Paket Enterprise</h3>
-                        <p class="text-stone-600 text-sm mb-6">Untuk acara berskala besar &amp; korporat</p>
+                        <p class="text-stone-600 text-sm mb-6">Untuk acara korporat</p>
                         <div class="flex items-baseline gap-2">
                             <span class="serif-font text-4xl sm:text-5xl font-normal text-stone-900">Rp 10+</span>
                             <span class="text-stone-600 text-sm">Juta</span>
                         </div>
                     </div>
 
-                    <ul class="space-y-3 sm:space-y-4 mb-8 sm:mb-12 flex-grow">
+                    <ul class="space-y-3 sm:space-y-4 mb-8 flex-grow">
                         <li class="flex gap-3">
                             <svg class="w-5 h-5 text-stone-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                             </svg>
-                            <span class="text-stone-700 text-sm">Semua fitur dari paket Professional</span>
+                            <span class="text-stone-700 text-sm">Semua fitur Professional</span>
                         </li>
                         <li class="flex gap-3">
                             <svg class="w-5 h-5 text-stone-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
@@ -695,12 +669,6 @@
                             <svg class="w-5 h-5 text-stone-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                                 <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
                             </svg>
-                            <span class="text-stone-700 text-sm">Account Manager Dedicated</span>
-                        </li>
-                        <li class="flex gap-3">
-                            <svg class="w-5 h-5 text-stone-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                            </svg>
                             <span class="text-stone-700 text-sm">Support 24/7 Priority</span>
                         </li>
                     </ul>
@@ -711,40 +679,61 @@
                 </div>
             </div>
 
-            <div class="mt-12 sm:mt-16 bg-stone-50 border border-stone-200 rounded-2xl p-6 sm:p-8 text-center">
-                <p class="text-stone-700 text-sm sm:text-base">Tidak yakin memilih paket mana? <a href="#" class="text-stone-600 font-medium hover:text-stone-900 underline">Hubungi tim kami</a> untuk konsultasi gratis.</p>
+            <div class="mt-8 sm:mt-10 bg-stone-50 border border-stone-200 rounded-2xl p-6 text-center">
+                <p class="text-stone-700 text-sm sm:text-base">Tidak yakin memilih paket mana? <a href="#" class="text-stone-600 font-bold hover:text-stone-900 underline">Hubungi tim kami</a> untuk konsultasi gratis.</p>
             </div>
         </div>
     </section>
 
-    <section class="px-4 sm:px-6 lg:px-8 py-16 sm:py-20 lg:py-24 bg-stone-100">
-        <div class="max-w-7xl mx-auto">
-            <div class="bg-white rounded-2xl sm:rounded-3xl shadow-2xl overflow-hidden grid md:grid-cols-2">
-                <div class="p-8 sm:p-12 lg:p-20 flex flex-col justify-between">
-                    <div>
-                        <h2 class="serif-font text-2xl sm:text-3xl lg:text-4xl font-normal text-stone-900 mb-4 sm:mb-6">Logistik Suvenir & Hadiah</h2>
-                        <p class="text-stone-700 text-xs sm:text-sm lg:text-base leading-6 mb-4 sm:mb-6">
-                            Kelola pemberian suvenir acara Anda dengan presisi tinggi. Sistem pelacakan kami menangani semuanya, dari pembaruan daftar hingga log distribusi fisik di pintu keluar.
-                        </p>
-                    </div>
-                    <div class="flex gap-3 sm:gap-4 lg:gap-6">
-                        <div class="bg-gray-200 p-4 sm:p-5 lg:p-6 rounded-xl sm:rounded-2xl flex-1">
-                            <p class="serif-font text-2xl sm:text-3xl font-normal text-stone-600">250+</p>
-                            <p class="text-stone-500 text-xs font-normal uppercase tracking-wide mt-1 sm:mt-2">Barang Tercatat</p>
-                        </div>
-                        <div class="bg-gray-200 p-4 sm:p-5 lg:p-6 rounded-xl sm:rounded-2xl flex-1">
-                            <p class="serif-font text-2xl sm:text-3xl font-normal text-stone-600">100%</p>
-                            <p class="text-stone-500 text-xs font-normal uppercase tracking-wide mt-1 sm:mt-2">Akurasi Pelacakan</p>
-                        </div>
+    <section id="panduan" class="px-4 sm:px-6 lg:px-8 pt-8 sm:pt-10 pb-16 sm:pb-20 lg:pb-24 bg-white">
+        <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 lg:gap-16 items-center">
+            
+            <div class="relative w-full py-4 pr-4 sm:pr-8 md:pr-12 hidden md:block">
+                <div class="absolute top-0 right-0 w-2/3 h-3/4 border-t-2 border-r-2 border-stone-200"></div>
+                <div class="w-3/4 relative z-10">
+                    <img src="https://images.unsplash.com/photo-1528605105345-5344ea20e269?w=600&h=600&fit=crop" alt="Physical Invitation" class="w-full rounded-2xl shadow-xl object-cover aspect-square">
+                </div>
+                <div class="absolute right-0 top-1/2 -translate-y-1/2 w-[45%] z-20">
+                    <div class="bg-[#f3ba9e] p-3 sm:p-4 md:p-5 rounded-xl sm:rounded-2xl md:rounded-[2rem] shadow-2xl">
+                        <img src="https://images.unsplash.com/photo-1611162617474-5b21e879e113?w=400&h=700&fit=crop" alt="Digital QR Pass" class="w-full rounded-xl sm:rounded-2xl shadow-inner object-cover aspect-[9/18]">
                     </div>
                 </div>
-                <div class="relative min-h-96">
-                    <img src="https://images.unsplash.com/photo-1513364776144-60967b0f800f?w=608&h=436&fit=crop" alt="Gifts" class="w-full h-full object-cover">
-                    <div class="absolute inset-0 bg-stone-600/10 mix-blend-multiply"></div>
+            </div>
+
+            <div class="space-y-4 sm:space-y-6">
+                <div>
+                    <p class="text-stone-600 text-xs sm:text-sm font-bold uppercase tracking-wider">Pengalaman Tanpa Hambatan</p>
                 </div>
+                <h2 class="serif-font text-3xl sm:text-4xl font-normal text-stone-900">
+                    Penyambutan Tamu, Disempurnakan.
+                </h2>
+                <p class="text-stone-700 text-sm sm:text-base leading-relaxed">
+                    Ucapkan selamat tinggal pada papan jalan yang berantakan dan daftar tamu yang membingungkan. Evently mengubah ritual kedatangan menjadi momen keramahan. Tamu cukup menunjukkan akses digital mereka, dan meja check-in eksklusif kami akan mengurus sisanya.
+                </p>
+                <div class="space-y-3 pt-2">
+                    <div class="flex gap-3 sm:gap-4 items-start">
+                        <div class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-stone-600 flex-shrink-0 mt-1.5"></div>
+                        <p class="text-stone-900 text-sm sm:text-base">Sinkronisasi daftar tamu instan di berbagai perangkat</p>
+                    </div>
+                    <div class="flex gap-3 sm:gap-4 items-start">
+                        <div class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-stone-600 flex-shrink-0 mt-1.5"></div>
+                        <p class="text-stone-900 text-sm sm:text-base">Notifikasi kedatangan tamu VIP untuk panitia</p>
+                    </div>
+                    <div class="flex gap-3 sm:gap-4 items-start">
+                        <div class="w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full bg-stone-600 flex-shrink-0 mt-1.5"></div>
+                        <p class="text-stone-900 text-sm sm:text-base">Penempatan meja dinamis dan peringatan alergi makanan</p>
+                    </div>
+                </div>
+                <a href="#panduan" class="inline-flex text-stone-600 text-xs sm:text-sm font-bold uppercase tracking-wider pt-4 items-center gap-2 hover-lift transition-all active:scale-95">
+                    Pelajari Lebih Lanjut
+                    <svg class="w-3 h-3 sm:w-4 sm:h-4" fill="currentColor" viewBox="0 0 20 20">
+                        <path fill-rule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 10l-4.293-4.293a1 1 0 010-1.414z" clip-rule="evenodd" />
+                    </svg>
+                </a>
             </div>
         </div>
     </section>
+
 
     <footer class="px-4 sm:px-6 lg:px-8 py-8 sm:py-12 bg-stone-200">
         <div class="max-w-7xl mx-auto border-t border-stone-600/10 pt-8 sm:pt-12">

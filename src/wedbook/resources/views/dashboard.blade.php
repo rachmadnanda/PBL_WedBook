@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dashboard - Wedbook Curator</title>
+    <title>Dashboard - Evently Curator</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Liberation+Serif&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
     <style>
@@ -15,8 +15,8 @@
 
     <aside class="w-64 bg-[#f8f6f4] h-full flex flex-col shadow-[4px_0_24px_rgba(0,0,0,0.02)] z-20 flex-shrink-0">
         <div class="p-8 pb-4">
-            <h1 class="serif-font text-2xl text-[#8b7355] mb-1">Wedbook</h1>
-            <p class="text-[10px] text-stone-500 font-bold uppercase tracking-widest">Evently</p>
+            <h1 class="serif-font text-2xl text-[#8b7355] mb-1">Evently</h1>
+            <p class="text-[10px] text-stone-500 font-bold uppercase tracking-widest">Curator</p>
         </div>
 
         <nav class="flex-1 px-4 pt-6 space-y-1">
@@ -119,7 +119,7 @@
                 
                 <div class="lg:col-span-2">
                     <div class="flex items-center justify-between mb-6">
-                        <h3 class="serif-font text-3xl text-stone-900">Active Heritage Tracks</h3>
+                        <h3 class="serif-font text-3xl text-stone-900">Evently Tracks</h3>
                         <a href="{{ route('events.index') }}" class="text-sm font-bold text-stone-500 hover:text-stone-900 uppercase tracking-widest underline">Lihat Arsip</a>
                     </div>
 
