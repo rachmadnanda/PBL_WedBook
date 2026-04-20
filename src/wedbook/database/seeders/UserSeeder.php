@@ -14,20 +14,34 @@ class UserSeeder extends Seeder
      */
     public function run(): void
     {
+        // Create Super Admin User
+        User::firstOrCreate(
+            ['email' => 'superadmin@gmail.com'],
+            [
+                'name' => 'Super Admin',
+                'password' => Hash::make('12345678'),
+                'role' => 'admin',
+            ]
+        );
+
         // Create Admin User
-        User::create([
-            'name' => 'Admin Kelompok 1',
-            'email' => 'kelompok1@gmail.com',
-            'password' => Hash::make('12345678'),
-            'role' => 'admin',
-        ]);
+        User::firstOrCreate(
+            ['email' => 'kelompok1@gmail.com'],
+            [
+                'name' => 'Admin Kelompok 1',
+                'password' => Hash::make('12345678'),
+                'role' => 'admin',
+            ]
+        );
 
         // Create Scanner User
-        User::create([
-            'name' => 'Scanner User',
-            'email' => 'user@gmail.com',
-            'password' => Hash::make('12345678'),
-            'role' => 'scanner',
-        ]);
+        User::firstOrCreate(
+            ['email' => 'user@gmail.com'],
+            [
+                'name' => 'Scanner User',
+                'password' => Hash::make('12345678'),
+                'role' => 'scanner',
+            ]
+        );
     }
 }
