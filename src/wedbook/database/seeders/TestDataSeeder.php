@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use App\Models\Event;
+use App\Models\EventScanner;
 use App\Models\Guest;
 use App\Models\User;
 use Illuminate\Database\Seeder;
@@ -12,15 +13,23 @@ class TestDataSeeder extends Seeder
 {
     public function run(): void
     {
-        // Get admin user
+        // Get existing admin user from UserSeeder
         $admin = User::where('email', 'kelompok1@gmail.com')->first();
         
+        // If not exists, create one
         if (!$admin) {
             $admin = User::create([
-                'name' => 'Admin',
+                'name' => 'Admin Kelompok 1',
                 'email' => 'kelompok1@gmail.com',
                 'password' => bcrypt('12345678'),
+                'role' => 'admin',
             ]);
+        }
+
+        // Check if event already exists for this admin
+        $existingEvent = Event::where('user_id', $admin->id)->first();
+        if ($existingEvent) {
+            return; // Event already created, skip
         }
 
         // Create test event
@@ -55,6 +64,15 @@ class TestDataSeeder extends Seeder
                 'email' => $guestData['email'],
                 'category' => $guestData['category'],
                 'notes' => 'Welcome to our special day!',
+            ]);
+        }
+
+        // Assign scanner to this event
+        $scanner = User::where('email', 'user@gmail.com')->first();
+        if ($scanner) {
+            EventScanner::create([
+                'event_id' => $event->id,
+                'user_id' => $scanner->id,
             ]);
         }
 

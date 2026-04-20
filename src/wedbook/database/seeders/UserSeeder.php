@@ -6,6 +6,8 @@ use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 use App\Models\User;
+use App\Models\Event;
+use App\Models\EventScanner;
 
 class UserSeeder extends Seeder
 {
@@ -15,7 +17,7 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         // Create Admin User
-        User::create([
+        $admin = User::create([
             'name' => 'Admin Kelompok 1',
             'email' => 'kelompok1@gmail.com',
             'password' => Hash::make('12345678'),
@@ -23,7 +25,7 @@ class UserSeeder extends Seeder
         ]);
 
         // Create Scanner User
-        User::create([
+        $scanner = User::create([
             'name' => 'Scanner User',
             'email' => 'user@gmail.com',
             'password' => Hash::make('12345678'),
