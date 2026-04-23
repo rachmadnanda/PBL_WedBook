@@ -13,83 +13,29 @@ Kelompok **PBL WedBook**
 3. Nur Alfiyanti - 244107020055
 4. Rachmad Febriananda - 244107020095
 
-## Pedoman Memulai Project Web
+## Pembagian Tugas Project Based Learning (PBL)
 
-Panduan ini untuk menjalankan project Laravel di local environment.
+Berikut adalah pembagian tugas dalam pengembangan proyek:
 
-### 1. Persiapan
+### 1. Achmad Daud Roichan
+- Perancangan database
+- Pengembangan sistem
+- Implementasi hak akses Superadmin
+- Pengelolaan template undangan
+- Pengembangan fitur event terintegrasi
 
-Pastikan sudah terpasang:
+### 2. Mochamad Reza Firdaus
+- Redesign landing page
+- Pengembangan tampilan Admin Scanner
+- Pengembangan tampilan Superadmin dengan tema klasik
 
-- PHP 8.2+ (disarankan lewat Laragon)
-- Composer
-- Node.js dan npm
-- MySQL/MariaDB (jika menggunakan database lokal)
+### 3. Nur Alfiyanti
+- Desain halaman login
+- Desain dashboard admin
+- Desain landing page dengan tema modern
+- Penyusunan dokumen SKPL (Spesifikasi Kebutuhan Perangkat Lunak)
 
-### 2. Masuk ke Folder Project Laravel
-
-Project Laravel ada di folder:
-
-`src/wedbook`
-
-Contoh:
-
-```powershell
-cd src/wedbook
-```
-
-### 3. Install Dependency
-
-```powershell
-composer install
-npm install
-```
-
-### 4. Konfigurasi Environment
-
-Salin file environment lalu generate app key:
-
-```powershell
-copy .env.example .env
-php artisan key:generate
-```
-
-Lalu atur konfigurasi database di file `.env`:
-
-- `DB_DATABASE`
-- `DB_USERNAME`
-- `DB_PASSWORD`
-
-### 5. Migrasi Database
-
-```powershell
-php artisan migrate
-```
-
-Jika ingin mengisi data awal (opsional):
-
-```powershell
-php artisan db:seed
-```
-
-### 6. Jalankan Aplikasi
-
-Jalankan backend Laravel:
-
-```powershell
-php artisan serve
-```
-
-Jalankan Vite (frontend assets):
-
-```powershell
-npm run dev
-```
-
-Setelah itu buka browser ke URL yang tampil pada terminal (umumnya `http://127.0.0.1:8000`).
-
-## Catatan
-
-- Jika menggunakan Laragon, project juga bisa diakses via virtual host Laragon.
-- Jalankan `php artisan config:clear` jika ada perubahan `.env` yang belum terbaca.
-- Untuk update dependency di masa depan, gunakan `composer update` dan `npm update` seperlunya.
+### 4. Rachmad Febriananda
+- Perancangan database
+- Pengembangan sistem Admin dan Scanner
+- Backend development
