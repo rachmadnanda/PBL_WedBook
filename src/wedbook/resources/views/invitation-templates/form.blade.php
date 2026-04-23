@@ -1,28 +1,38 @@
-@extends('layouts.app')
+@extends('layouts.main-layout')
 
 @section('title', $edit ? 'Edit Template' : 'Create Template')
 
-@section('content')
-<div class="max-w-4xl mx-auto">
-    <!-- Header -->
-    <div class="mb-8">
-        <a href="{{ route('invitation-templates.index', $event) }}" class="text-amber-600 hover:text-amber-700 text-sm font-medium flex items-center gap-2 mb-4">
-            <i class="fas fa-arrow-left"></i> Back to Templates
+@section('header')
+<div>
+    <div class="flex items-center gap-3 mb-2">
+        <a href="{{ route('invitation-templates.index', $event) }}" class="text-[#7a5d47] hover:text-[#6a4f3d] text-sm font-medium">
+            <i class="fas fa-arrow-left"></i> Templates
         </a>
-        <h1 class="text-4xl font-bold text-gray-900">{{ $edit ? 'Edit' : 'Create' }} Invitation Template</h1>
-        <p class="text-gray-600 mt-2">{{ $event->title }}</p>
+        <span class="text-stone-400">/</span>
+        <span class="text-sm font-medium text-stone-600">{{ $event->title }}</span>
     </div>
+    <h2 class="serif-font text-2xl text-stone-900 font-bold">{{ $edit ? 'Edit' : 'Create' }} Template</h2>
+    <p class="text-xs text-stone-500 mt-1">Customize your invitation design</p>
+</div>
+<a href="{{ route('invitation-templates.index', $event) }}" class="flex items-center gap-2 px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl transition-colors font-bold text-sm">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    Cancel
+</a>
+@endsection
+
+@section('content')
+<div class="max-w-6xl mx-auto">
     @if(!$edit)
     <!-- Template Preset Gallery -->
     <div class="mb-12">
-        <h2 class="text-2xl font-bold text-gray-900 mb-6">Choose a Template Style</h2>
+        <h3 class="text-lg font-bold text-stone-900 mb-6">Choose a Template Style</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
             <!-- Preset 1: Classic White -->
             <div class="cursor-pointer group" onclick="applyTemplate('Classic White', '#ffffff', '#1a1a1a', '#d4b88c')">
-                <div class="bg-white rounded-lg p-6 border-2 border-gray-200 group-hover:border-amber-500 transition h-40 flex flex-col items-center justify-center">
+                <div class="bg-white rounded-lg p-6 border-2 border-stone-200 group-hover:border-amber-500 transition h-40 flex flex-col items-center justify-center">
                     <div class="w-12 h-12 bg-amber-200 rounded-full mb-3 group-hover:scale-110 transition"></div>
-                    <p class="font-semibold text-gray-900 text-center">Classic White</p>
-                    <p class="text-xs text-gray-600 mt-1">Elegant & Simple</p>
+                    <p class="font-semibold text-stone-900 text-center">Classic White</p>
+                    <p class="text-xs text-stone-600 mt-1">Elegant & Simple</p>
                 </div>
             </div>
 
@@ -53,57 +63,51 @@
                 </div>
             </div>
         </div>
-        <p class="text-sm text-gray-600 mt-4">👆 Click a template to apply its colors, or customize below</p>
+        <p class="text-sm text-stone-600 mt-4">👆 Click a template to apply its colors, or customize below</p>
     </div>
     @endif
+
     <form action="{{ $edit ? route('invitation-templates.update', [$event, $template]) : route('invitation-templates.store', $event) }}" method="POST" enctype="multipart/form-data" class="space-y-8">
         @csrf
         @if($edit) @method('PUT') @endif
 
-    <!-- Debug Form Action -->
-    <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-700 p-4 mb-6" id="form-debug">
-        <p><strong>ACTION:</strong> {{ $edit ? route('invitation-templates.update', [$event, $template]) : route('invitation-templates.store', $event) }}</p>
-        <p><strong>EVENT:</strong> {{ $event->id }} - {{ $event->title }}</p>
-        <p><strong>METHOD:</strong> POST</p>
-    </div>
-
         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
             <!-- Form Fields -->
             <div class="lg:col-span-2 space-y-6">
-                <div class="bg-white rounded-xl p-6 border border-gray-200">
-                    <h2 class="text-lg font-bold text-gray-900 mb-6">Basic Info</h2>
+                <div class="bg-white rounded-2xl p-6 border border-stone-200/60">
+                    <h3 class="text-lg font-bold text-stone-900 mb-6">Basic Info</h3>
 
                     <!-- Template Name -->
                     <div class="mb-6">
-                        <label class="block text-sm font-semibold text-gray-700 mb-2">Template Name *</label>
-                        <input type="text" name="template_name" value="{{ $template->template_name ?? '' }}" placeholder="e.g. Classic White, Modern Blue..." required class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">
+                        <label class="block text-sm font-semibold text-stone-700 mb-2">Template Name *</label>
+                        <input type="text" name="template_name" value="{{ $template->template_name ?? '' }}" placeholder="e.g. Classic White, Modern Blue..." required class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-[#7a5d47] focus:border-transparent">
                         @error('template_name') <p class="text-red-600 text-sm mt-1">{{ $message }}</p> @enderror
                     </div>
 
                     <!-- Message -->
                     <div>
-                        <label class="block text-sm font-semibold text-gray-700 mb-2">Invitation Message *</label>
-                        <textarea name="message" rows="4" required placeholder="You are cordially invited..." class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-transparent">{{ $template->message ?? '' }}</textarea>
-                        <p class="text-gray-500 text-xs mt-1">Keep it short and memorable</p>
+                        <label class="block text-sm font-semibold text-stone-700 mb-2">Invitation Message *</label>
+                        <textarea name="message" rows="4" required placeholder="You are cordially invited..." class="w-full px-4 py-2 border border-stone-300 rounded-lg focus:ring-2 focus:ring-[#7a5d47] focus:border-transparent">{{ $template->message ?? '' }}</textarea>
+                        <p class="text-stone-500 text-xs mt-1">Keep it short and memorable</p>
                         @error('message') <p class="text-red-600 text-sm mt-1">{{ $message }}</p> @enderror
                     </div>
                 </div>
 
                 <!-- Color Customization -->
-                <div class="bg-white rounded-xl p-6 border border-gray-200">
-                    <h2 class="text-lg font-bold text-gray-900 mb-6">Colors</h2>
+                <div class="bg-white rounded-2xl p-6 border border-stone-200/60">
+                    <h3 class="text-lg font-bold text-stone-900 mb-6">Colors</h3>
                     <div class="grid grid-cols-3 gap-4">
                         <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">Background *</label>
-                            <input type="color" name="background_color" value="{{ $template->background_color ?? '#ffffff' }}" required class="w-full h-12 rounded-lg cursor-pointer border border-gray-300 hover:border-amber-500 transition">
+                            <label class="block text-sm font-semibold text-stone-700 mb-2">Background *</label>
+                            <input type="color" name="background_color" value="{{ $template->background_color ?? '#ffffff' }}" required class="w-full h-12 rounded-lg cursor-pointer border border-stone-300 hover:border-[#7a5d47] transition">
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">Text Color *</label>
-                            <input type="color" name="text_color" value="{{ $template->text_color ?? '#1a1a1a' }}" required class="w-full h-12 rounded-lg cursor-pointer border border-gray-300 hover:border-amber-500 transition">
+                            <label class="block text-sm font-semibold text-stone-700 mb-2">Text Color *</label>
+                            <input type="color" name="text_color" value="{{ $template->text_color ?? '#1a1a1a' }}" required class="w-full h-12 rounded-lg cursor-pointer border border-stone-300 hover:border-[#7a5d47] transition">
                         </div>
                         <div>
-                            <label class="block text-sm font-semibold text-gray-700 mb-2">Accent *</label>
-                            <input type="color" name="accent_color" value="{{ $template->accent_color ?? '#d4b88c' }}" required class="w-full h-12 rounded-lg cursor-pointer border border-gray-300 hover:border-amber-500 transition">
+                            <label class="block text-sm font-semibold text-stone-700 mb-2">Accent *</label>
+                            <input type="color" name="accent_color" value="{{ $template->accent_color ?? '#d4b88c' }}" required class="w-full h-12 rounded-lg cursor-pointer border border-stone-300 hover:border-[#7a5d47] transition">
                         </div>
                     </div>
                 </div>

@@ -1,22 +1,32 @@
-@extends('layouts.app')
+@extends('layouts.main-layout')
 
 @section('title', 'Preview - ' . $template->template_name)
 
+@section('header')
+<div>
+    <div class="flex items-center gap-3 mb-2">
+        <a href="{{ route('invitation-templates.index', $event) }}" class="text-[#7a5d47] hover:text-[#6a4f3d] text-sm font-medium">
+            <i class="fas fa-arrow-left"></i> Templates
+        </a>
+        <span class="text-stone-400">/</span>
+        <span class="text-sm font-medium text-stone-600">Preview</span>
+    </div>
+    <h2 class="serif-font text-2xl text-stone-900 font-bold">Preview: {{ $template->template_name }}</h2>
+    <p class="text-xs text-stone-500 mt-1">Showing for: <strong>{{ $guest->name }}</strong></p>
+</div>
+<a href="{{ route('invitation-templates.index', $event) }}" class="flex items-center gap-2 px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 rounded-xl transition-colors font-bold text-sm">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+    Close
+</a>
+@endsection
+
 @section('content')
 <div class="max-w-6xl mx-auto">
-    <!-- Header -->
-    <div class="mb-8">
-        <a href="{{ route('invitation-templates.index', $event) }}" class="text-amber-600 hover:text-amber-700 text-sm font-medium flex items-center gap-2 mb-4">
-            <i class="fas fa-arrow-left"></i> Back to Templates
-        </a>
-        <h1 class="text-4xl font-bold text-gray-900">Preview: {{ $template->template_name }}</h1>
-        <p class="text-gray-600 mt-2">Showing for: <strong>{{ $guest->name }}</strong></p>
-    </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
         <!-- Preview Area -->
         <div class="lg:col-span-3">
-            <div class="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-200">
+            <div class="bg-white rounded-2xl shadow-lg overflow-hidden border border-stone-200/60">
                 <!-- Invitation Preview -->
                 <div class="p-12" style="background-color: {{ $template->background_color }}; min-height: 600px; color: {{ $template->text_color }}">
                     @if($template->template_image)
@@ -82,39 +92,39 @@
         <!-- Sidebar Info -->
         <div class="lg:col-span-1 space-y-6">
             <!-- Template Details -->
-            <div class="bg-white rounded-xl p-5 border border-gray-200">
-                <h3 class="font-bold text-gray-900 mb-4">Template Info</h3>
+            <div class="bg-white rounded-2xl p-5 border border-stone-200/60">
+                <h3 class="font-bold text-stone-900 mb-4">Template Info</h3>
                 <div class="space-y-3 text-sm">
                     <div>
-                        <p class="text-gray-600 font-semibold">Name</p>
-                        <p class="text-gray-900">{{ $template->template_name }}</p>
+                        <p class="text-stone-600 font-semibold">Name</p>
+                        <p class="text-stone-900">{{ $template->template_name }}</p>
                     </div>
                     <div>
-                        <p class="text-gray-600 font-semibold">Background</p>
+                        <p class="text-stone-600 font-semibold">Background</p>
                         <div class="flex items-center gap-2 mt-1">
                             <div class="w-6 h-6 rounded border" style="background-color: {{ $template->background_color }}"></div>
-                            <span class="font-mono">{{ $template->background_color }}</span>
+                            <span class="font-mono text-xs">{{ $template->background_color }}</span>
                         </div>
                     </div>
                     <div>
-                        <p class="text-gray-600 font-semibold">Text Color</p>
+                        <p class="text-stone-600 font-semibold">Text Color</p>
                         <div class="flex items-center gap-2 mt-1">
                             <div class="w-6 h-6 rounded border" style="background-color: {{ $template->text_color }}"></div>
-                            <span class="font-mono">{{ $template->text_color }}</span>
+                            <span class="font-mono text-xs">{{ $template->text_color }}</span>
                         </div>
                     </div>
                     <div>
-                        <p class="text-gray-600 font-semibold">Accent</p>
+                        <p class="text-stone-600 font-semibold">Accent</p>
                         <div class="flex items-center gap-2 mt-1">
                             <div class="w-6 h-6 rounded border" style="background-color: {{ $template->accent_color }}"></div>
-                            <span class="font-mono">{{ $template->accent_color }}</span>
+                            <span class="font-mono text-xs">{{ $template->accent_color }}</span>
                         </div>
                     </div>
                 </div>
             </div>
 
             <!-- Guest Preview -->
-            <div class="bg-blue-50 rounded-xl p-5 border border-blue-200">
+            <div class="bg-blue-50 rounded-2xl p-5 border border-blue-200">
                 <h3 class="font-bold text-blue-900 mb-4">Guest Preview</h3>
                 <div class="text-sm text-blue-800 space-y-2">
                     <p><strong>Name:</strong><br>{{ $guest->name }}</p>
@@ -125,19 +135,19 @@
             </div>
 
             <!-- Features Status -->
-            <div class="bg-white rounded-xl p-5 border border-gray-200">
-                <h3 class="font-bold text-gray-900 mb-3">Features</h3>
+            <div class="bg-white rounded-2xl p-5 border border-stone-200/60">
+                <h3 class="font-bold text-stone-900 mb-3\">Features</h3>
                 <div class="space-y-2 text-sm">
                     <label class="flex items-center gap-2">
-                        <i class="fas {{ $template->include_qr_code ? 'fa-check text-green-600' : 'fa-times text-gray-400' }}"></i>
+                        <i class="fas {{ $template->include_qr_code ? 'fa-check text-green-600' : 'fa-times text-stone-400' }}\"></i>
                         <span>QR Code</span>
                     </label>
                     <label class="flex items-center gap-2">
-                        <i class="fas {{ $template->include_map_link ? 'fa-check text-green-600' : 'fa-times text-gray-400' }}"></i>
+                        <i class="fas {{ $template->include_map_link ? 'fa-check text-green-600' : 'fa-times text-stone-400' }}\"></i>
                         <span>Map Link</span>
                     </label>
                     <label class="flex items-center gap-2">
-                        <i class="fas {{ $template->template_image ? 'fa-check text-green-600' : 'fa-times text-gray-400' }}"></i>
+                        <i class="fas {{ $template->template_image ? 'fa-check text-green-600' : 'fa-times text-stone-400' }}\"></i>
                         <span>Background Image</span>
                     </label>
                 </div>

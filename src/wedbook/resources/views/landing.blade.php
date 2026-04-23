@@ -1,159 +1,6 @@
-<!DOCTYPE html>
-<html lang="id" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Evently - Sistem Manajemen Tamu Digital</title>
+@extends('layouts.main')
 
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Manrope:wght@300;400;500;600;700&family=Liberation+Serif&display=swap" rel="stylesheet">
-
-    <style>
-        :root {
-            --primary: #7a5d47;
-            --primary-dark: #6a4f3d;
-            --accent: #8b7355;
-            --light-bg: #faf8f6;
-        }
-        
-        body {
-            font-family: 'Manrope', sans-serif;
-        }
-
-        .serif-font {
-            font-family: 'Liberation Serif', serif;
-        }
-
-        .hover-lift:hover {
-            transform: translateY(-4px);
-            transition: all 0.3s ease;
-        }
-
-        .bento-grid {
-            display: grid;
-            grid-auto-rows: minmax(250px, auto);
-            gap: 1.5rem;
-        }
-
-        .bento-item {
-            border-radius: 1.5rem;
-            padding: 2.5rem;
-            transition: all 0.3s ease;
-        }
-
-        .bento-item.large {
-            grid-column: 1 / -1;
-            grid-row: span 2;
-        }
-
-        .hide-scrollbar::-webkit-scrollbar { 
-            display: none; 
-        }
-        .hide-scrollbar { 
-            -ms-overflow-style: none; 
-            scrollbar-width: none; 
-        }
-
-        @media (max-width: 767px) {
-            .bento-grid {
-                grid-auto-rows: minmax(200px, auto);
-                gap: 1rem;
-            }
-            .bento-item {
-                padding: 1.5rem;
-            }
-        }
-
-        @media (min-width: 768px) {
-            .bento-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .bento-item.large {
-                grid-column: 1 / -1;
-            }
-        }
-    </style>
-</head>
-<script>
-        document.addEventListener('DOMContentLoaded', function() {
-            // 1. Hero Image Slider Logic
-            const heroSlider = document.getElementById('hero-slider');
-            if(heroSlider) {
-                const totalHeroSlides = 3; 
-                let currentHeroIndex = 0;
-
-                setInterval(() => {
-                    currentHeroIndex = (currentHeroIndex + 1) % totalHeroSlides;
-                    heroSlider.style.transform = `translateX(-${currentHeroIndex * 100}%)`;
-                }, 3500); 
-            }
-
-            // 2. Testimonial Auto-Slide Logic
-            const testiTrack = document.getElementById('testi-track');
-            const testiContainer = document.getElementById('testi-container');
-            if(testiTrack && testiContainer) {
-                let currentTestiIndex = 0;
-                const totalTestiCards = 5; // Jumlah ulasan (ada 5 card)
-                
-                setInterval(() => {
-                    // Ambil lebar satu card
-                    const cardWidth = testiTrack.children[0].offsetWidth; 
-                    
-                    // Ambil gap antar elemen, dalam Tailwind: gap-4 (16px) atau gap-6 (24px)
-                    // Disini di set mengikuti breakpoint mobile/desktop Tailwind (16px jika mobile, 24px jika > 640px)
-                    const gap = window.innerWidth >= 640 ? 24 : 16; 
-                    
-                    // Hitung berapa card yang terlihat di dalam container
-                    const visibleCards = Math.floor(testiContainer.offsetWidth / cardWidth);
-                    
-                    // Batas maksimal index agar tidak menggeser layar kosong
-                    const maxIndex = totalTestiCards - visibleCards;
-
-                    // Reset jika sudah mentok ujung
-                    if(currentTestiIndex >= maxIndex) {
-                        currentTestiIndex = 0;
-                    } else {
-                        currentTestiIndex++;
-                    }
-
-                    // Geser ke arah kiri
-                    testiTrack.style.transform = `translateX(-${currentTestiIndex * (cardWidth + gap)}px)`;
-                }, 2000); // Geser setiap 3.5 detik
-            }
-        });
-    </script>
-<body class="bg-stone-50 text-stone-900 antialiased">
-
-    <nav class="sticky top-0 z-50 bg-stone-50 shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
-            <div class="flex items-center justify-between">
-                <div class="flex items-center gap-4 sm:gap-6">
-                    <img src="{{ asset('img/logo.png') }}" alt="Logo Evently" class="h-8 sm:h-10 w-auto object-contain">
-                    <div class="hidden md:flex items-center gap-2 lg:gap-3 ml-4">
-                        <a href="#" class="text-black text-xs sm:text-sm lg:text-base font-bold hover:text-gray-700 px-2 py-1">Beranda</a>
-                        <a href="#benefit" class="text-black text-xs sm:text-sm lg:text-base font-normal hover:text-gray-700 px-2 py-1">Benefit dan Layanan</a>
-                        <a href="#portofolio" class="text-black text-xs sm:text-sm lg:text-base font-normal hover:text-gray-700 px-2 py-1">Galeri</a>
-                        <a href="#paket-harga" class="text-black text-xs sm:text-sm lg:text-base font-normal hover:text-gray-700 px-2 py-1">Paket Harga</a>
-                        <a href="#panduan" class="text-black text-xs sm:text-sm lg:text-base font-normal hover:text-gray-700 px-2 py-1">Panduan Pengguna</a>
-                    </div>
-                </div>
-                <div class="flex items-center gap-2 sm:gap-4">
-                    <a href="{{ route('login') }}" class="px-4 sm:px-6 py-2 bg-stone-600 text-white rounded-full text-xs sm:text-sm font-normal hover:bg-stone-700 transition-colors">
-                        Masuk
-                    </a>
-                    <button class="p-2 text-stone-700 hover:bg-stone-100 rounded-lg transition-colors">
-                        <svg class="w-4 h-5" fill="currentColor" viewBox="0 0 20 20">
-                            <path d="M10.5 1.5H9.5C4.253 1.5 0 5.753 0 11s4.253 9.5 9.5 9.5h1c5.247 0 9.5-4.253 9.5-9.5S15.747 1.5 10.5 1.5Z" />
-                        </svg>
-                    </button>
-                    <button class="w-8 h-8 bg-stone-300 rounded-full hidden sm:block"></button>
-                </div>
-            </div>
-        </div>
-    </nav>
-
+@section('content')
     <section class="px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-32 bg-stone-50 overflow-hidden">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 lg:gap-12 items-start">
             <div class="space-y-4 sm:space-y-6 relative z-10">
@@ -299,7 +146,6 @@
                     <div class="absolute inset-0 bg-stone-600/10 mix-blend-multiply"></div>
                 </div>
             </div>
-            
         </div>
     </section>
 
@@ -381,159 +227,7 @@
 
         </div>
     </section>
-    <section id="testimoni" class="px-4 sm:px-6 lg:px-8 py-12 sm:py-16 bg-stone-50 overflow-hidden">
-        <div class="max-w-7xl mx-auto">
-            <div class="text-center mb-8 sm:mb-10">
-                <p class="text-stone-600 text-[10px] font-bold uppercase tracking-widest mb-2">Kata Mereka</p>
-                <h2 class="serif-font text-3xl sm:text-4xl font-normal text-stone-900">Ulasan Klien Kami</h2>
-            </div>
-
-            <div id="testi-container" class="relative w-full overflow-hidden">
-                <div id="testi-track" class="flex gap-4 sm:gap-6 transition-transform duration-500 ease-out">
-                    
-                    <div class="w-[300px] sm:w-[340px] shrink-0 bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-sm relative flex flex-col justify-between">
-                        <div class="absolute top-5 right-5">
-                            <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
-                                <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
-                                <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
-                                <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-                            </svg>
-                        </div>
-                        
-                        <div>
-                            <div class="flex items-center gap-1 mb-3 text-yellow-400">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                            </div>
-                            <p class="text-stone-700 text-sm leading-relaxed mb-6">
-                                "Sangat membantu! Antrean tamu saat resepsi jadi hilang. Semua tamu masuk dengan rapi dan cepat berkat sistem check-in QR Code dari Evently."
-                            </p>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <img src="https://i.pravatar.cc/100?img=5" alt="Rosa" class="w-10 h-10 rounded-full border border-stone-200">
-                            <div>
-                                <p class="font-bold text-stone-900 text-sm">Rina & Dimas</p>
-                                <p class="text-stone-500 text-[10px] uppercase">Klien Pernikahan</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="w-[300px] sm:w-[340px] shrink-0 bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-sm relative flex flex-col justify-between">
-                        <div class="absolute top-5 right-5">
-                            <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-1 mb-3 text-yellow-400">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                            </div>
-                            <p class="text-stone-700 text-sm leading-relaxed mb-6">
-                                "Sangat profesional! Laporan kehadirannya sangat mudah dibaca. Membantu sekali untuk keperluan evaluasi acara korporat."
-                            </p>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <img src="https://i.pravatar.cc/100?img=11" alt="Budi" class="w-10 h-10 rounded-full border border-stone-200">
-                            <div>
-                                <p class="font-bold text-stone-900 text-sm">PT. Maju Bersama</p>
-                                <p class="text-stone-500 text-[10px] uppercase">Corporate Event</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="w-[300px] sm:w-[340px] shrink-0 bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-sm relative flex flex-col justify-between">
-                        <div class="absolute top-5 right-5">
-                            <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-1 mb-3 text-yellow-400">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                            </div>
-                            <p class="text-stone-700 text-sm leading-relaxed mb-6">
-                                "Desain undangannya sangat elegan dan premium. Tamu-tamu kami banyak yang memuji kemudahan RSVP-nya."
-                            </p>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <img src="https://i.pravatar.cc/100?img=9" alt="Sarah" class="w-10 h-10 rounded-full border border-stone-200">
-                            <div>
-                                <p class="font-bold text-stone-900 text-sm">Sarah W.</p>
-                                <p class="text-stone-500 text-[10px] uppercase">Pertunangan</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="w-[300px] sm:w-[340px] shrink-0 bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-sm relative flex flex-col justify-between">
-                        <div class="absolute top-5 right-5">
-                            <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-1 mb-3 text-yellow-400">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                            </div>
-                            <p class="text-stone-700 text-sm leading-relaxed mb-6">
-                                "Sangat cocok untuk acara berskala besar. Kami menggunakan paket Enterprise dan semuanya terkelola dengan sempurna tanpa cacat."
-                            </p>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <img src="https://i.pravatar.cc/100?img=12" alt="Budi" class="w-10 h-10 rounded-full border border-stone-200">
-                            <div>
-                                <p class="font-bold text-stone-900 text-sm">Panitia Reuni</p>
-                                <p class="text-stone-500 text-[10px] uppercase">Acara Kelulusan</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="w-[300px] sm:w-[340px] shrink-0 bg-white p-5 sm:p-6 rounded-2xl border border-stone-200 shadow-sm relative flex flex-col justify-between">
-                        <div class="absolute top-5 right-5">
-                            <svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
-                            </svg>
-                        </div>
-                        <div>
-                            <div class="flex items-center gap-1 mb-3 text-yellow-400">
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                                <svg class="w-4 h-4 text-stone-300" fill="currentColor" viewBox="0 0 20 20"><path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z"/></svg>
-                            </div>
-                            <p class="text-stone-700 text-sm leading-relaxed mb-6">
-                                "Tim Evently sangat responsif. Sistem scanner check-in lancar tanpa kendala teknis dari awal hingga akhir acara. UI dasbornya juga bersih."
-                            </p>
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <img src="https://i.pravatar.cc/100?img=15" alt="Anita" class="w-10 h-10 rounded-full border border-stone-200">
-                            <div>
-                                <p class="font-bold text-stone-900 text-sm">Anita L.</p>
-                                <p class="text-stone-500 text-[10px] uppercase">Klien Pribadi</p>
-                            </div>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </div>
-    </section>
+    @include('components.testimoni')`
     <section id="paket-harga" class="px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 lg:pt-20 pb-8 sm:pb-10 bg-white">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-10 sm:mb-12">
@@ -733,48 +427,54 @@
             </div>
         </div>
     </section>
-
-
-    <footer class="px-4 sm:px-6 lg:px-8 py-8 sm:py-12 bg-stone-200">
-        <div class="max-w-7xl mx-auto border-t border-stone-600/10 pt-8 sm:pt-12">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-8 sm:mb-12">
-                <div>
-                    <h3 class="serif-font text-xl sm:text-2xl font-normal text-stone-600 mb-4 sm:mb-6"></h3>
-                    <p class="text-stone-600 text-xs leading-5">© 2026 Evently. Dirancang untuk perayaan bermakna. Dikelola sempurna bagi mereka yang menghargai keindahan detail.</p>
-                </div>
-                <div class="flex flex-col sm:flex-row sm:justify-end">
-                    <div class="space-y-4 sm:space-y-6">
-                        <div class="flex flex-wrap gap-4 sm:gap-6 lg:gap-8">
-                            <a href="#" class="text-stone-600 text-xs font-normal hover:text-stone-900 transition-colors">Kebijakan Privasi</a>
-                            <a href="#" class="text-stone-600 text-xs font-normal hover:text-stone-900 transition-colors">Syarat Ketentuan</a>
-                            <a href="#" class="text-stone-600 text-xs font-normal hover:text-stone-900 transition-colors">Kontak</a>
-                        </div>
-                        <div class="flex gap-3 sm:gap-4 justify-start sm:justify-end">
-                            <button class="w-9 h-9 sm:w-10 sm:h-10 bg-gray-200 rounded-full flex items-center justify-center hover-lift transition-all active:scale-95">
-                                <div class="w-3 h-3.5 sm:w-3.5 sm:h-4 bg-stone-600"></div>
-                            </button>
-                            <button class="w-9 h-9 sm:w-10 sm:h-10 bg-gray-200 rounded-full flex items-center justify-center hover-lift transition-all active:scale-95">
-                                <div class="w-3 h-3 sm:w-4 sm:h-4 bg-stone-600"></div>
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
-
+@endsection
+@push('scripts')
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            const slider = document.getElementById('hero-slider');
-            const totalSlides = 3; 
-            let currentIndex = 0;
+            // Hero Image Slider Logic
+            const heroSlider = document.getElementById('hero-slider');
+            if(heroSlider) {
+                const totalHeroSlides = 3; 
+                let currentHeroIndex = 0;
 
-            setInterval(() => {
-                currentIndex = (currentIndex + 1) % totalSlides;
-                slider.style.transform = `translateX(-${currentIndex * 100}%)`;
-            }, 3500); 
+                setInterval(() => {
+                    currentHeroIndex = (currentHeroIndex + 1) % totalHeroSlides;
+                    heroSlider.style.transform = `translateX(-${currentHeroIndex * 100}%)`;
+                }, 3500); 
+            }
+
+            // Testimonial Auto-Slide Logic
+            const testiTrack = document.getElementById('testi-track');
+            const testiContainer = document.getElementById('testi-container');
+            if(testiTrack && testiContainer) {
+                let currentTestiIndex = 0;
+                const totalTestiCards = 5; // Jumlah ulasan (ada 5 card)
+                
+                setInterval(() => {
+                    // Ambil lebar satu card
+                    const cardWidth = testiTrack.children[0].offsetWidth; 
+                    
+                    // Ambil gap antar elemen, dalam Tailwind: gap-4 (16px) atau gap-6 (24px)
+                    // Disini di set mengikuti breakpoint mobile/desktop Tailwind (16px jika mobile, 24px jika > 640px)
+                    const gap = window.innerWidth >= 640 ? 24 : 16; 
+                    
+                    // Hitung berapa card yang terlihat di dalam container
+                    const visibleCards = Math.floor(testiContainer.offsetWidth / cardWidth);
+                    
+                    // Batas maksimal index agar tidak menggeser layar kosong
+                    const maxIndex = totalTestiCards - visibleCards;
+
+                    // Reset jika sudah mentok ujung
+                    if(currentTestiIndex >= maxIndex) {
+                        currentTestiIndex = 0;
+                    } else {
+                        currentTestiIndex++;
+                    }
+
+                    // Geser ke arah kiri
+                    testiTrack.style.transform = `translateX(-${currentTestiIndex * (cardWidth + gap)}px)`;
+                }, 2000); // Geser setiap 2 detik
+            }
         });
     </script>
-
-</body>
-</html>
+@endpush

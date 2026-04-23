@@ -1,14 +1,22 @@
-@extends('layouts.app')
+@extends('layouts.main-layout')
 
 @section('title', 'Invitation Templates')
 
+@section('header')
+<div>
+    <h2 class="serif-font text-2xl text-stone-900 font-bold">Invitation Templates</h2>
+    <p class="text-xs text-stone-500 mt-1">Choose an event to create and manage invitation templates</p>
+</div>
+<div class="flex items-center gap-3">
+    <a href="{{ route('events.index') }}" class="flex items-center gap-2 px-4 py-2 bg-[#7a5d47] text-white rounded-xl hover:bg-[#6a4f3d] transition-colors font-bold text-sm">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+        All Events
+    </a>
+</div>
+@endsection
+
 @section('content')
-<div class="max-w-6xl mx-auto">
-    <!-- Header -->
-    <div class="mb-12">
-        <h1 class="text-4xl font-bold text-gray-900">Invitation Templates</h1>
-        <p class="text-gray-600 mt-2">Choose an event to Create and manage invitation templates</p>
-    </div>
+<div class="max-w-7xl mx-auto">
 
     @if($events->count() > 0)
         <!-- Events Grid -->
