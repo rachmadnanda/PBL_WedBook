@@ -3,7 +3,7 @@
         <div class="flex items-center justify-between">
             <div class="flex items-center gap-4 sm:gap-6">
                 <a href="#" class="block">
-                    <img src="{{ asset('img/logo.png') }}" alt="Logo Evently" class="h-16 sm:h-20 w-auto object-contain">
+                    <img src="{{ asset('img/logo.png') }}" alt="Logo Evently" class="h-24 sm:h-40 w-auto object-contain">
                 </a>
                 
                 <div class="hidden md:flex items-center gap-2 lg:gap-3 ml-4">
