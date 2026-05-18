@@ -46,4 +46,12 @@ class LandingController extends Controller
             'features' => $features,
         ]);
     }
+
+    /**
+     * Show the gallery page.
+     */
+    public function gallery(): View
+    {
+        return view('gallery');
+    }
 }

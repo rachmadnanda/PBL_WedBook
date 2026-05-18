@@ -4,23 +4,24 @@
     <section class="px-4 sm:px-6 lg:px-8 py-16 sm:py-24 lg:py-32 bg-stone-50 overflow-hidden">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 lg:gap-12 items-start">
             <div class="space-y-4 sm:space-y-6 relative z-10">
-                <div class="inline-block px-4 py-1.5 bg-stone-600/10 rounded-full">
-                    <span class="text-stone-600 text-xs font-normal uppercase tracking-wider">Platform Manajemen Premium</span>
+                <div class="inline-block px-4 py-1.5 bg-[#D4AF37]-600/10 rounded-full">
+                    <span class="text-black-600 text-xs font-normal uppercase tracking-wider">Platform Manajemen Premium</span>
                 </div>
 
                 <h1 class="serif-font text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-normal leading-[1.1] text-stone-900">
                     Bebaskan<br/>Antrean Tamu<br/>di Hari Bahagiamu
                 </h1>
 
-                <p class="text-stone-700 text-base sm:text-xl leading-6 sm:leading-7 max-w-md">
+                <p class="text-black-700 text-base sm:text-xl leading-6 sm:leading-7 max-w-md">
                     Mulai dari pernikahan intim hingga konferensi bergengsi, Evently menghadirkan arsitektur digital untuk merangkai momen yang tak terlupakan.
                 </p>
 
                 <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4">
-                    <button class="px-6 sm:px-8 py-3 sm:py-4 bg-stone-600 text-white rounded-xl font-medium text-sm shadow-lg hover-lift transition-all active:scale-95">
+                    <button class="px-6 sm:px-8 py-3 sm:py-4 bg-[#D4AF37] hover:bg-[#b5952f] text-white rounded-xl border-2 border-stone-600 font-medium text-sm shadow-lg shadow-[#D4AF37]/30 transition-all active:scale-95">
                         Hubungi Kami
                     </button>
-                    <a href="#portofolio" class="inline-flex justify-center items-center px-6 sm:px-8 py-3 sm:py-4 border border-stone-500 text-stone-900 rounded-xl font-medium text-sm hover-lift transition-all active:scale-95">
+    
+                    <a href="#portofolio" class="inline-flex justify-center items-center px-6 sm:px-8 py-3 sm:py-4 border-2 border-stone-800 text-stone-800 hover:bg-stone-800 hover:text-white rounded-xl font-medium text-sm transition-all active:scale-95">
                         Lihat Portofolio
                     </a>
                 </div>
@@ -224,9 +225,16 @@
                     </div>
                 </div>
             </div>
-
+        </div>
+        <div class="text-center mt-6 sm:mt-8">
+            <a href="{{ route('gallery') }}" class="inline-flex items-center justify-center px-8 py-3 sm:py-4 bg-[#D4AF37] hover:bg-[#b5952f] text-black rounded-xl border-2 border-stone-600 font-medium text-sm shadow-lg shadow-[#D4AF37]/30 transition-all active:scale-95">
+                Lihat Galeri Lengkap
+                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+            </a>
         </div>
     </section>
+
+
     @include('components.testimoni')`
     <section id="paket-harga" class="px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 lg:pt-20 pb-8 sm:pb-10 bg-white">
         <div class="max-w-7xl mx-auto">
@@ -374,7 +382,9 @@
             </div>
 
             <div class="mt-8 sm:mt-10 bg-stone-50 border border-stone-200 rounded-2xl p-6 text-center">
-                <p class="text-stone-700 text-sm sm:text-base">Tidak yakin memilih paket mana? <a href="#" class="text-stone-600 font-bold hover:text-stone-900 underline">Hubungi tim kami</a> untuk konsultasi gratis.</p>
+                <p class="text-black-800 font-bold text-base sm:text-xl">Bingung memilih paket yang mana? 
+                    <a href="#" class="text-stone-600 font-bold hover:text-stone-900 underline">Hubungi tim kami</a>
+                    untuk konsultasi gratis.</p>
             </div>
         </div>
     </section>
