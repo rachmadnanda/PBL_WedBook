@@ -19,6 +19,9 @@ use Illuminate\Support\Facades\Route;
 // Landing Page
 Route::get('/', [LandingController::class, 'index'])->name('landing');
 
+// Gallery Page
+Route::get('/gallery', [LandingController::class, 'gallery'])->name('gallery');
+
 // Redirect ke landing jika user belum login, ke dashboard jika sudah
 Route::redirect('/home', '/dashboard');
 

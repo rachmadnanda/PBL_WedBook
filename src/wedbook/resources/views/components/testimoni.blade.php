@@ -1,7 +1,6 @@
 <section id="testimoni" class="px-4 sm:px-6 lg:px-8 py-12 sm:py-16 bg-stone-50 overflow-hidden">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-8 sm:mb-10">
-                <p class="text-stone-600 text-[10px] font-bold uppercase tracking-widest mb-2">Kata Mereka</p>
                 <h2 class="serif-font text-3xl sm:text-4xl font-normal text-stone-900">Ulasan Klien Kami</h2>
             </div>
 

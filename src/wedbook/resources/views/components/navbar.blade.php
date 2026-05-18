@@ -7,7 +7,7 @@
                 </a>
                 
                 <div class="hidden md:flex items-center gap-2 lg:gap-3 ml-4">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
+                    <x-nav-link :href="route('landing')" :active="request()->routeIs('landing')">
                         Beranda
                     </x-nav-link>
 
