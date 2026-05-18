@@ -124,4 +124,10 @@ Route::get('/guest/{code}', [GuestController::class, 'showByQr'])->name('guest.s
 // Guest Invitation page (public)
 Route::get('/invitation/{eventSlug}/{guestId}', [InvitationTemplateController::class, 'showInvitation'])->name('invitation.show');
 
+Route::middleware(['auth', 'role:super_admin'])->group(function () {
+    Route::get('/admin/pending-events', [EventApprovalController::class, 'index'])->name('admin.pending-events');
+    Route::post('/admin/pending-events/{id}/approve', [EventApprovalController::class, 'approve'])->name('admin.pending-events.approve');
+    Route::post('/admin/pending-events/{id}/reject', [EventApprovalController::class, 'reject'])->name('admin.pending-events.reject');
+});
+
 require __DIR__.'/auth.php';

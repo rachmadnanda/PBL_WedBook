@@ -3,7 +3,6 @@
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Database\Schema\Blueprint as SchemaBluePrint;
 
 return new class extends Migration
 {
@@ -12,10 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        // Update users table to add role column for WedBook
         Schema::table('users', function (Blueprint $table) {
-            if (!Schema::hasColumn('users', 'role')) {
-                $table->enum('role', ['admin', 'scanner'])->default('admin')->after('password');
+            if (Schema::hasColumn('users', 'role')) {
+                $table->string('role')->change(); // Mengubah sementara menjadi string
+            }
+        });
+
+        DB::statement("CREATE TYPE role_enum AS ENUM ('admin', 'scanner', 'super_admin')");
+        DB::statement("ALTER TABLE users ALTER COLUMN role TYPE role_enum USING role::role_enum");
+
+        Schema::table('events', function (Blueprint $table) {
+            if (!Schema::hasColumn('events', 'status')) {
+                $table->enum('status', ['pending', 'approved', 'rejected'])->default('pending')->after('description');
             }
         });
     }
@@ -25,10 +32,18 @@ return new class extends Migration
      */
     public function down(): void
     {
+        DB::statement("ALTER TABLE users ALTER COLUMN role TYPE VARCHAR");
+        DB::statement("DROP TYPE IF EXISTS role_enum");
+
         Schema::table('users', function (Blueprint $table) {
-            if (Schema::hasColumn('users', 'role')) {
-                $table->dropColumn('role');
+            $table->string('role')->change();
+        });
+
+        Schema::table('events', function (Blueprint $table) {
+            if (Schema::hasColumn('events', 'status')) {
+                $table->dropColumn('status');
             }
         });
     }
 };
+
