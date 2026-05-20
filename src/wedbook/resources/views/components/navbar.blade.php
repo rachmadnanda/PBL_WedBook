@@ -30,7 +30,7 @@
             </div>
             
             <div class="flex items-center gap-2 sm:gap-4">
-                <a href="{{ route('login') }}" class="px-4 sm:px-6 py-2 bg-stone-600 text-white rounded-full text-xs sm:text-sm font-normal hover:bg-stone-700 transition-colors">
+                <a href="{{ route('login') }}" class="px-4 sm:px-6 py-2 bg-[#8b7355] text-white rounded-full text-xs sm:text-sm font-normal">
                     Masuk
                 </a>
                 <button class="p-2 text-stone-700 hover:bg-stone-100 rounded-lg transition-colors">

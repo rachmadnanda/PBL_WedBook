@@ -17,7 +17,7 @@
                 </p>
 
                 <div class="flex flex-col sm:flex-row gap-3 sm:gap-4 pt-4">
-                    <button class="px-6 sm:px-8 py-3 sm:py-4 bg-[#D4AF37] hover:bg-[#b5952f] text-white rounded-xl border-2 border-stone-600 font-medium text-sm shadow-lg shadow-[#D4AF37]/30 transition-all active:scale-95">
+                    <button class="px-6 sm:px-8 py-3 sm:py-4 bg-[#8b7355] hover:bg-[#9a836a] text-white rounded-xl border-2 border-stone-600 font-medium text-sm shadow-lg shadow-[#D4AF37]/30 transition-all active:scale-95">
                         Hubungi Kami
                     </button>
     
@@ -132,13 +132,21 @@
                         </p>
                     </div>
                     <div class="flex gap-3 sm:gap-4 lg:gap-6">
-                        <div class="bg-gray-200 p-4 sm:p-5 lg:p-6 rounded-xl sm:rounded-2xl flex-1">
-                            <p class="serif-font text-2xl sm:text-3xl font-normal text-stone-600">250+</p>
-                            <p class="text-stone-500 text-xs font-normal uppercase tracking-wide mt-1 sm:mt-2">Barang Tercatat</p>
-                        </div>
-                        <div class="bg-gray-200 p-4 sm:p-5 lg:p-6 rounded-xl sm:rounded-2xl flex-1">
-                            <p class="serif-font text-2xl sm:text-3xl font-normal text-stone-600">100%</p>
-                            <p class="text-stone-500 text-xs font-normal uppercase tracking-wide mt-1 sm:mt-2">Akurasi Pelacakan</p>
+                        <div class="bg-white border border-stone-200/60 p-4 sm:p-5 lg:p-6 rounded-xl sm:rounded-2xl flex-1 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:bg-white hover:border-[#7a5d47]/30 group cursor-default">
+                            <p class="text-2xl sm:text-3xl font-bold tracking-tight text-[#7a5d47] transition-colors duration-300 group-hover:text-[#7a5d47]">
+                                250+
+                            </p>
+                            <p class="text-stone-800 text-xs font-bold uppercase tracking-wider mt-1 sm:mt-2">
+                                Barang Tercatat
+                            </p>
+                    </div>
+                        <div class="bg-white border border-stone-200/60 p-4 sm:p-5 lg:p-6 rounded-xl sm:rounded-2xl flex-1 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg hover:bg-white hover:border-[#7a5d47]/30 group cursor-default">
+                            <p class="text-2xl sm:text-3xl font-bold tracking-tight text-[#7a5d47] transition-colors duration-300 group-hover:text-[#7a5d47]">
+                                100%
+                            </p>
+                            <p class="text-stone-800 text-xs font-bold uppercase tracking-wider mt-1 sm:mt-2">
+                                Akurasi Pelacakan
+                            </p>
                         </div>
                     </div>
                 </div>
@@ -227,9 +235,9 @@
             </div>
         </div>
         <div class="text-center mt-6 sm:mt-8">
-            <a href="{{ route('gallery') }}" class="inline-flex items-center justify-center px-8 py-3 sm:py-4 bg-[#D4AF37] hover:bg-[#b5952f] text-black rounded-xl border-2 border-stone-600 font-medium text-sm shadow-lg shadow-[#D4AF37]/30 transition-all active:scale-95">
+            <a href="{{ route('gallery') }}" class="inline-flex items-center justify-center px-8 py-3 sm:py-4 bg-[#8b7355] text-white rounded-xl border-2 border-stone-600 font-medium text-sm shadow-lg shadow-stone-30 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:shadow-[#000]/10 active:scale-95">
                 Lihat Galeri Lengkap
-                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
+                <svg class="w-4 h-4 ml-2 transition-transform duration-300 group-hover:translate-x-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 7l5 5m0 0l-5 5m5-5H6"></path></svg>
             </a>
         </div>
     </section>
