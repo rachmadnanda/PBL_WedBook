@@ -5,7 +5,9 @@
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-8 lg:gap-12 items-start">
             <div class="space-y-4 sm:space-y-6 relative z-10">
                 <div class="inline-block px-4 py-1.5 bg-[#D4AF37]-600/10 rounded-full">
-                    <span class="text-black-600 text-xs font-normal uppercase tracking-wider">Platform Manajemen Premium</span>
+                    <span class="inline-block px-3 py-1 text-white text-[14px] bg-[#8b7355] rounded-full uppercase tracking-wider">
+                        Platform Manajemen Premium
+                    </span>
                 </div>
 
                 <h1 class="serif-font text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-normal leading-[1.1] text-stone-900">
@@ -243,7 +245,8 @@
     </section>
 
 
-    @include('components.testimoni')`
+    @include('components.testimoni')
+
     <section id="paket-harga" class="px-4 sm:px-6 lg:px-8 pt-12 sm:pt-16 lg:pt-20 pb-8 sm:pb-10 bg-white">
         <div class="max-w-7xl mx-auto">
             <div class="text-center mb-10 sm:mb-12">
@@ -289,110 +292,111 @@
                         </li>
                     </ul>
 
-                    <button class="w-full px-6 py-3 border border-stone-600 text-stone-600 rounded-xl font-medium text-sm hover:bg-stone-50 transition-colors active:scale-95">
+                    <a href="{{ url('/order/basic') }}" class="block text-center w-full px-6 py-3 border border-stone-600 text-stone-600 rounded-xl font-medium text-sm hover:bg-stone-50 transition-colors active:scale-95">
                         Pilih Paket
-                    </button>
+                    </a>
                 </div>
 
-                <div class="bg-stone-900 text-white rounded-2xl sm:rounded-3xl p-8 flex flex-col border-2 border-stone-900 hover:shadow-2xl transition-shadow duration-300 relative lg:scale-105">
-                    <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-stone-600 text-white px-4 py-1 rounded-full text-xs font-medium uppercase tracking-wider">
-                        Paling Populer
-                    </div>
-
-                    <div class="mb-6 mt-4">
-                        <h3 class="serif-font text-2xl sm:text-3xl font-normal text-white mb-2">Paket Professional</h3>
-                        <p class="text-white/80 text-sm mb-6">Paket lengkap untuk acara standar</p>
-                        <div class="flex items-baseline gap-2">
-                            <span class="serif-font text-4xl sm:text-5xl font-normal text-white">Rp 5.5</span>
-                            <span class="text-white/80 text-sm">Juta</span>
-                        </div>
-                    </div>
-
-                    <ul class="space-y-3 sm:space-y-4 mb-8 flex-grow">
-                        <li class="flex gap-3">
-                            <svg class="w-5 h-5 text-white flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                            </svg>
-                            <span class="text-white text-sm">Semua fitur dari paket Basic</span>
-                        </li>
-                        <li class="flex gap-3">
-                            <svg class="w-5 h-5 text-white flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                            </svg>
-                            <span class="text-white text-sm">Daftar Tamu hingga 500 orang</span>
-                        </li>
-                        <li class="flex gap-3">
-                            <svg class="w-5 h-5 text-white flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                            </svg>
-                            <span class="text-white text-sm">Pelacakan Suvenir &amp; Hadiah</span>
-                        </li>
-                        <li class="flex gap-3">
-                            <svg class="w-5 h-5 text-white flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                            </svg>
-                            <span class="text-white text-sm">Denah Lokasi Interaktif</span>
-                        </li>
-                        <li class="flex gap-3">
-                            <svg class="w-5 h-5 text-white flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                            </svg>
-                            <span class="text-white text-sm">Support via Chat &amp; Email</span>
-                        </li>
-                    </ul>
-
-                    <button class="w-full px-6 py-3 bg-white text-stone-900 rounded-xl font-medium text-sm hover:bg-stone-100 transition-colors active:scale-95">
-                        Pilih Paket
-                    </button>
+            <div class="bg-stone-900 text-white rounded-2xl sm:rounded-3xl p-8 flex flex-col border-2 border-stone-900 hover:shadow-2xl transition-shadow duration-300 relative lg:scale-105">
+                <div class="absolute -top-4 left-1/2 -translate-x-1/2 bg-stone-600 text-white px-4 py-1 rounded-full text-xs font-medium uppercase tracking-wider">
+                    Paling Populer
                 </div>
 
-                <div class="bg-stone-50 border border-stone-200 rounded-2xl sm:rounded-3xl p-8 flex flex-col hover:shadow-lg transition-shadow duration-300">
-                    <div class="mb-6">
-                        <h3 class="serif-font text-2xl sm:text-3xl font-normal text-stone-900 mb-2">Paket Enterprise</h3>
-                        <p class="text-stone-600 text-sm mb-6">Untuk acara korporat</p>
-                        <div class="flex items-baseline gap-2">
-                            <span class="serif-font text-4xl sm:text-5xl font-normal text-stone-900">Rp 10+</span>
-                            <span class="text-stone-600 text-sm">Juta</span>
-                        </div>
+                <div class="mb-6 mt-4">
+                    <h3 class="serif-font text-2xl sm:text-3xl font-normal text-white mb-2">Paket Professional</h3>
+                    <p class="text-white/80 text-sm mb-6">Paket lengkap untuk acara standar</p>
+                    <div class="flex items-baseline gap-2">
+                        <span class="serif-font text-4xl sm:text-5xl font-normal text-white">Rp 5.5</span>
+                        <span class="text-white/80 text-sm">Juta</span>
                     </div>
-
-                    <ul class="space-y-3 sm:space-y-4 mb-8 flex-grow">
-                        <li class="flex gap-3">
-                            <svg class="w-5 h-5 text-stone-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                            </svg>
-                            <span class="text-stone-700 text-sm">Semua fitur Professional</span>
-                        </li>
-                        <li class="flex gap-3">
-                            <svg class="w-5 h-5 text-stone-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                            </svg>
-                            <span class="text-stone-700 text-sm">Daftar Tamu Unlimited</span>
-                        </li>
-                        <li class="flex gap-3">
-                            <svg class="w-5 h-5 text-stone-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                            </svg>
-                            <span class="text-stone-700 text-sm">API &amp; Integrasi Custom</span>
-                        </li>
-                        <li class="flex gap-3">
-                            <svg class="w-5 h-5 text-stone-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
-                                <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
-                            </svg>
-                            <span class="text-stone-700 text-sm">Support 24/7 Priority</span>
-                        </li>
-                    </ul>
-
-                    <button class="w-full px-6 py-3 border border-stone-600 text-stone-600 rounded-xl font-medium text-sm hover:bg-stone-50 transition-colors active:scale-95">
-                        Hubungi Kami
-                    </button>
                 </div>
+
+                <ul class="space-y-3 sm:space-y-4 mb-8 flex-grow">
+                    <li class="flex gap-3">
+                        <svg class="w-5 h-5 text-white flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="text-white text-sm">Semua fitur dari paket Basic</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <svg class="w-5 h-5 text-white flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="text-white text-sm">Daftar Tamu hingga 500 orang</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <svg class="w-5 h-5 text-white flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="text-white text-sm">Pelacakan Suvenir &amp; Hadiah</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <svg class="w-5 h-5 text-white flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="text-white text-sm">Denah Lokasi Interaktif</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <svg class="w-5 h-5 text-white flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="text-white text-sm">Support via Chat &amp; Email</span>
+                    </li>
+                </ul>
+
+                <a href="{{ url('/order/professional') }}" class="block text-center w-full px-6 py-3 bg-white text-stone-900 rounded-xl font-medium text-sm hover:bg-stone-100 transition-colors active:scale-95">
+                    Pilih Paket
+                </a>
             </div>
 
+            <div class="bg-stone-50 border border-stone-200 rounded-2xl sm:rounded-3xl p-8 flex flex-col hover:shadow-lg transition-shadow duration-300">
+                <div class="mb-6">
+                    <h3 class="serif-font text-2xl sm:text-3xl font-normal text-stone-900 mb-2">Paket Enterprise</h3>
+                    <p class="text-stone-600 text-sm mb-6">Untuk acara korporat</p>
+                    <div class="flex items-baseline gap-2">
+                        <span class="serif-font text-4xl sm:text-5xl font-normal text-stone-900">Rp 10+</span>
+                        <span class="text-stone-600 text-sm">Juta</span>
+                    </div>
+                </div>
+
+                <ul class="space-y-3 sm:space-y-4 mb-8 flex-grow">
+                    <li class="flex gap-3">
+                        <svg class="w-5 h-5 text-stone-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="text-stone-700 text-sm">Semua fitur Professional</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <svg class="w-5 h-5 text-stone-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="text-stone-700 text-sm">Daftar Tamu Unlimited</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <svg class="w-5 h-5 text-stone-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="text-stone-700 text-sm">API &amp; Integrasi Custom</span>
+                    </li>
+                    <li class="flex gap-3">
+                        <svg class="w-5 h-5 text-stone-600 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
+                            <path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" />
+                        </svg>
+                        <span class="text-stone-700 text-sm">Support 24/7 Priority</span>
+                    </li>
+                </ul>
+
+                <a href="https://wa.me/6281234567890?text=Halo%20Evently,%20saya%20tertarik%20dengan%20Paket%20Enterprise" target="_blank" class="block text-center w-full px-6 py-3 border border-stone-600 text-stone-600 rounded-xl font-medium text-sm hover:bg-stone-50 transition-colors active:scale-95">
+                    Hubungi Kami
+                </a>
+            </div>
+        </div>
+
             <div class="mt-8 sm:mt-10 bg-stone-50 border border-stone-200 rounded-2xl p-6 text-center">
-                <p class="text-black-800 font-bold text-base sm:text-xl">Bingung memilih paket yang mana? 
-                    <a href="#" class="text-stone-600 font-bold hover:text-stone-900 underline">Hubungi tim kami</a>
-                    untuk konsultasi gratis.</p>
+                <p class="text-stone-800 font-bold text-base sm:text-xl">Bingung memilih paket yang mana? 
+                    <a href="https://wa.me/6281234567890" target="_blank" class="text-stone-600 font-bold hover:text-stone-900 underline">Hubungi tim kami</a>
+                    untuk konsultasi gratis.
+                </p>
             </div>
         </div>
     </section>
