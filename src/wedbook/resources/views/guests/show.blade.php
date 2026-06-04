@@ -65,7 +65,7 @@
             </div>
             
             <div class="bg-[#faf7f2] p-4 text-center text-xs text-[#8b7355] border-t border-[#e8e0d5]">
-                <i class="fas fa-heart text-[#d4b88c] mr-1"></i> Presented by WedBook
+                <i class="fas fa-heart text-[#d4b88c] mr-1"></i> Presented by Evently
             </div>
         </div>
     </div>
