@@ -17,7 +17,7 @@ class EventController extends Controller
         $events = Event::where('user_id', Auth::id())
             ->latest()
             ->paginate(10);
-        
+
         return view('events.index', compact('events'));
     }
 
