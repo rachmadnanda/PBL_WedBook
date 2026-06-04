@@ -84,7 +84,7 @@ Route::middleware(['auth'])->group(function () {
         });
 
         // Scanner Management (Admin/Super Admin only)
-        Route::prefix('admin/scanners')->name('admin.scanners.')->group(function () {
+        Route::prefix('scanners')->name('scanners.')->group(function () {
             Route::get('/', [ScannerManagementController::class, 'index'])->name('index');
             Route::get('/create', [ScannerManagementController::class, 'create'])->name('create');
             Route::post('/', [ScannerManagementController::class, 'store'])->name('store');

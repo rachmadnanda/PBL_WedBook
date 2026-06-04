@@ -11,7 +11,7 @@
         <span class="text-stone-300">/</span>
         <span class="text-[10px] font-bold text-stone-500 uppercase tracking-widest">{{ $event->title }}</span>
     </div>
-    <h2 class="serif-font text-3xl text-stone-900 font-bold">Template Undangan</h2>
+    <h2 class="text-3xl text-stone-900 font-bold">Template Undangan</h2>
 </div>
 <div class="flex items-center gap-3">
     <a href="{{ route('invitation-templates.create', $event) }}" class="flex items-center gap-2 px-5 py-2.5 bg-[#7a5d47] text-white rounded-xl hover:bg-[#6a4f3d] transition-colors font-bold shadow-sm shadow-[#7a5d47]/20">
@@ -58,7 +58,7 @@
 
     <!-- Templates Section -->
     <div>
-        <h3 class="serif-font text-2xl text-stone-900 mb-4">Template Anda</h3>
+        <h3 class="text-2xl text-stone-900 mb-4 font-bold">Template Anda</h3>
         
         @if($templates->count() > 0)
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -134,7 +134,7 @@
     <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
         <div class="p-6 border-b border-stone-100 flex justify-between items-center bg-[#faf9f8]">
             <div>
-                <h2 class="serif-font text-2xl text-stone-900 font-bold">Kirim Undangan</h2>
+                <h2 class="text-2xl text-stone-900 font-bold">Kirim Undangan</h2>
                 <p class="text-xs text-stone-500 font-bold mt-1 uppercase tracking-widest" id="modalTemplateName"></p>
             </div>
             <button onclick="closeModal()" class="w-8 h-8 flex items-center justify-center bg-stone-200 text-stone-600 rounded-full hover:bg-stone-300 transition">

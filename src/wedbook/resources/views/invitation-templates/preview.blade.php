@@ -9,7 +9,7 @@
             <i class="fas fa-arrow-left"></i> Kembali
         </a>
     </div>
-    <h2 class="serif-font text-3xl text-stone-900 font-bold">Preview: {{ $template->template_name }}</h2>
+    <h2 class="text-3xl text-stone-900 font-bold">Preview: {{ $template->template_name }}</h2>
 </div>
 <div class="flex items-center gap-3">
     <a href="{{ route('invitation-templates.edit', [$event, $template]) }}" class="flex items-center gap-2 px-5 py-2.5 bg-white text-stone-700 border border-stone-200 rounded-xl hover:bg-stone-50 transition-colors font-bold shadow-sm">

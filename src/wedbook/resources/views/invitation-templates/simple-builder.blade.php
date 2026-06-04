@@ -26,7 +26,7 @@
         <span class="text-stone-300">/</span>
         <span class="text-[10px] font-bold text-stone-500 uppercase tracking-widest">{{ $event->title }}</span>
     </div>
-    <h2 class="serif-font text-3xl text-stone-900 font-bold">{{ $edit ? 'Edit Template' : 'Buat Template Baru' }}</h2>
+    <h2 class="text-3xl text-stone-900 font-bold">{{ $edit ? 'Edit Template' : 'Buat Template Baru' }}</h2>
 </div>
 <button form="templateForm" type="submit" class="flex items-center gap-2 px-5 py-2.5 bg-[#7a5d47] text-white rounded-xl hover:bg-[#6a4f3d] transition-colors font-bold shadow-sm">
     <i class="fas fa-save text-sm"></i> Simpan Template

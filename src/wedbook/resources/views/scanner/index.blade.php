@@ -244,7 +244,7 @@
                                     bg-purple-100 text-purple-800
                                 @else
                                     bg-gray-100 text-gray-800
-                                @endif
+                                  @endif
                             ">
                                 {{ $scan->guest->category }}
                             </span>

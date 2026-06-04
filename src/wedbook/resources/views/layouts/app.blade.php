@@ -33,7 +33,7 @@
             font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif;
         }
 
-        h1, h2, h3, h4, h5, h6, .serif-font {
+        .serif-font {
             font-family: 'Merriweather', serif;
             font-weight: 700;
         }
@@ -121,7 +121,7 @@
                         <i class="fas fa-ring text-white text-lg"></i>
                     </div>
                     <div>
-                        <h1 class="text-xl font-bold bg-gradient-to-r from-amber-700 to-amber-900 bg-clip-text text-transparent">Evently</h1>
+                        <h1 class="serif-font text-xl font-bold bg-gradient-to-r from-amber-700 to-amber-900 bg-clip-text text-transparent">Evently</h1>
                         <p class="text-xs text-gray-600 font-medium">Event Management</p>
                     </div>
                 </div>
@@ -131,26 +131,26 @@
                 {{-- All users can access dashboard --}}
                 <a href="{{ route('dashboard') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition-all group {{ request()->routeIs('dashboard') ? 'sidebar-active text-white' : '' }}">
                     <i class="fas fa-chart-line w-5"></i>
-                    <span class="font-medium text-sm">Dashboard</span>
+                    <span class="font-medium text-sm">Dasbor</span>
                 </a>
 
                 {{-- Admin menu --}}
                 @if(Auth::user()->role === 'admin' || Auth::user()->role === 'super_admin')
                 <a href="{{ route('events.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition-all {{ request()->routeIs('events.*') ? 'sidebar-active text-white' : '' }}">
                     <i class="fas fa-calendar-check w-5"></i>
-                    <span class="font-medium text-sm">Events</span>
+                    <span class="font-medium text-sm">Acara</span>
                 </a>
                 <a href="{{ route('guests.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition-all {{ request()->routeIs('guests.*') ? 'sidebar-active text-white' : '' }}">
                     <i class="fas fa-users w-5"></i>
-                    <span class="font-medium text-sm">Guests</span>
+                    <span class="font-medium text-sm">Daftar Tamu</span>
                 </a>
                 <a href="{{ route('invitation-templates.home') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition-all {{ request()->routeIs('invitation-templates.*') ? 'sidebar-active text-white' : '' }}">
                     <i class="fas fa-envelope-open-text w-5"></i>
-                    <span class="font-medium text-sm">Invitation Templates</span>
+                    <span class="font-medium text-sm">Templat Undangan</span>
                 </a>
-                <a href="{{ route('admin.scanners.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition-all {{ request()->routeIs('admin.scanners.*') ? 'sidebar-active text-white' : '' }}">
+                <a href="{{ route('scanners.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition-all {{ request()->routeIs('scanners.*') ? 'sidebar-active text-white' : '' }}">
                     <i class="fas fa-barcode w-5"></i>
-                    <span class="font-medium text-sm">Scanners</span>
+                    <span class="font-medium text-sm">Kelola Scanner</span>
                 </a>
                 @endif
 
@@ -165,7 +165,7 @@
                 {{-- Settings for all users --}}
                 <a href="{{ route('settings') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition-all {{ request()->routeIs('settings') || request()->routeIs('profile.*') ? 'sidebar-active text-white' : '' }}">
                     <i class="fas fa-gear w-5"></i>
-                    <span class="font-medium text-sm">Settings</span>
+                    <span class="font-medium text-sm">Pengaturan</span>
                 </a>
             </nav>
 
@@ -174,7 +174,7 @@
                     @csrf
                     <button type="submit" class="btn-unified flex items-center justify-center gap-3 px-4 py-3 rounded-lg w-full text-sm font-medium">
                         <i class="fas fa-sign-out-alt w-5"></i>
-                        <span>Logout</span>
+                        <span>Keluar</span>
                     </button>
                 </form>
             </div>

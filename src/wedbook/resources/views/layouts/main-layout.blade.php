@@ -15,7 +15,7 @@
 </head>
 <body class="flex h-screen overflow-hidden text-stone-900">
 
-    <x-sidebar :subtitle="$sidebarSubtitle ?? 'Event Manager'" />
+    <x-sidebar :subtitle="$sidebarSubtitle ?? 'Pengelola Acara'" />
 
     <main class="flex-1 flex flex-col h-full overflow-hidden bg-white">
         

@@ -22,7 +22,7 @@ class ScannerManagementController extends Controller
             }])
             ->paginate(15);
 
-        return view('admin.scanners.index', compact('scanners'));
+        return view('scanners.index', compact('scanners'));
     }
 
     /**
@@ -33,7 +33,7 @@ class ScannerManagementController extends Controller
         $events = Event::orderByDesc('event_date')->get();
         $preselectedEventId = $request->query('event_id');
 
-        return view('admin.scanners.create', compact('events', 'preselectedEventId'));
+        return view('scanners.create', compact('events', 'preselectedEventId'));
     }
 
     /**
@@ -62,7 +62,7 @@ class ScannerManagementController extends Controller
             'event_id' => $validated['event_id'],
         ]);
 
-        return redirect()->route('admin.scanners.index')
+        return redirect()->route('scanners.index')
             ->with('success', "Scanner '{$user->name}' created and assigned to event successfully!");
     }
 
@@ -77,7 +77,7 @@ class ScannerManagementController extends Controller
 
         $scanner->load(['eventScanners.event', 'scanLogs.guest']);
         
-        return view('admin.scanners.show', compact('scanner'));
+        return view('scanners.show', compact('scanner'));
     }
 
     /**
@@ -92,7 +92,7 @@ class ScannerManagementController extends Controller
         $events = Event::orderByDesc('event_date')->get();
         $assignedEvent = $scanner->eventScanners()->first();
 
-        return view('admin.scanners.edit', compact('scanner', 'events', 'assignedEvent'));
+        return view('scanners.edit', compact('scanner', 'events', 'assignedEvent'));
     }
 
     /**
@@ -121,11 +121,12 @@ class ScannerManagementController extends Controller
         }
 
         // Update event assignment
-        EventScanner::where('user_id', $scanner->id)->update([
-            'event_id' => $validated['event_id']
-        ]);
+        EventScanner::updateOrCreate(
+            ['user_id' => $scanner->id],
+            ['event_id' => $validated['event_id']]
+        );
 
-        return redirect()->route('admin.scanners.show', $scanner)
+        return redirect()->route('scanners.show', $scanner)
             ->with('success', 'Scanner updated successfully!');
     }
 
@@ -146,7 +147,7 @@ class ScannerManagementController extends Controller
         // Delete user
         $scanner->delete();
 
-        return redirect()->route('admin.scanners.index')
+        return redirect()->route('scanners.index')
             ->with('success', "Scanner '{$name}' has been deleted.");
     }
 
@@ -163,11 +164,12 @@ class ScannerManagementController extends Controller
             'event_id' => 'required|exists:events,id',
         ]);
 
-        EventScanner::where('user_id', $scanner->id)->update([
-            'event_id' => $validated['event_id']
-        ]);
+        EventScanner::updateOrCreate(
+            ['user_id' => $scanner->id],
+            ['event_id' => $validated['event_id']]
+        );
 
-        return redirect()->route('admin.scanners.show', $scanner)
+        return redirect()->route('scanners.show', $scanner)
             ->with('success', 'Scanner reassigned to new event successfully!');
     }
 }
