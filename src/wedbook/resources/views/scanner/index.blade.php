@@ -16,7 +16,7 @@
 
     <aside class="w-64 bg-[#f8f6f4] h-full flex flex-col shadow-[4px_0_24px_rgba(0,0,0,0.02)] z-20 flex-shrink-0">
         <div class="p-8 pb-4">
-            <h1 class="serif-font text-2xl text-[#8b7355] mb-1">Wedbook</h1>
+            <h1 class="serif-font text-2xl text-[#8b7355] mb-1">Evently</h1>
             <p class="text-[10px] text-stone-500 font-bold uppercase tracking-widest">Evently</p>
         </div>
 
