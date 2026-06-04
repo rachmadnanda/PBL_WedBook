@@ -24,7 +24,7 @@
                     </x-nav-link>
 
                     <x-nav-link href="#panduan">
-                        Panduan Pengguna
+                        Pertanyaan Umum
                     </x-nav-link>
                 </div>
             </div>
