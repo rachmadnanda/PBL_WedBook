@@ -9,6 +9,7 @@
     <style>
         body { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; background-color: #ffffff; }
         .serif-font { font-family: 'Merriweather', serif; font-weight: 700; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Plus Jakarta Sans', sans-serif; }
     </style>
 </head>
 <body class="flex h-screen overflow-hidden text-stone-900">

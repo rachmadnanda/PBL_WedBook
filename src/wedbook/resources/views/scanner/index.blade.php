@@ -45,7 +45,7 @@
     <main class="flex-1 flex flex-col h-full overflow-hidden bg-white">
         <header class="h-20 px-10 flex items-center justify-between flex-shrink-0 border-b border-stone-200/60">
             <div>
-                <h2 class="serif-font text-2xl text-stone-900 font-bold">QR Scanner</h2>
+                <h2 class="text-2xl text-stone-900 font-bold">QR Scanner</h2>
                 <p class="text-xs text-stone-500 mt-1">Check-in tamu secara langsung</p>
             </div>
         </header>
@@ -533,6 +533,7 @@
         cursor: help;
         border-bottom: 1px dotted #d1d5db;
     }
+    h1, h2, h3, h4, h5, h6 { font-family: 'Manrope', sans-serif; }
 </style>
         </div>
     </main>

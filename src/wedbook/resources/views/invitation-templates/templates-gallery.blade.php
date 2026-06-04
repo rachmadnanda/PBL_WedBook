@@ -74,7 +74,7 @@
                                 <img src="{{ asset('storage/' . $template->template_image) }}" alt="{{ $template->template_name }}" class="w-full h-full object-cover">
                             @else
                                 <div class="text-center p-4">
-                                    <h4 class="serif-font text-xl mb-2" style="color: {{ $template->accent_color }};">{{ $event->groom_name }} & {{ $event->bride_name }}</h4>
+                                    <h4 class="text-xl mb-2" style="color: {{ $template->accent_color }};">{{ $event->groom_name }} & {{ $event->bride_name }}</h4>
                                     <p class="text-xs opacity-70" style="color: {{ $template->text_color }};">{{ Str::limit($template->message, 40) }}</p>
                                 </div>
                             @endif

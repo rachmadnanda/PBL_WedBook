@@ -79,7 +79,7 @@
                                 <div class="absolute inset-0 flex items-center justify-center text-center px-6">
                                     <div>
                                         <div class="text-[10px] uppercase tracking-widest font-bold" style="color: {{ $preset['accent'] }}">Wedding Invitation</div>
-                                        <div class="serif-font text-2xl mt-1" style="color: {{ $preset['heading'] }}">{{ $event->groom_name ?: 'Groom' }} &amp; {{ $event->bride_name ?: 'Bride' }}</div>
+                                        <div class="text-2xl mt-1 font-bold" style="color: {{ $preset['heading'] }}">{{ $event->groom_name ?: 'Groom' }} &amp; {{ $event->bride_name ?: 'Bride' }}</div>
                                     </div>
                                 </div>
                             </div>
@@ -160,7 +160,7 @@
                     <img id="canvaPreviewImg" class="w-full h-full object-cover opacity-80" alt="Preview Canva">
                     <div id="previewGuestName" class="absolute text-center w-[82%] -translate-x-1/2 -translate-y-1/2 text-white drop-shadow-2xl">
                         <div class="text-[10px] uppercase tracking-widest font-bold text-[var(--preview-accent)]">Kepada Yth.</div>
-                        <div class="serif-font text-3xl font-bold">Nama Tamu</div>
+                        <div class="text-3xl font-bold">Nama Tamu</div>
                     </div>
                     <div id="previewQr" class="absolute -translate-x-1/2 -translate-y-1/2 bg-white p-2 rounded-xl">
                         <div class="w-20 h-20 grid place-items-center text-stone-900 text-3xl"><i class="fas fa-qrcode"></i></div>

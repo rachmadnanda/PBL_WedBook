@@ -9,6 +9,7 @@
     <style>
         body { font-family: 'Manrope', sans-serif; background-color: #ffffff; }
         .serif-font { font-family: 'Liberation Serif', serif; }
+        h1, h2, h3, h4, h5, h6 { font-family: 'Manrope', sans-serif; }
     </style>
 </head>
 <body class="flex h-screen overflow-hidden text-stone-900">
