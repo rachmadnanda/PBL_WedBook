@@ -148,6 +148,10 @@
                     <i class="fas fa-envelope-open-text w-5"></i>
                     <span class="font-medium text-sm">Invitation Templates</span>
                 </a>
+                <a href="{{ route('admin.scanners.index') }}" class="flex items-center gap-3 px-4 py-3 rounded-lg text-gray-700 hover:bg-gray-100 transition-all {{ request()->routeIs('admin.scanners.*') ? 'sidebar-active text-white' : '' }}">
+                    <i class="fas fa-barcode w-5"></i>
+                    <span class="font-medium text-sm">Scanners</span>
+                </a>
                 @endif
 
                 {{-- Scanner menu --}}

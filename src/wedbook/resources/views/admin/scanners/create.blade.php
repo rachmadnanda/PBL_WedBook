@@ -86,7 +86,7 @@
                 required>
                 <option value="">-- Select Event --</option>
                 @foreach($events as $event)
-                    <option value="{{ $event->id }}" {{ old('event_id') == $event->id ? 'selected' : '' }}>
+                    <option value="{{ $event->id }}" {{ (old('event_id') == $event->id || (isset($preselectedEventId) && $preselectedEventId == $event->id)) ? 'selected' : '' }}>
                         {{ $event->title }} ({{ $event->event_date->format('d M Y') }})
                     </option>
                 @endforeach

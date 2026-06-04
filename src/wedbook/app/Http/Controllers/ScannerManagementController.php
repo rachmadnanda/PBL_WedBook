@@ -28,10 +28,12 @@ class ScannerManagementController extends Controller
     /**
      * Show the form for creating a new scanner user
      */
-    public function create()
+    public function create(Request $request)
     {
         $events = Event::orderByDesc('event_date')->get();
-        return view('admin.scanners.create', compact('events'));
+        $preselectedEventId = $request->query('event_id');
+
+        return view('admin.scanners.create', compact('events', 'preselectedEventId'));
     }
 
     /**
