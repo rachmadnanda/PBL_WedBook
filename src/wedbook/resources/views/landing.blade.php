@@ -292,7 +292,7 @@
                         </li>
                     </ul>
 
-                    <a href="{{ url('/order/basic') }}" class="block text-center w-full px-6 py-3 border border-stone-600 text-stone-600 rounded-xl font-medium text-sm hover:bg-stone-50 transition-colors active:scale-95">
+                    <a href="https://wa.me/6281234567890?text=Halo%20Evently,%20saya%20tertarik%20dengan%20Paket%20Basic%20(Rp%202.5%20Juta)" target="_blank" class="block text-center w-full px-6 py-3 border border-stone-600 text-stone-600 rounded-xl font-medium text-sm hover:bg-stone-50 transition-colors active:scale-95">
                         Pilih Paket
                     </a>
                 </div>
@@ -344,7 +344,7 @@
                     </li>
                 </ul>
 
-                <a href="{{ url('/order/professional') }}" class="block text-center w-full px-6 py-3 bg-white text-stone-900 rounded-xl font-medium text-sm hover:bg-stone-100 transition-colors active:scale-95">
+                <a href="https://wa.me/6281234567890?text=Halo%20Evently,%20saya%20tertarik%20dengan%20Paket%20Professional%20(Rp%205.5%20Juta)" target="_blank" class="block text-center w-full px-6 py-3 bg-white text-stone-900 rounded-xl font-medium text-sm hover:bg-stone-100 transition-colors active:scale-95">
                     Pilih Paket
                 </a>
             </div>
@@ -394,7 +394,7 @@
 
             <div class="mt-8 sm:mt-10 bg-stone-50 border border-stone-200 rounded-2xl p-6 text-center">
                 <p class="text-stone-800 font-bold text-base sm:text-xl">Bingung memilih paket yang mana? 
-                    <a href="https://wa.me/6281234567890" target="_blank" class="text-stone-600 font-bold hover:text-stone-900 underline">Hubungi tim kami</a>
+                    <a href="https://wa.me/6281234567890?text=Halo%20Evently,%20saya%20ingin%20berkonsultasi%20tentang%20paket%20yang%20sesuai" target="_blank" class="text-stone-600 font-bold hover:text-stone-900 underline">Hubungi tim kami</a>
                     untuk konsultasi gratis.
                 </p>
             </div>
