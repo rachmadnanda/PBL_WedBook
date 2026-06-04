@@ -15,7 +15,8 @@
             <tr>
                 <th>#</th>
                 <th>Event Name</th>
-                <th>Description</th>
+                <th>Venue</th>
+                <th>Date</th>
                 <th>Actions</th>
             </tr>
         </thead>
@@ -23,8 +24,9 @@
             @foreach($pendingEvents as $event)
                 <tr>
                     <td>{{ $loop->iteration }}</td>
-                    <td>{{ $event->name }}</td>
-                    <td>{{ $event->description }}</td>
+                    <td>{{ $event->title }}</td>
+                    <td>{{ $event->venue_name }}</td>
+                    <td>{{ $event->event_date?->format('d M Y') }}</td>
                     <td>
                         <form action="{{ route('admin.pending-events.approve', $event->id) }}" method="POST" style="display:inline;">
                             @csrf

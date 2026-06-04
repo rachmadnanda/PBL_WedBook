@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EventController;
+use App\Http\Controllers\EventApprovalController;
 use App\Http\Controllers\ExportController;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\ScannerController;
@@ -75,6 +76,11 @@ Route::middleware(['auth'])->group(function () {
             Route::put('/{template}', [InvitationTemplateController::class, 'update'])->name('invitation-templates.update');
             Route::delete('/{template}', [InvitationTemplateController::class, 'destroy'])->name('invitation-templates.destroy');
             Route::get('/{template}/preview', [InvitationTemplateController::class, 'preview'])->name('invitation-templates.preview');
+            Route::get('/{template}/pdf/{guest}', [InvitationTemplateController::class, 'downloadPdf'])->name('invitation-templates.pdf');
+            
+            // Simple Builder API endpoints
+            Route::get('/simple/presets', [InvitationTemplateController::class, 'getSimplePresets'])->name('invitation-templates.simple-presets');
+            Route::post('/simple/preview', [InvitationTemplateController::class, 'previewSimple'])->name('invitation-templates.simple-preview');
         });
 
         // Scanner Management (Admin/Super Admin only)
@@ -123,6 +129,7 @@ Route::get('/guest/{code}', [GuestController::class, 'showByQr'])->name('guest.s
 
 // Guest Invitation page (public)
 Route::get('/invitation/{eventSlug}/{guestId}', [InvitationTemplateController::class, 'showInvitation'])->name('invitation.show');
+Route::post('/invitation/{eventSlug}/{guestId}/rsvp', [InvitationTemplateController::class, 'submitRsvp'])->name('invitation.rsvp');
 
 Route::middleware(['auth', 'role:super_admin'])->group(function () {
     Route::get('/admin/pending-events', [EventApprovalController::class, 'index'])->name('admin.pending-events');

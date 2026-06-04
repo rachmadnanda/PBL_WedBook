@@ -36,6 +36,8 @@ class EventController extends Controller
     {
         $validated = $request->validate([
             'title' => 'required|string|max:255',
+            'groom_name' => 'nullable|string|max:255',
+            'bride_name' => 'nullable|string|max:255',
             'event_date' => 'required|date',
             'event_time' => 'required',
             'venue_name' => 'required|string|max:255',
@@ -97,6 +99,8 @@ class EventController extends Controller
 
         $validated = $request->validate([
             'title' => 'required|string|max:255',
+            'groom_name' => 'nullable|string|max:255',
+            'bride_name' => 'nullable|string|max:255',
             'event_date' => 'required|date',
             'event_time' => 'required',
             'venue_name' => 'required|string|max:255',

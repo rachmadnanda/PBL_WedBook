@@ -49,6 +49,18 @@
                     @error('status')<p class="text-red-500 text-sm mt-1">{{ $message }}</p>@enderror
                 </div>
                 
+                <div>
+                    <label class="block text-stone-900 font-bold mb-2 text-sm">Groom Name (Optional)</label>
+                    <input type="text" name="groom_name" class="w-full border border-stone-200/60 bg-white rounded-xl px-4 py-3 text-stone-900 focus:outline-none focus:border-[#7a5d47] focus:ring-1 focus:ring-[#7a5d47] transition" value="{{ old('groom_name') }}" placeholder="e.g., Rino">
+                    @error('groom_name')<p class="text-red-500 text-sm mt-1">{{ $message }}</p>@enderror
+                </div>
+                
+                <div>
+                    <label class="block text-stone-900 font-bold mb-2 text-sm">Bride Name (Optional)</label>
+                    <input type="text" name="bride_name" class="w-full border border-stone-200/60 bg-white rounded-xl px-4 py-3 text-stone-900 focus:outline-none focus:border-[#7a5d47] focus:ring-1 focus:ring-[#7a5d47] transition" value="{{ old('bride_name') }}" placeholder="e.g., Budi">
+                    @error('bride_name')<p class="text-red-500 text-sm mt-1">{{ $message }}</p>@enderror
+                </div>
+                
                 <div class="md:col-span-2">
                     <label class="block text-stone-900 font-bold mb-2 text-sm">Venue Name *</label>
                     <input type="text" name="venue_name" class="w-full border border-stone-200/60 bg-white rounded-xl px-4 py-3 text-stone-900 focus:outline-none focus:border-[#7a5d47] focus:ring-1 focus:ring-[#7a5d47] transition" value="{{ old('venue_name') }}" required>

@@ -17,5 +17,10 @@
         "postcss": "^8.5.8",
         "tailwindcss": "^3.4.19",
         "vite": "^7.0.7"
+    },
+    "dependencies": {
+        "grapesjs": "^0.23.1",
+        "grapesjs-plugin-export": "^1.0.12",
+        "grapesjs-preset-newsletter": "^1.0.2"
     }
 }

@@ -1,0 +1,263 @@
+<?php
+
+namespace App\Services;
+
+use App\Models\Event;
+
+class SimpleTemplateBuilder
+{
+    public static function getPresets(): array
+    {
+        return [
+            'templates' => self::getTemplates(),
+            'fonts' => self::getFonts(),
+            'colors' => self::getColors(),
+        ];
+    }
+
+    public static function generateTemplate(array $config, ?Event $event = null): string
+    {
+        $templates = self::getTemplates();
+        $fonts = self::getFonts();
+        $colors = self::getColors();
+
+        $presetKey = $config['design_preset'] ?? 'midnight_elegant';
+        $preset = $templates[$presetKey] ?? $templates['midnight_elegant'];
+        $fontKey = $config['font'] ?? $preset['font'];
+        $font = $fonts[$fontKey] ?? $fonts['serif'];
+
+        $accent = self::cleanColor($config['accent_color'] ?? $preset['accent']);
+        $textColor = self::cleanColor($config['text_color'] ?? $preset['text']);
+        $nameX = self::percentage($config['guest_name_position_x'] ?? 50);
+        $nameY = self::percentage($config['guest_name_position_y'] ?? 62);
+        $qrX = self::percentage($config['qr_position_x'] ?? 50);
+        $qrY = self::percentage($config['qr_position_y'] ?? 82);
+        $includeQr = filter_var($config['include_qr'] ?? true, FILTER_VALIDATE_BOOLEAN);
+
+        $title = e($event?->title ?? 'Wedding Invitation');
+        $groom = e($event?->groom_name ?: 'Groom');
+        $bride = e($event?->bride_name ?: 'Bride');
+        $date = $event?->event_date ? e($event->event_date->format('d F Y')) : 'Tanggal acara';
+        $time = $event?->event_time ? e($event->event_time->format('H:i')) . ' WIB' : 'Waktu acara';
+        $venue = e($event?->venue_name ?? 'Lokasi acara');
+
+        $qrHtml = $includeQr ? self::qrBlock($qrX, $qrY, $accent) : '';
+        $fontImport = $font['import'] ?? '';
+
+        return <<<HTML
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{$title}</title>
+    <style>
+        {$fontImport}
+        * { box-sizing: border-box; }
+        body { margin: 0; background: #f5f1eb; font-family: {$font['family']}; }
+        .invite-canvas {
+            position: relative;
+            width: min(100%, 430px);
+            min-height: 760px;
+            margin: 0 auto;
+            overflow: hidden;
+            color: {$textColor};
+            {$preset['background']}
+        }
+        .invite-canvas:before {
+            content: "";
+            position: absolute;
+            inset: 18px;
+            border: 1px solid {$accent};
+            opacity: .55;
+            pointer-events: none;
+        }
+        .invite-content {
+            position: relative;
+            z-index: 1;
+            min-height: 760px;
+            padding: 64px 38px 42px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .eyebrow {
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: {$accent};
+            margin-bottom: 36px;
+            font-weight: 700;
+        }
+        .couple {
+            font-size: 48px;
+            line-height: 1.08;
+            color: {$preset['heading']};
+            margin: 0;
+            font-weight: 700;
+        }
+        .amp { display: block; color: {$accent}; font-size: 34px; margin: 12px 0; }
+        .details {
+            margin-top: 38px;
+            font-family: Arial, sans-serif;
+            font-size: 13px;
+            line-height: 1.8;
+            max-width: 280px;
+        }
+        .guest-name {
+            position: absolute;
+            left: {$nameX}%;
+            top: {$nameY}%;
+            transform: translate(-50%, -50%);
+            width: 82%;
+            z-index: 3;
+            text-align: center;
+            color: {$preset['heading']};
+            text-shadow: 0 2px 14px rgba(255, 255, 255, .85);
+        }
+        .guest-name span {
+            display: block;
+            font-family: Arial, sans-serif;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 6px;
+            color: {$accent};
+        }
+        .guest-name strong {
+            font-size: 28px;
+            line-height: 1.2;
+        }
+        .qr-slot {
+            position: absolute;
+            left: {$qrX}%;
+            top: {$qrY}%;
+            transform: translate(-50%, -50%);
+            z-index: 4;
+            background: rgba(255, 255, 255, .92);
+            padding: 10px;
+            border-radius: 10px;
+            border: 1px solid rgba(0, 0, 0, .08);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, .12);
+        }
+        .qr-slot svg, .qr-slot img { display: block; width: 96px; height: 96px; }
+    </style>
+</head>
+<body>
+    <div class="invite-canvas">
+        <div class="invite-content">
+            <div class="eyebrow">The Wedding Invitation</div>
+            <h1 class="couple">{$groom}<span class="amp">&amp;</span>{$bride}</h1>
+            <div class="details">
+                <strong>{$date}</strong><br>
+                {$time}<br>
+                {$venue}
+            </div>
+        </div>
+        <div class="guest-name"><span>Kepada Yth.</span><strong>[[GUEST_NAME]]</strong></div>
+        {$qrHtml}
+    </div>
+</body>
+</html>
+HTML;
+    }
+
+    public static function generateCss($config): string
+    {
+        return '/* Template generated by SimpleTemplateBuilder */';
+    }
+
+    private static function getTemplates(): array
+    {
+        return [
+            'midnight_elegant' => [
+                'name' => 'Midnight Elegant',
+                'font' => 'serif',
+                'accent' => '#e8d6b0',
+                'text' => '#f8f4ea',
+                'heading' => '#ffffff',
+                'background' => 'background: radial-gradient(circle at top, #26343d 0%, #050607 68%, #000000 100%);',
+            ],
+            'classic_gold' => [
+                'name' => 'Classic Gold',
+                'font' => 'serif',
+                'accent' => '#b4874b',
+                'text' => '#34251b',
+                'heading' => '#4b3325',
+                'background' => 'background: linear-gradient(180deg, #fffaf1 0%, #f3e5d2 100%);',
+            ],
+            'sage_minimal' => [
+                'name' => 'Sage Minimal',
+                'font' => 'sans',
+                'accent' => '#6f8a72',
+                'text' => '#243128',
+                'heading' => '#263b2b',
+                'background' => 'background: linear-gradient(180deg, #f7fbf5 0%, #dbe7d5 100%);',
+            ],
+            'rose_modern' => [
+                'name' => 'Rose Modern',
+                'font' => 'serif',
+                'accent' => '#be6f75',
+                'text' => '#3b2326',
+                'heading' => '#743b41',
+                'background' => 'background: linear-gradient(180deg, #fff7f7 0%, #f4d6d8 100%);',
+            ],
+            'night_luxe' => [
+                'name' => 'Night Luxe',
+                'font' => 'serif',
+                'accent' => '#d6b56d',
+                'text' => '#f8efd9',
+                'heading' => '#fff7df',
+                'background' => 'background: radial-gradient(circle at top, #36445c 0%, #111827 62%, #080b12 100%);',
+            ],
+        ];
+    }
+
+    private static function getFonts(): array
+    {
+        return [
+            'serif' => [
+                'name' => 'Elegant Serif',
+                'family' => 'Georgia, "Times New Roman", serif',
+            ],
+            'sans' => [
+                'name' => 'Modern Sans',
+                'family' => 'Arial, Helvetica, sans-serif',
+            ],
+            'poppins' => [
+                'name' => 'Poppins',
+                'family' => '"Poppins", Arial, sans-serif',
+                'import' => '@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");',
+            ],
+        ];
+    }
+
+    private static function getColors(): array
+    {
+        return [
+            'accent' => ['#b4874b', '#6f8a72', '#be6f75', '#d6b56d', '#7a5d47'],
+            'text' => ['#34251b', '#243128', '#3b2326', '#f8efd9', '#111827'],
+        ];
+    }
+
+    private static function qrBlock(float $x, float $y, string $accent): string
+    {
+        return <<<HTML
+        <div class="qr-slot" style="left: {$x}%; top: {$y}%; border-color: {$accent};">
+            [[QR_CODE]]
+        </div>
+HTML;
+    }
+
+    private static function percentage($value): float
+    {
+        return max(0, min(100, (float) $value));
+    }
+
+    private static function cleanColor(string $color): string
+    {
+        return preg_match('/^#[0-9a-fA-F]{6}$/', $color) ? $color : '#7a5d47';
+    }
+}
