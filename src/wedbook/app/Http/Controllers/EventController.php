@@ -44,7 +44,6 @@ class EventController extends Controller
             'venue_address' => 'required|string',
             'google_maps_link' => 'nullable|url',
             'cover_image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
-            'status' => 'required|in:draft,published,archived',
         ]);
 
         // Handle cover image upload
@@ -55,7 +54,7 @@ class EventController extends Controller
 
         $validated['user_id'] = Auth::id();
         $validated['slug'] = Str::slug($request->title . '-' . Str::random(5));
-        // $validated['approval_status'] = 'pending'; // Default pending approval
+        $validated['status'] = 'draft'; // Default status is draft (pending approval)
 
         Event::create($validated);
 

@@ -22,20 +22,25 @@ class SuperAdminDashboardController extends Controller
         $totalScanners = User::where('role', 'scanner')->count();
         $totalUsers = $totalAdmins + $totalScanners;
 
-        // Total events pending approval (mock)
-        $pendingEvents = 0;
+        // Total events pending approval
+        $pendingEvents = Event::where('status', 'draft')->count();
         
-        // Total events approved (mock)
-        $approvedEvents = Event::count();
+        // Total events approved
+        $approvedEvents = Event::where('status', 'published')->count();
 
-        // Total events rejected (mock)
-        $rejectedEvents = 0;
+        // Total events rejected
+        $rejectedEvents = Event::where('status', 'archived')->count();
 
-        // Recent pending events for approval (mock empty)
-        $recentPendingEvents = collect();
+        // Recent pending events for approval
+        $recentPendingEvents = Event::with('user')
+            ->where('status', 'draft')
+            ->latest()
+            ->take(5)
+            ->get();
 
         // Recent approved events (mock with actual latest events)
         $recentApprovedEvents = Event::with('user')
+            ->where('status', 'published')
             ->latest()
             ->take(5)
             ->get();
@@ -60,7 +65,8 @@ class SuperAdminDashboardController extends Controller
     public function pendingEvents()
     {
         $pendingEvents = Event::with('user')
-            ->whereRaw('1 = 0') // Return empty pagination
+            ->where('status', 'draft')
+            ->latest()
             ->paginate(15);
 
         return view('superadmin.pending-events', compact('pendingEvents'));
@@ -71,6 +77,8 @@ class SuperAdminDashboardController extends Controller
      */
     public function approveEvent(Event $event)
     {
+        $event->status = 'published';
+        $event->save();
         return redirect()->back()->with('success', 'Event approved successfully!');
     }
 
@@ -79,6 +87,8 @@ class SuperAdminDashboardController extends Controller
      */
     public function rejectEvent(Event $event)
     {
+        $event->status = 'archived';
+        $event->save();
         return redirect()->back()->with('success', 'Event rejected successfully!');
     }
 

@@ -21,7 +21,7 @@
             @csrf
             
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
-                <div>
+                <div class="md:col-span-2">
                     <label class="block text-stone-900 font-bold mb-2 text-sm">Judul Acara *</label>
                     <input type="text" name="title" class="w-full border border-stone-200/60 bg-white rounded-xl px-4 py-3 text-stone-900 focus:outline-none focus:border-[#7a5d47] focus:ring-1 focus:ring-[#7a5d47] transition" value="{{ old('title') }}" required>
                     @error('title')<p class="text-red-500 text-sm mt-1">{{ $message }}</p>@enderror
@@ -37,16 +37,6 @@
                     <label class="block text-stone-900 font-bold mb-2 text-sm">Waktu Acara *</label>
                     <input type="time" name="event_time" class="w-full border border-stone-200/60 bg-white rounded-xl px-4 py-3 text-stone-900 focus:outline-none focus:border-[#7a5d47] focus:ring-1 focus:ring-[#7a5d47] transition" value="{{ old('event_time') }}" required>
                     @error('event_time')<p class="text-red-500 text-sm mt-1">{{ $message }}</p>@enderror
-                </div>
-                
-                <div>
-                    <label class="block text-stone-900 font-bold mb-2 text-sm">Status *</label>
-                    <select name="status" class="w-full border border-stone-200/60 bg-white rounded-xl px-4 py-3 text-stone-900 focus:outline-none focus:border-[#7a5d47] focus:ring-1 focus:ring-[#7a5d47] transition">
-                        <option value="draft">Draf</option>
-                        <option value="published">Diterbitkan</option>
-                        <option value="archived">Diarsipkan</option>
-                    </select>
-                    @error('status')<p class="text-red-500 text-sm mt-1">{{ $message }}</p>@enderror
                 </div>
                 
                 <div>
