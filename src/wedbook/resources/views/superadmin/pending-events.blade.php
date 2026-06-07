@@ -3,122 +3,199 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Persetujuan Acara - Evently SuperAdmin</title>
+    <title>Persetujuan Acara — Evently</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Playfair+Display:wght@400;500&display=swap" rel="stylesheet">
     <style>
-        body { font-family: 'Plus Jakarta Sans', ui-sans-serif, system-ui, sans-serif; background-color: #ffffff; }
-        .serif-font { font-family: 'Merriweather', serif; font-weight: 700; }
-        h1, h2, h3, h4, h5, h6 { font-family: 'Plus Jakarta Sans', sans-serif; }
+        :root {
+            --brand:#8B5A2B; --brand-hover:#7A4F25; --brand-light:#F5EDE0; --brand-border:#D6C4A8;
+            --page-bg:#FAF9F7; --card-bg:#FFFFFF; --border:#E7E5E4; --border-subtle:#F5F5F4;
+            --text-main:#1C1917; --text-muted:#78716C; --text-hint:#A8A29E;
+        }
+        * { font-family:'Manrope',sans-serif; }
+        body { background:var(--page-bg); color:var(--text-main); }
+        ::-webkit-scrollbar{width:4px} ::-webkit-scrollbar-track{background:transparent} ::-webkit-scrollbar-thumb{background:var(--border);border-radius:99px}
+        .row-hover:hover{background:var(--brand-light);cursor:pointer}
     </style>
 </head>
-<body class="flex h-screen overflow-hidden text-stone-900">
+<body class="flex h-screen overflow-hidden">
 
-    <aside class="w-64 bg-[#f8f6f4] h-full flex flex-col shadow-[4px_0_24px_rgba(0,0,0,0.02)] z-20 flex-shrink-0">
-        <div class="p-8 pb-4">
-            <h1 class="serif-font text-2xl text-[#8b7355] mb-1">Evently</h1>
-            <p class="text-[10px] text-stone-500 font-bold uppercase tracking-widest">SuperAdmin</p>
+    {{-- Sidebar --}}
+    <aside class="w-64 h-full flex flex-col z-20 flex-shrink-0" style="background:#FAF9F7; border-right:1px solid var(--border);">
+        <div class="px-6 py-7 flex-shrink-0">
+            <p style="font-family:'Playfair Display',serif; font-size:1.5rem; color:var(--brand);">Evently</p>
+            <p class="text-[10px] font-bold uppercase tracking-widest mt-0.5" style="color:var(--text-hint);">Admin Utama</p>
         </div>
-
-        <nav class="flex-1 px-4 pt-6 space-y-1">
-            <a href="{{ route('superadmin.dashboard') }}" class="flex items-center gap-3 px-4 py-3 text-stone-600 hover:bg-stone-200/50 rounded-xl transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z"></path></svg>
+        <nav class="flex-1 px-4 space-y-1">
+            <a href="{{ route('superadmin.dashboard') }}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-200/50">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6A2.25 2.25 0 016 3.75h2.25A2.25 2.25 0 0110.5 6v2.25a2.25 2.25 0 01-2.25 2.25H6a2.25 2.25 0 01-2.25-2.25V6zM3.75 15.75A2.25 2.25 0 016 13.5h2.25a2.25 2.25 0 012.25 2.25V18a2.25 2.25 0 01-2.25 2.25H6A2.25 2.25 0 013.75 18v-2.25zM13.5 6a2.25 2.25 0 012.25-2.25H18A2.25 2.25 0 0120.25 6v2.25A2.25 2.25 0 0118 10.5h-2.25a2.25 2.25 0 01-2.25-2.25V6zM13.5 15.75a2.25 2.25 0 012.25-2.25H18a2.25 2.25 0 012.25 2.25V18A2.25 2.25 0 0118 20.25h-2.25A2.25 2.25 0 0113.5 18v-2.25z"/></svg>
                 Dasbor
             </a>
-            <a href="{{ route('superadmin.pending-events') }}" class="flex items-center gap-3 px-4 py-3 bg-white rounded-xl shadow-sm text-[#7a5d47] font-bold">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+            <a href="{{ route('superadmin.pending-events') }}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold bg-white shadow-sm"
+               style="color:var(--brand);">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/></svg>
                 Persetujuan Acara
+                @if($pendingEvents->count() > 0)
+                <span class="ml-auto text-[10px] font-bold px-2 py-0.5 rounded-full text-white"
+                      style="background:var(--brand);">{{ $pendingEvents->count() }}</span>
+                @endif
             </a>
-            <a href="{{ route('superadmin.admins.index') }}" class="flex items-center gap-3 px-4 py-3 text-stone-600 hover:bg-stone-200/50 rounded-xl transition-colors">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                Kelola Admin
+            <a href="{{ route('superadmin.admins.index') }}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-200/50">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19.128a9.38 9.38 0 002.625.372 9.337 9.337 0 004.121-.952 4.125 4.125 0 00-7.533-2.493M15 19.128v-.003c0-1.113-.285-2.16-.786-3.07M15 19.128v.106A12.318 12.318 0 018.624 21c-2.331 0-4.512-.645-6.374-1.766l-.001-.109a6.375 6.375 0 0111.964-3.07M12 6.375a3.375 3.375 0 11-6.75 0 3.375 3.375 0 016.75 0zm8.25 2.25a2.625 2.625 0 11-5.25 0 2.625 2.625 0 015.25 0z"/></svg>
+                Kelola Pengelola
+            </a>
+            <a href="{{ route('laporan.index') }}"
+               class="flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-medium text-stone-600 hover:bg-stone-200/50">
+                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M3 13.125C3 12.504 3.504 12 4.125 12h2.25c.621 0 1.125.504 1.125 1.125v6.75C7.5 20.496 6.996 21 6.375 21h-2.25A1.125 1.125 0 013 19.875v-6.75zM9.75 8.625c0-.621.504-1.125 1.125-1.125h2.25c.621 0 1.125.504 1.125 1.125v11.25c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V8.625zM16.5 4.125c0-.621.504-1.125 1.125-1.125h2.25C20.496 3 21 3.504 21 4.125v15.75c0 .621-.504 1.125-1.125 1.125h-2.25a1.125 1.125 0 01-1.125-1.125V4.125z"/></svg>
+                Laporan
             </a>
         </nav>
-
-        <div class="p-4 border-t border-stone-200 space-y-2">
-            <form method="POST" action="{{ route('logout') }}" class="w-full">
-                @csrf
-                <button type="submit" class="w-full flex items-center gap-3 px-4 py-3 bg-[#7a5d47] text-white rounded-xl hover:bg-[#6a4f3d] transition-colors font-bold">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
+        <div class="p-4" style="border-top:1px solid var(--border);">
+            <form method="POST" action="{{ route('logout') }}">@csrf
+                <button type="submit" class="w-full flex items-center gap-3 px-4 py-3 rounded-xl text-sm font-bold text-white hover:opacity-90" style="background:var(--brand);">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M15.75 9V5.25A2.25 2.25 0 0013.5 3h-6a2.25 2.25 0 00-2.25 2.25v13.5A2.25 2.25 0 007.5 21h6a2.25 2.25 0 002.25-2.25V15M12 9l-3 3m0 0l3 3m-3-3h12.75"/></svg>
                     Keluar
                 </button>
             </form>
         </div>
     </aside>
 
-    <main class="flex-1 flex flex-col h-full overflow-hidden bg-white">
-        
-        <header class="h-20 px-10 flex items-center justify-end flex-shrink-0">
-            <div class="flex items-center gap-4">
+    {{-- Konten --}}
+    <main class="flex-1 flex flex-col h-full overflow-hidden" style="background:var(--page-bg);">
+
+        <header class="h-16 px-8 flex items-center justify-between flex-shrink-0 bg-white" style="border-bottom:1px solid var(--border);">
+            <div>
+                <h2 class="text-xl font-bold" style="color:var(--text-main);">Persetujuan Acara</h2>
+                <p class="text-xs mt-0.5" style="color:var(--text-hint);">Tinjau dan setujui atau tolak acara yang diajukan pengelola</p>
+            </div>
+            <div class="flex items-center gap-3">
                 <div class="text-right">
-                    <p class="text-sm font-bold text-stone-900">{{ Auth::user()->name }}</p>
-                    <p class="text-[10px] font-bold text-stone-500 uppercase tracking-widest">SuperAdmin</p>
+                    <p class="text-sm font-bold" style="color:var(--text-main);">{{ Auth::user()->name }}</p>
+                    <p class="text-[10px] font-bold uppercase tracking-widest" style="color:var(--text-hint);">Admin Utama</p>
                 </div>
-                <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=1c1917&color=fff" alt="Profil" class="w-10 h-10 rounded-full border border-stone-200">
+                <div class="w-9 h-9 rounded-full flex items-center justify-center text-white text-sm font-bold"
+                     style="background:var(--brand);">
+                    {{ strtoupper(substr(Auth::user()->name, 0, 1)) }}
+                </div>
             </div>
         </header>
 
-        <div class="flex-1 overflow-y-auto p-10 pt-4">
-            
-            <div class="mb-8">
-                <h2 class="text-4xl text-stone-900 mb-2 font-bold">Acara Menunggu Persetujuan</h2>
-                <p class="text-stone-500">Tinjau dan setujui atau tolak acara yang diajukan oleh admin</p>
-            </div>
+        <div class="flex-1 overflow-y-auto p-8">
 
             @if($pendingEvents->count() > 0)
-                <div class="space-y-4">
-                    @foreach($pendingEvents as $event)
-                        <div class="bg-white border border-stone-200 rounded-2xl p-6 hover:shadow-lg transition-shadow">
-                            <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
-                                <!-- Event Image -->
-                                @if($event->cover_image)
-                                    <div class="lg:col-span-1">
-                                        <img src="{{ asset('storage/' . $event->cover_image) }}" alt="{{ $event->title }}" class="w-full h-40 object-cover rounded-lg">
-                                    </div>
-                                @endif
-                                <!-- Event Details -->
-                                <div class="lg:col-span-2">
-                                    <h3 class="text-xl text-stone-900 mb-2 font-bold">{{ $event->title }}</h3>
-                                    <div class="space-y-1 text-sm text-stone-600">
-                                        <p><span class="font-bold">Admin:</span> {{ $event->user->name }} ({{ $event->user->email }})</p>
-                                        <p><span class="font-bold">Tanggal:</span> {{ $event->event_date->format('d M Y') }} pukul {{ $event->event_time->format('H:i') }}</p>
-                                        <p><span class="font-bold">Tempat:</span> {{ $event->venue_name }}</p>
-                                        <p><span class="font-bold">Status:</span> <span class="px-2 py-1 bg-yellow-100 text-yellow-800 rounded-full text-xs font-bold">{{ $event->status == 'published' ? 'Diterbitkan' : ($event->status == 'draft' ? 'Draf' : 'Diarsipkan') }}</span></p>
-                                    </div>
-                                </div>
-                                <!-- Actions -->
-                                <div class="lg:col-span-1 flex flex-col gap-2 justify-center">
-                                    <form action="{{ route('superadmin.approve-event', $event) }}" method="POST">
-                                        @csrf
-                                        <button type="submit" class="w-full px-4 py-2 bg-green-500 text-white font-bold rounded-lg hover:bg-green-600 transition-colors">
-                                            ✓ Setujui
-                                        </button>
-                                    </form>
-                                    <form action="{{ route('superadmin.reject-event', $event) }}" method="POST">
-                                        @csrf
-                                        <button type="submit" class="w-full px-4 py-2 bg-red-500 text-white font-bold rounded-lg hover:bg-red-600 transition-colors" onclick="return confirm('Apakah Anda yakin ingin menolak acara ini?')">
-                                            ✕ Tolak
-                                        </button>
-                                    </form>
+            <div class="space-y-4">
+                @foreach($pendingEvents as $event)
+                <div class="rounded-2xl overflow-hidden" style="background:var(--card-bg); border:1px solid var(--border);">
+                    <div class="grid grid-cols-1 lg:grid-cols-4 gap-0">
+
+                        {{-- Gambar --}}
+                        @if($event->cover_image)
+                        <div class="lg:col-span-1">
+                            <img src="{{ asset('storage/' . $event->cover_image) }}"
+                                 alt="{{ $event->title }}"
+                                 class="w-full h-full object-cover min-h-[160px] max-h-[200px]">
+                        </div>
+                        @endif
+
+                        {{-- Detail --}}
+                        <div class="{{ $event->cover_image ? 'lg:col-span-2' : 'lg:col-span-3' }} p-6">
+                            <div class="flex items-start gap-3 mb-3">
+                                <div class="flex-1">
+                                    <h3 class="font-bold text-base" style="color:var(--text-main);">{{ $event->title }}</h3>
+                                    <span class="inline-block mt-1 text-[10px] font-bold px-2 py-0.5 rounded-full"
+                                          style="background:var(--warning-bg); color:var(--warning-text);">Menunggu Tinjauan</span>
                                 </div>
                             </div>
+                            <div class="space-y-1.5 text-sm" style="color:var(--text-muted);">
+                                <div class="flex items-center gap-2">
+                                    <svg class="w-3.5 h-3.5 flex-shrink-0" style="color:var(--text-hint);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 6a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0zM4.501 20.118a7.5 7.5 0 0114.998 0A17.933 17.933 0 0112 21.75c-2.676 0-5.216-.584-7.499-1.632z"/>
+                                    </svg>
+                                    <span>{{ $event->user->name }} &bull; {{ $event->user->email }}</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <svg class="w-3.5 h-3.5 flex-shrink-0" style="color:var(--text-hint);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.75 3v2.25M17.25 3v2.25M3 18.75V7.5a2.25 2.25 0 012.25-2.25h13.5A2.25 2.25 0 0121 7.5v11.25m-18 0A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75m-18 0v-7.5A2.25 2.25 0 015.25 9h13.5A2.25 2.25 0 0121 11.25v7.5"/>
+                                    </svg>
+                                    <span>{{ $event->event_date->translatedFormat('l, d F Y') }} pukul {{ $event->event_time->format('H:i') }} WIB</span>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <svg class="w-3.5 h-3.5 flex-shrink-0" style="color:var(--text-hint);" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z"/>
+                                    </svg>
+                                    <span>{{ $event->venue_name }}, {{ $event->venue_address }}</span>
+                                </div>
+                                @if($event->google_maps_link)
+                                <a href="{{ $event->google_maps_link }}" target="_blank"
+                                   class="inline-flex items-center gap-1 text-xs font-bold hover:opacity-70"
+                                   style="color:var(--brand);">
+                                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+                                    Lihat di Google Maps
+                                </a>
+                                @endif
+                            </div>
                         </div>
-                    @endforeach
-                </div>
 
-                <!-- Pagination -->
-                <div class="mt-8">
-                    {{ $pendingEvents->links() }}
+                        {{-- Tombol Aksi --}}
+                        <div class="lg:col-span-1 p-6 flex flex-col justify-center gap-3" style="border-left:1px solid var(--border);">
+                            <form action="{{ route('superadmin.approve-event', $event) }}" method="POST">
+                                @csrf
+                                <button type="submit"
+                                        class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl font-bold text-sm text-white transition-opacity hover:opacity-90"
+                                        style="background:#10b981;">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    Setujui
+                                </button>
+                            </form>
+                            <form action="{{ route('superadmin.reject-event', $event) }}" method="POST"
+                                  onsubmit="return confirm('Tolak acara \'{{ addslashes($event->title) }}\'?')">
+                                @csrf
+                                <button type="submit"
+                                        class="w-full flex items-center justify-center gap-2 py-2.5 rounded-xl font-bold text-sm text-white transition-opacity hover:opacity-90"
+                                        style="background:#ef4444;">
+                                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5">
+                                        <path stroke-linecap="round" stroke-linejoin="round" d="M9.75 9.75l4.5 4.5m0-4.5l-4.5 4.5M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                    </svg>
+                                    Tolak
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
                 </div>
-            @else
-                <div class="text-center py-16 bg-stone-50 rounded-2xl">
-                    <svg class="w-20 h-20 mx-auto text-stone-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
-                    <p class="text-stone-500 text-lg">Tidak ada acara menunggu untuk ditinjau</p>
-                    <p class="text-stone-400 text-sm mt-2">Semua acara yang diajukan telah diproses</p>
-                </div>
+                @endforeach
+            </div>
+
+            {{-- Pagination --}}
+            @if($pendingEvents->hasPages())
+            <div class="mt-5 flex justify-end">
+                {{ $pendingEvents->links() }}
+            </div>
             @endif
+
+            @else
+            <div class="flex flex-col items-center justify-center py-20">
+                <div class="w-16 h-16 rounded-full flex items-center justify-center mb-4"
+                     style="background:#d1fae5;">
+                    <svg class="w-8 h-8" style="color:#10b981;" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.5">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                </div>
+                <p class="font-bold text-base mb-1" style="color:var(--text-main);">Semua acara sudah ditinjau</p>
+                <p class="text-sm" style="color:var(--text-hint);">Tidak ada acara yang menunggu persetujuan saat ini.</p>
+                <a href="{{ route('superadmin.dashboard') }}" class="mt-4 text-sm font-bold hover:opacity-70" style="color:var(--brand);">
+                    ← Kembali ke Dasbor
+                </a>
+            </div>
+            @endif
+
         </div>
     </main>
 
