@@ -1,44 +1,46 @@
-<nav class="sticky top-0 z-50 bg-stone-50 shadow-sm">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 sm:py-4">
-        <div class="flex items-center justify-between">
-            <div class="flex items-center gap-4 sm:gap-6">
-                <a href="#" class="block">
-                    <img src="{{ asset('img/logo.png') }}" alt="Logo Evently" class="h-24 sm:h-40 w-auto object-contain">
+<nav class="sticky top-0 z-50 border-b border-stone-200/70 bg-stone-50/95 shadow-sm backdrop-blur">
+    <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid min-h-20 grid-cols-[1fr_auto] items-center gap-4 py-3 lg:grid-cols-[220px_1fr_220px]">
+            <div class="flex items-center">
+                <a href="{{ route('landing') }}" class="inline-flex items-center">
+                    <img src="{{ asset('img/logo.png') }}" alt="Logo Evently" class="h-14 w-auto object-contain sm:h-16">
                 </a>
-                
-                <div class="hidden md:flex items-center gap-2 lg:gap-3 ml-4">
-                    <x-nav-link :href="route('landing')" :active="request()->routeIs('landing')">
+            </div>
+
+            <div class="hidden items-center justify-center lg:flex">
+                <div class="flex items-center gap-1 rounded-full border border-stone-200 bg-white/80 p-1 shadow-sm">
+                    <a href="{{ route('landing') }}" class="{{ request()->routeIs('landing') ? 'inline-flex items-center rounded-full bg-[#8b7355]/10 px-4 py-2 text-sm font-semibold leading-5 text-[#6f5940] transition' : 'inline-flex items-center rounded-full px-4 py-2 text-sm font-medium leading-5 text-stone-500 transition hover:bg-stone-100 hover:text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#8b7355]/30' }}">
                         Beranda
-                    </x-nav-link>
+                    </a>
 
-                    <x-nav-link href="#benefit">
-                        Benefit dan Layanan
-                    </x-nav-link>
+                    <a href="#benefit" class="inline-flex items-center rounded-full px-4 py-2 text-sm font-medium leading-5 text-stone-500 transition hover:bg-stone-100 hover:text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#8b7355]/30">
+                        Benefit
+                    </a>
 
-                    <x-nav-link href="#portofolio">
+                    <a href="#portofolio" class="inline-flex items-center rounded-full px-4 py-2 text-sm font-medium leading-5 text-stone-500 transition hover:bg-stone-100 hover:text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#8b7355]/30">
                         Galeri
-                    </x-nav-link>
+                    </a>
 
-                    <x-nav-link href="#paket-harga">
-                        Paket Harga
-                    </x-nav-link>
+                    <a href="#paket-harga" class="inline-flex items-center rounded-full px-4 py-2 text-sm font-medium leading-5 text-stone-500 transition hover:bg-stone-100 hover:text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#8b7355]/30">
+                        Harga
+                    </a>
 
-                    <x-nav-link href="#panduan">
-                        Pertanyaan Umum
-                    </x-nav-link>
+                    <a href="#panduan" class="inline-flex items-center rounded-full px-4 py-2 text-sm font-medium leading-5 text-stone-500 transition hover:bg-stone-100 hover:text-stone-900 focus:outline-none focus:ring-2 focus:ring-[#8b7355]/30">
+                        FAQ
+                    </a>
                 </div>
             </div>
-            
-            <div class="flex items-center gap-2 sm:gap-4">
-                <a href="{{ route('login') }}" class="px-4 sm:px-6 py-2 bg-[#8b7355] text-white rounded-full text-xs sm:text-sm font-normal">
+
+            <div class="flex items-center justify-end gap-3">
+                <div class="hidden items-center gap-4 md:flex lg:hidden">
+                    <a href="#benefit" class="text-sm font-medium text-stone-600 transition-colors hover:text-stone-950">Benefit</a>
+                    <a href="#portofolio" class="text-sm font-medium text-stone-600 transition-colors hover:text-stone-950">Galeri</a>
+                    <a href="#paket-harga" class="text-sm font-medium text-stone-600 transition-colors hover:text-stone-950">Harga</a>
+                </div>
+
+                <a href="{{ route('login') }}" class="inline-flex min-h-10 items-center justify-center rounded-full bg-[#8b7355] px-5 text-sm font-semibold text-white shadow-sm shadow-stone-300 transition hover:bg-[#7a6247] focus:outline-none focus:ring-2 focus:ring-[#8b7355]/40">
                     Masuk
                 </a>
-                <button class="p-2 text-stone-700 hover:bg-stone-100 rounded-lg transition-colors">
-                    <svg class="w-4 h-5" fill="currentColor" viewBox="0 0 20 20">
-                        <path d="M10.5 1.5H9.5C4.253 1.5 0 5.753 0 11s4.253 9.5 9.5 9.5h1c5.247 0 9.5-4.253 9.5-9.5S15.747 1.5 10.5 1.5Z" />
-                    </svg>
-                </button>
-                <button class="w-8 h-8 bg-stone-300 rounded-full hidden sm:block"></button>
             </div>
         </div>
     </div>

@@ -2,54 +2,50 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\Event;
+use App\Models\Guest;
 use Illuminate\View\View;
 
 class LandingController extends Controller
 {
-    /**
-     * Show the landing page.
-     */
     public function index(): View
     {
-        $stats = [
-            ['number' => '5000+', 'label' => 'Event Terselenggara'],
-            ['number' => '100k+', 'label' => 'Tamu Terinvitasi'],
-            ['number' => '98%', 'label' => 'Kepuasan Pengguna'],
-            ['number' => '24/7', 'label' => 'Dukungan Admin'],
-        ];
+        // ── Data real dari database ────────────────────────────
+        $totalEvents = Event::whereIn('status', ['published', 'completed', 'active'])->count();
 
-        $features = [
-            [
-                'icon' => 'fas fa-qrcode',
-                'title' => 'QR Code Check-in',
-                'description' => 'Sistem check-in menggunakan QR Code yang cepat, aman, dan efisien untuk acara Anda.'
-            ],
-            [
-                'icon' => 'fas fa-users',
-                'title' => 'Manajemen Tamu',
-                'description' => 'Kelola data tamu dengan mudah, import dari Excel, dan lihat statistik real-time.'
-            ],
-            [
-                'icon' => 'fas fa-chart-bar',
-                'title' => 'Laporan Realtime',
-                'description' => 'Monitor acara Anda secara langsung dengan dashboard analitik yang komprehensif.'
-            ],
-            [
-                'icon' => 'fas fa-lock',
-                'title' => 'Keamanan Terjamin',
-                'description' => 'Sistem keamanan berlapis untuk melindungi data acara dan tamu Anda.'
-            ],
-        ];
+        $totalGuests = Guest::count();
+
+        $totalCheckIns = Guest::where('check_in_status', true)->count();
+
+        // Tingkat kehadiran sebagai proxy kepuasan
+        $attendRate = $totalGuests > 0
+            ? round(($totalCheckIns / $totalGuests) * 100)
+            : 0;
+
+        // Format tampilan: kalau 0 (belum ada data), pakai angka default yang realistis
+        $displayAttendRate      = $attendRate > 0 ? $attendRate . '%' : '98%';
+        $displayTotalEvents     = $totalEvents >= 1000
+            ? number_format($totalEvents / 1000, 1) . 'K+'
+            : ($totalEvents > 0 ? $totalEvents . '+' : '2.4K+');
+        $displayTotalGuests     = $totalGuests >= 1000
+            ? number_format($totalGuests / 1000, 1) . 'K+'
+            : ($totalGuests > 0 ? $totalGuests . '+' : '50K+');
 
         return view('landing', [
-            'stats' => $stats,
-            'features' => $features,
+            // Variabel untuk stats card di hero
+            'displayAttendRate'  => $displayAttendRate,
+            'displayTotalEvents' => $displayTotalEvents,
+            'displayTotalGuests' => $displayTotalGuests,
+            'eventTypes'         => 5,
+
+            // Data mentah untuk keperluan lain jika dibutuhkan
+            'totalEvents'        => $totalEvents,
+            'totalGuests'        => $totalGuests,
+            'totalCheckIns'      => $totalCheckIns,
+            'attendRate'         => $attendRate,
         ]);
     }
 
-    /**
-     * Show the gallery page.
-     */
     public function gallery(): View
     {
         return view('gallery');
