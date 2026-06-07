@@ -1,128 +1,97 @@
 @extends('layouts.main-layout')
 
-@section('title', 'Tambah Scanner')
+@section('title', 'Tambah Petugas')
 
 @section('header')
 <div>
-    <h2 class="text-2xl text-stone-900 font-bold">Tambah Scanner</h2>
-    <p class="text-xs text-stone-500 mt-1">Buat akun scanner baru dan tugaskan ke acara</p>
+    <h2 class="text-xl font-bold" style="color:var(--text-main);">Tambah Petugas Pindai</h2>
+    <p class="text-xs mt-0.5" style="color:var(--text-hint);">Buat akun petugas baru dan tugaskan ke acara</p>
 </div>
-<div class="flex items-center gap-4">
-    <a href="{{ route('scanners.index') }}" class="text-stone-600 hover:text-stone-800 font-bold mb-4 inline-flex items-center gap-2 text-sm">
-        <i class="fas fa-arrow-left"></i> Kembali ke Daftar
-    </a>
-</div>
+<a href="{{ route('scanners.index') }}" class="btn-outline">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
+    </svg>
+    Kembali
+</a>
 @endsection
 
 @section('content')
 <div class="max-w-2xl mx-auto">
-    <form method="POST" action="{{ route('scanners.store') }}" class="bg-[#faf9f8] rounded-2xl border border-stone-200/60 p-8 shadow-sm">
-        @csrf
+    <div class="card p-8">
+        <form method="POST" action="{{ route('scanners.store') }}" class="space-y-5">
+            @csrf
 
-        <!-- Name -->
-        <div class="mb-6">
-            <label for="name" class="block text-stone-800 font-bold mb-2">Nama Scanner</label>
-            <input 
-                type="text" 
-                name="name" 
-                id="name"
-                class="w-full border border-stone-300 bg-white rounded-xl px-4 py-3 text-stone-900 focus:outline-none focus:border-[#7a5d47] focus:ring-1 focus:ring-[#7a5d47] transition"
-                placeholder="Misal: Penerima Tamu Pintu A"
-                value="{{ old('name') }}"
-                required>
-            @error('name')
-                <p class="text-red-600 text-xs mt-2 font-bold">{{ $message }}</p>
-            @enderror
-        </div>
-
-        <!-- Email -->
-        <div class="mb-6">
-            <label for="email" class="block text-stone-800 font-bold mb-2">Alamat Email</label>
-            <input 
-                type="email" 
-                name="email" 
-                id="email"
-                class="w-full border border-stone-300 bg-white rounded-xl px-4 py-3 text-stone-900 focus:outline-none focus:border-[#7a5d47] focus:ring-1 focus:ring-[#7a5d47] transition"
-                placeholder="scanner@example.com"
-                value="{{ old('email') }}"
-                required>
-            @error('email')
-                <p class="text-red-600 text-xs mt-2 font-bold">{{ $message }}</p>
-            @enderror
-        </div>
-
-        <!-- Password -->
-        <div class="mb-6">
-            <label for="password" class="block text-stone-800 font-bold mb-2">Password</label>
-            <input 
-                type="password" 
-                name="password" 
-                id="password"
-                class="w-full border border-stone-300 bg-white rounded-xl px-4 py-3 text-stone-900 focus:outline-none focus:border-[#7a5d47] focus:ring-1 focus:ring-[#7a5d47] transition"
-                placeholder="Masukkan password aman..."
-                required>
-            @error('password')
-                <p class="text-red-600 text-xs mt-2 font-bold">{{ $message }}</p>
-            @enderror
-            <p class="text-stone-500 text-[10px] mt-1">Minimal 6 karakter</p>
-        </div>
-
-        <!-- Confirm Password -->
-        <div class="mb-6">
-            <label for="password_confirmation" class="block text-stone-800 font-bold mb-2">Konfirmasi Password</label>
-            <input 
-                type="password" 
-                name="password_confirmation" 
-                id="password_confirmation"
-                class="w-full border border-stone-300 bg-white rounded-xl px-4 py-3 text-stone-900 focus:outline-none focus:border-[#7a5d47] focus:ring-1 focus:ring-[#7a5d47] transition"
-                placeholder="Ulangi password..."
-                required>
-        </div>
-
-        <!-- Event Assignment -->
-        <div class="mb-8">
-            <label for="event_id" class="block text-stone-800 font-bold mb-2">Tugaskan ke Acara</label>
-            <select 
-                name="event_id" 
-                id="event_id"
-                class="w-full border border-stone-300 bg-white rounded-xl px-4 py-3 text-stone-900 focus:outline-none focus:border-[#7a5d47] focus:ring-1 focus:ring-[#7a5d47] transition"
-                required>
-                <option value="">-- Pilih Acara --</option>
-                @foreach($events as $event)
-                    <option value="{{ $event->id }}" {{ (old('event_id') == $event->id || (isset($preselectedEventId) && $preselectedEventId == $event->id)) ? 'selected' : '' }}>
-                        {{ $event->title }} ({{ $event->event_date->format('d M Y') }})
-                    </option>
-                @endforeach
-            </select>
-            @error('event_id')
-                <p class="text-red-600 text-xs mt-2 font-bold">{{ $message }}</p>
-            @enderror
-            <p class="text-stone-500 text-[10px] mt-1">Pilih acara tempat akun scanner ini akan digunakan</p>
-        </div>
-
-        <!-- Info Box -->
-        <div class="bg-blue-50/50 border border-blue-200/60 rounded-xl p-4 mb-8">
-            <div class="flex items-start gap-2">
-                <i class="fas fa-info-circle text-blue-600 mt-0.5"></i>
-                <p class="text-blue-900 text-xs">
-                    <strong>Penting:</strong> Bagikan alamat email dan password ini kepada petugas scanner secara aman. Petugas dapat masuk langsung menggunakan akun ini untuk memindai tamu.
-                </p>
+            <div>
+                <label class="form-label">Nama Petugas <span style="color:#ef4444;">*</span></label>
+                <input type="text" name="name" class="form-input"
+                       value="{{ old('name') }}" required
+                       placeholder="Contoh: Petugas Pintu A">
+                @error('name')<p class="text-xs mt-1.5" style="color:#ef4444;">{{ $message }}</p>@enderror
             </div>
-        </div>
 
-        <!-- Buttons -->
-        <div class="flex gap-4">
-            <button 
-                type="submit" 
-                class="flex-1 bg-[#7a5d47] hover:bg-[#6a4f3d] text-white px-6 py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2 shadow-sm">
-                <i class="fas fa-check"></i> Buat Scanner
-            </button>
-            <a 
-                href="{{ route('scanners.index') }}" 
-                class="flex-1 bg-stone-200 hover:bg-stone-300 text-stone-700 px-6 py-3 rounded-xl font-bold transition-all text-center">
-                Batal
-            </a>
-        </div>
-    </form>
+            <div>
+                <label class="form-label">Alamat Surel <span style="color:#ef4444;">*</span></label>
+                <input type="email" name="email" class="form-input"
+                       value="{{ old('email') }}" required
+                       placeholder="petugas@email.com">
+                @error('email')<p class="text-xs mt-1.5" style="color:#ef4444;">{{ $message }}</p>@enderror
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="form-label">Kata Sandi <span style="color:#ef4444;">*</span></label>
+                    <input type="password" name="password" class="form-input"
+                           required placeholder="Minimal 6 karakter">
+                    <p class="text-xs mt-1.5" style="color:var(--text-hint);">Minimal 6 karakter</p>
+                    @error('password')<p class="text-xs mt-1.5" style="color:#ef4444;">{{ $message }}</p>@enderror
+                </div>
+                <div>
+                    <label class="form-label">Konfirmasi Kata Sandi <span style="color:#ef4444;">*</span></label>
+                    <input type="password" name="password_confirmation" class="form-input"
+                           required placeholder="Ulangi kata sandi">
+                </div>
+            </div>
+
+            <div>
+                <label class="form-label">Tugaskan ke Acara <span style="color:#ef4444;">*</span></label>
+                <select name="event_id" class="form-select" required>
+                    <option value="">— Pilih Acara —</option>
+                    @foreach($events as $event)
+                    <option value="{{ $event->id }}"
+                        {{ (old('event_id') == $event->id || (isset($preselectedEventId) && $preselectedEventId == $event->id)) ? 'selected' : '' }}>
+                        {{ $event->title }} ({{ $event->event_date->translatedFormat('d M Y') }})
+                    </option>
+                    @endforeach
+                </select>
+                <p class="text-xs mt-1.5" style="color:var(--text-hint);">
+                    Petugas hanya dapat memindai tamu dari acara yang ditugaskan.
+                </p>
+                @error('event_id')<p class="text-xs mt-1.5" style="color:#ef4444;">{{ $message }}</p>@enderror
+            </div>
+
+            {{-- Info penting --}}
+            <div class="p-4 rounded-xl" style="background:var(--info-bg); border:1px solid #bfdbfe;">
+                <div class="flex items-start gap-2.5">
+                    <svg class="w-4 h-4 mt-0.5 flex-shrink-0" style="color:#1e40af;" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M11.25 11.25l.041-.02a.75.75 0 011.063.852l-.708 2.836a.75.75 0 001.063.853l.041-.021M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-9-3.75h.008v.008H12V8.25z"/>
+                    </svg>
+                    <p class="text-xs" style="color:var(--info-text);">
+                        <span class="font-bold">Penting:</span> Bagikan alamat surel dan kata sandi ini kepada petugas secara aman.
+                        Petugas masuk menggunakan akun ini untuk memindai Kode QR tamu.
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-3 pt-2" style="border-top:1px solid var(--border);">
+                <a href="{{ route('scanners.index') }}" class="btn-outline">Batal</a>
+                <button type="submit" class="btn-brand">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Buat Akun Petugas
+                </button>
+            </div>
+        </form>
+    </div>
 </div>
 @endsection

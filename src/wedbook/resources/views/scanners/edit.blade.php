@@ -1,116 +1,86 @@
 @extends('layouts.main-layout')
 
-@section('title', 'Edit Scanner: ' . $scanner->name)
+@section('title', 'Ubah Petugas')
 
 @section('header')
 <div>
-    <h2 class="text-2xl text-stone-900 font-bold">Edit Scanner</h2>
-    <p class="text-xs text-stone-500 mt-1">Ubah akun scanner dan penugasan acara</p>
+    <h2 class="text-xl font-bold" style="color:var(--text-main);">Ubah Petugas Pindai</h2>
+    <p class="text-xs mt-0.5" style="color:var(--text-hint);">Memperbarui akun dan penugasan acara untuk {{ $scanner->name }}</p>
 </div>
-<div class="flex items-center gap-4">
-    <a href="{{ route('scanners.show', $scanner) }}" class="text-stone-600 hover:text-stone-800 font-bold mb-4 inline-flex items-center gap-2 text-sm">
-        <i class="fas fa-arrow-left"></i> Kembali ke Detail
-    </a>
-</div>
+<a href="{{ route('scanners.show', $scanner) }}" class="btn-outline">
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
+    </svg>
+    Kembali
+</a>
 @endsection
 
 @section('content')
 <div class="max-w-2xl mx-auto">
-    <form method="POST" action="{{ route('scanners.update', $scanner) }}" class="bg-[#faf9f8] rounded-2xl border border-stone-200/60 p-8 shadow-sm">
-        @csrf
-        @method('PUT')
+    <div class="card p-8">
+        <form method="POST" action="{{ route('scanners.update', $scanner) }}" class="space-y-5">
+            @csrf
+            @method('PUT')
 
-        <!-- Name -->
-        <div class="mb-6">
-            <label for="name" class="block text-stone-800 font-bold mb-2">Nama Scanner</label>
-            <input 
-                type="text" 
-                name="name" 
-                id="name"
-                class="w-full border border-stone-300 bg-white rounded-xl px-4 py-3 text-stone-900 focus:outline-none focus:border-[#7a5d47] focus:ring-1 focus:ring-[#7a5d47] transition"
-                value="{{ old('name', $scanner->name) }}"
-                required>
-            @error('name')
-                <p class="text-red-600 text-xs mt-2 font-bold">{{ $message }}</p>
-            @enderror
-        </div>
+            <div>
+                <label class="form-label">Nama Petugas <span style="color:#ef4444;">*</span></label>
+                <input type="text" name="name" class="form-input"
+                       value="{{ old('name', $scanner->name) }}" required>
+                @error('name')<p class="text-xs mt-1.5" style="color:#ef4444;">{{ $message }}</p>@enderror
+            </div>
 
-        <!-- Email -->
-        <div class="mb-6">
-            <label for="email" class="block text-stone-800 font-bold mb-2">Alamat Email</label>
-            <input 
-                type="email" 
-                name="email" 
-                id="email"
-                class="w-full border border-stone-300 bg-white rounded-xl px-4 py-3 text-stone-900 focus:outline-none focus:border-[#7a5d47] focus:ring-1 focus:ring-[#7a5d47] transition"
-                value="{{ old('email', $scanner->email) }}"
-                required>
-            @error('email')
-                <p class="text-red-600 text-xs mt-2 font-bold">{{ $message }}</p>
-            @enderror
-        </div>
+            <div>
+                <label class="form-label">Alamat Surel <span style="color:#ef4444;">*</span></label>
+                <input type="email" name="email" class="form-input"
+                       value="{{ old('email', $scanner->email) }}" required>
+                @error('email')<p class="text-xs mt-1.5" style="color:#ef4444;">{{ $message }}</p>@enderror
+            </div>
 
-        <!-- Password (Optional) -->
-        <div class="mb-6 p-5 bg-blue-50/40 border border-blue-200/60 rounded-xl">
-            <label for="password" class="block text-stone-800 font-bold mb-2">Password Baru (Opsional)</label>
-            <input 
-                type="password" 
-                name="password" 
-                id="password"
-                class="w-full border border-stone-300 bg-white rounded-xl px-4 py-3 text-stone-900 focus:outline-none focus:border-[#7a5d47] focus:ring-1 focus:ring-[#7a5d47] transition"
-                placeholder="Kosongkan jika tidak ingin mengubah password">
-            @error('password')
-                <p class="text-red-600 text-xs mt-2 font-bold">{{ $message }}</p>
-            @enderror
-            <p class="text-blue-800 text-[10px] mt-2">Jika Anda ingin mengubah password akun scanner ini, masukkan password baru di atas.</p>
-        </div>
+            {{-- Ganti kata sandi (opsional) --}}
+            <div class="p-5 rounded-xl" style="background:var(--brand-light); border:1px solid var(--brand-border);">
+                <label class="form-label">Kata Sandi Baru <span style="color:var(--text-hint);">(Opsional)</span></label>
+                <input type="password" name="password" class="form-input"
+                       placeholder="Kosongkan jika tidak ingin mengubah kata sandi">
+                <p class="text-xs mt-1.5" style="color:var(--text-muted);">
+                    Isi hanya jika ingin mengubah kata sandi akun petugas ini.
+                </p>
+                @error('password')<p class="text-xs mt-1.5" style="color:#ef4444;">{{ $message }}</p>@enderror
+            </div>
 
-        <!-- Event Assignment -->
-        <div class="mb-8">
-            <label for="event_id" class="block text-stone-800 font-bold mb-2">Tugaskan ke Acara</label>
-            <select 
-                name="event_id" 
-                id="event_id"
-                class="w-full border border-stone-300 bg-white rounded-xl px-4 py-3 text-stone-900 focus:outline-none focus:border-[#7a5d47] focus:ring-1 focus:ring-[#7a5d47] transition"
-                required>
-                <option value="">-- Pilih Acara --</option>
-                @foreach($events as $event)
-                    <option 
-                        value="{{ $event->id }}" 
+            <div>
+                <label class="form-label">Tugaskan ke Acara <span style="color:#ef4444;">*</span></label>
+                <select name="event_id" class="form-select" required>
+                    <option value="">— Pilih Acara —</option>
+                    @foreach($events as $event)
+                    <option value="{{ $event->id }}"
                         {{ ($assignedEvent && $assignedEvent->event_id == $event->id) ? 'selected' : '' }}>
-                        {{ $event->title }} ({{ $event->event_date->format('d M Y') }})
+                        {{ $event->title }} ({{ $event->event_date->translatedFormat('d M Y') }})
                     </option>
-                @endforeach
-            </select>
-            @error('event_id')
-                <p class="text-red-600 text-xs mt-2 font-bold">{{ $message }}</p>
-            @enderror
-        </div>
+                    @endforeach
+                </select>
+                @error('event_id')<p class="text-xs mt-1.5" style="color:#ef4444;">{{ $message }}</p>@enderror
 
-        <!-- Current Assignment Info -->
-        @if($assignedEvent)
-        <div class="bg-green-50/50 border border-green-200/60 rounded-xl p-4 mb-8">
-            <p class="text-green-950 text-xs">
-                <i class="fas fa-info-circle text-green-600 mr-2"></i>
-                <strong>Acara Saat Ini:</strong> {{ $assignedEvent->event->title }} 
-                ({{ $assignedEvent->event->event_date->format('d M Y') }})
-            </p>
-        </div>
-        @endif
+                @if($assignedEvent)
+                <div class="mt-2 flex items-center gap-2">
+                    <span class="badge badge-aktif">Ditugaskan</span>
+                    <span class="text-xs" style="color:var(--text-hint);">
+                        {{ $assignedEvent->event->title }}
+                        ({{ $assignedEvent->event->event_date->translatedFormat('d M Y') }})
+                    </span>
+                </div>
+                @endif
+            </div>
 
-        <!-- Buttons -->
-        <div class="flex gap-4">
-            <button 
-                type="submit" 
-                class="flex-1 bg-[#7a5d47] hover:bg-[#6a4f3d] text-white px-6 py-3 rounded-xl font-bold transition-all flex items-center justify-center gap-2 shadow-sm">
-                <i class="fas fa-save"></i> Simpan Perubahan
-            </button>
-            <a 
-                href="{{ route('scanners.show', $scanner) }}" 
-                class="flex-1 bg-stone-200 hover:bg-stone-300 text-stone-700 px-6 py-3 rounded-xl font-bold transition-all text-center">
-                Batal
-            </a>
-        </div>
-    </form>
+            <div class="flex justify-end gap-3 pt-2" style="border-top:1px solid var(--border);">
+                <a href="{{ route('scanners.show', $scanner) }}" class="btn-outline">Batal</a>
+                <button type="submit" class="btn-brand">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Simpan Perubahan
+                </button>
+            </div>
+        </form>
+    </div>
 </div>
 @endsection
