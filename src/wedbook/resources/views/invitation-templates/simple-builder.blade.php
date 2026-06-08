@@ -15,6 +15,7 @@
     $nameY          = old('guest_name_position_y', $namePos['y'] ?? 68);
     $qrX            = old('qr_position_x', $qrPos['x'] ?? 50);
     $qrY            = old('qr_position_y', $qrPos['y'] ?? 84);
+    $eventDisplay   = \App\Services\SimpleTemplateBuilder::eventDisplay($event);
 @endphp
 
 @section('header')
@@ -124,10 +125,9 @@
                              style="{{ $preset['background'] }}">
                             <div>
                                 <p style="font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
-                                          color:{{ $preset['accent'] }};">Undangan Digital</p>
+                                          color:{{ $preset['accent'] }};">{{ $eventDisplay['eyebrow'] }}</p>
                                 <p style="font-size:18px; font-weight:700; color:{{ $preset['heading'] }}; margin-top:4px;">
-                                    {{ $event->groom_name ?: 'Acara' }}
-                                    @if($event->bride_name) &amp; {{ $event->bride_name }} @endif
+                                    {{ $eventDisplay['page_title'] }}
                                 </p>
                             </div>
                         </div>
@@ -361,4 +361,3 @@ syncPanels();
 updatePreview();
 </script>
 @endpush
-@endsection
