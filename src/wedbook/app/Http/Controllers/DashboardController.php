@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Event;
 use App\Models\Guest;
+use App\Models\InvitationTemplate;
 use Illuminate\Support\Facades\Auth;
 
 class DashboardController extends Controller
@@ -40,8 +41,19 @@ class DashboardController extends Controller
             $query->where('user_id', $user->id);
         })->where('souvenir_taken', true)->count();
 
+        $attendanceRate = $totalGuests > 0 ? round(($totalCheckIns / $totalGuests) * 100) : 0;
+
+        $totalTemplates = InvitationTemplate::whereHas('event', function($query) use ($user) {
+            $query->where('user_id', $user->id);
+        })->count();
+
         // Recent events
         $recentEvents = Event::where('user_id', $user->id)
+            ->withCount([
+                'guests',
+                'guests as checked_in_guests_count' => fn ($query) => $query->where('check_in_status', true),
+                'invitationTemplates',
+            ])
             ->latest()
             ->take(5)
             ->get();
@@ -50,13 +62,15 @@ class DashboardController extends Controller
         $recentGuests = Guest::whereHas('event', function($query) use ($user) {
             $query->where('user_id', $user->id);
         })
+        ->with('event')
         ->latest()
         ->take(10)
         ->get();
 
         return view('dashboard', compact(
             'totalEvents', 'totalGuests', 'totalCheckIns',
-            'totalSouvenirs', 'recentEvents', 'recentGuests'
+            'totalSouvenirs', 'attendanceRate', 'totalTemplates',
+            'recentEvents', 'recentGuests'
         ));
     }
 }

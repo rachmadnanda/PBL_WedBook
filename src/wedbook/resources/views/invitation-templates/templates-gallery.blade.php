@@ -11,7 +11,7 @@
         <span class="text-stone-300">/</span>
         <span class="text-[10px] font-bold text-stone-500 uppercase tracking-widest">{{ $event->title }}</span>
     </div>
-    <h2 class="text-3xl text-stone-900 font-bold">Template Undangan</h2>
+    <h2 class="serif-font text-3xl text-stone-900 font-bold">Template Undangan</h2>
 </div>
 <div class="flex items-center gap-3">
     <a href="{{ route('invitation-templates.create', $event) }}" class="flex items-center gap-2 px-5 py-2.5 bg-[#7a5d47] text-white rounded-xl hover:bg-[#6a4f3d] transition-colors font-bold shadow-sm shadow-[#7a5d47]/20">
@@ -58,7 +58,7 @@
 
     <!-- Templates Section -->
     <div>
-        <h3 class="text-2xl text-stone-900 mb-4 font-bold">Template Anda</h3>
+        <h3 class="serif-font text-2xl text-stone-900 mb-4">Template Anda</h3>
         
         @if($templates->count() > 0)
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -66,16 +66,31 @@
                     @php
                         $customFields = is_array($template->custom_fields) ? $template->custom_fields : (json_decode($template->custom_fields ?? '[]', true) ?: []);
                         $invType = $customFields['invitation_type'] ?? 'web';
+                        $themeName = $customFields['design_preset'] ?? 'midnight_elegant';
+                        $theme = $presets['templates'][$themeName] ?? $presets['templates']['midnight_elegant'];
+                        $accent = $customFields['accent_color'] ?? $theme['accent'];
+                        $heading = $theme['heading'] ?? '#ffffff';
                     @endphp
                     <div class="bg-white rounded-2xl shadow-sm border border-stone-200/60 overflow-hidden hover:shadow-lg transition-all group flex flex-col">
                         <!-- Preview Box -->
-                        <div class="relative h-48 overflow-hidden bg-stone-100 flex items-center justify-center border-b border-stone-100" style="background-color: {{ $template->background_color }};">
+                        <div class="relative h-56 overflow-hidden bg-stone-100 border-b border-stone-100">
                             @if($invType === 'image' && $template->template_image)
                                 <img src="{{ asset('storage/' . $template->template_image) }}" alt="{{ $template->template_name }}" class="w-full h-full object-cover">
                             @else
-                                <div class="text-center p-4">
-                                    <h4 class="text-xl mb-2" style="color: {{ $template->accent_color }};">{{ $event->groom_name }} & {{ $event->bride_name }}</h4>
-                                    <p class="text-xs opacity-70" style="color: {{ $template->text_color }};">{{ Str::limit($template->message, 40) }}</p>
+                                <div class="absolute inset-0" style="{{ $theme['background'] }}"></div>
+                                <div class="absolute inset-0 bg-gradient-to-b from-black/0 via-black/5 to-black/45"></div>
+                                <div class="absolute inset-x-0 top-8 text-center px-5">
+                                    <div class="text-[9px] uppercase tracking-[0.24em] font-bold" style="color: {{ $accent }}">Wedding Invitation</div>
+                                    <h4 class="serif-font text-3xl leading-tight mt-4" style="color: {{ $heading }};">
+                                        {{ $event->groom_name ?: 'Groom' }}<br>
+                                        <span style="color: {{ $accent }}">&amp;</span><br>
+                                        {{ $event->bride_name ?: 'Bride' }}
+                                    </h4>
+                                    <p class="text-xs font-bold mt-4" style="color: {{ $theme['text'] ?? '#ffffff' }}">{{ \Carbon\Carbon::parse($event->event_date)->format('d M Y') }}</p>
+                                </div>
+                                <div class="absolute bottom-5 left-1/2 -translate-x-1/2 text-center w-[80%]">
+                                    <div class="text-[8px] uppercase tracking-widest font-bold" style="color: {{ $accent }}">Kepada Yth.</div>
+                                    <div class="serif-font text-xl font-bold drop-shadow" style="color: {{ $heading }}">Nama Tamu</div>
                                 </div>
                             @endif
                             <div class="absolute top-3 right-3">
@@ -134,7 +149,7 @@
     <div class="bg-white rounded-2xl max-w-4xl w-full max-h-[85vh] flex flex-col shadow-2xl overflow-hidden">
         <div class="p-6 border-b border-stone-100 flex justify-between items-center bg-[#faf9f8]">
             <div>
-                <h2 class="text-2xl text-stone-900 font-bold">Kirim Undangan</h2>
+                <h2 class="serif-font text-2xl text-stone-900 font-bold">Kirim Undangan</h2>
                 <p class="text-xs text-stone-500 font-bold mt-1 uppercase tracking-widest" id="modalTemplateName"></p>
             </div>
             <button onclick="closeModal()" class="w-8 h-8 flex items-center justify-center bg-stone-200 text-stone-600 rounded-full hover:bg-stone-300 transition">

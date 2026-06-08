@@ -33,7 +33,8 @@ class InvitationTemplateController extends Controller
     {
         if ($event->user_id !== Auth::id()) abort(403);
         $templates = $event->invitationTemplates()->get();
-        return view('invitation-templates.templates-gallery', compact('event', 'templates'));
+        $presets = SimpleTemplateBuilder::getPresets();
+        return view('invitation-templates.templates-gallery', compact('event', 'templates', 'presets'));
     }
 
     public function create(Event $event)
