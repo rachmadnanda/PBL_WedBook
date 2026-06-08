@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wedding Invitation - {{ $event->groom_name ?? $event->title }} & {{ $event->bride_name ?? '' }}</title>
+    @php
+        $eventDisplay = \App\Services\SimpleTemplateBuilder::eventDisplay($event);
+    @endphp
+    <title>{{ $eventDisplay['eyebrow'] }} - {{ $eventDisplay['page_title'] }}</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 
     @php
@@ -70,8 +73,6 @@
         $qrPosX = $qrPos['x'] ?? 50;
         $qrPosY = $qrPos['y'] ?? 84;
         $heroImage = $template->template_image ? asset('storage/' . $template->template_image) : ($event->cover_image ? asset('storage/' . $event->cover_image) : null);
-        $groom = $event->groom_name ?: 'Groom';
-        $bride = $event->bride_name ?: 'Bride';
         $eventDate = \Carbon\Carbon::parse($event->event_date)->translatedFormat('d F Y');
         $eventTime = \Carbon\Carbon::parse($event->event_time)->format('H:i') . ' WIB';
     @endphp
@@ -295,11 +296,16 @@
         }
 
         .couple {
-            font-size: clamp(42px, 10vw, 92px);
+            font-size: clamp(38px, 8vw, 82px);
             line-height: .98;
             margin: 0;
             text-shadow: 0 14px 55px rgba(0,0,0,.82);
+            max-width: 860px;
+            overflow-wrap: anywhere;
         }
+
+        .couple span { display: block; }
+        .couple .amp { color: var(--accent); }
 
         .date {
             margin-top: 24px;
@@ -499,16 +505,16 @@
         <div class="cover-stage">
             <div class="stars"></div>
             <div class="cover-title">
-                <p>Wedding Invitation</p>
-                <h1 class="serif">{{ $groom }} &amp; {{ $bride }}</h1>
+                <p>{{ $eventDisplay['eyebrow'] }}</p>
+                <h1 class="serif">{{ $eventDisplay['page_title'] }}</h1>
             </div>
         </div>
 
         <div class="cover-phone">
             <div class="phone-bg"></div>
             <div class="phone-hero">
-                <p>Wedding Invitation</p>
-                <h1 class="serif">{{ $groom }} &amp; {{ $bride }}</h1>
+                <p>{{ $eventDisplay['eyebrow'] }}</p>
+                <h1 class="serif">{{ $eventDisplay['page_title'] }}</h1>
                 <p style="margin-top: 14px;">{{ $eventDate }}</p>
                 <div class="spacer"></div>
                 <div class="guest-cover">
@@ -526,8 +532,12 @@
     <main class="main" id="invitationContent">
         <section class="hero">
             <div class="hero-card reveal">
-                <div class="eyebrow">Wedding Invitation</div>
-                <h1 class="couple serif">{{ $groom }}<br>&amp;<br>{{ $bride }}</h1>
+                <div class="eyebrow">{{ $eventDisplay['eyebrow'] }}</div>
+                <h1 class="couple serif">
+                    @foreach($eventDisplay['title_lines'] as $line)
+                        <span class="{{ $line === '&' ? 'amp' : '' }}">{{ $line }}</span>
+                    @endforeach
+                </h1>
                 <div class="date">{{ $eventDate }}</div>
             </div>
         </section>

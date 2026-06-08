@@ -2,6 +2,10 @@
 
 @section('title', 'Preview - ' . $template->template_name)
 
+@php
+    $eventDisplay = \App\Services\SimpleTemplateBuilder::eventDisplay($event);
+@endphp
+
 @section('content')
 <div class="max-w-7xl mx-auto">
     <!-- Header -->
@@ -27,9 +31,9 @@
                             <i class="fas fa-ring text-3xl text-white"></i>
                         </div>
                         <h2 class="text-3xl font-bold" style="color: {{ $template->accent_color }}">
-                            {{ $event->groom_name ?? 'Groom' }} & {{ $event->bride_name ?? 'Bride' }}
+                            {{ $eventDisplay['page_title'] }}
                         </h2>
-                        <p class="text-sm opacity-90 mt-2">Request Your Presence</p>
+                        <p class="text-sm opacity-90 mt-2">{{ $eventDisplay['eyebrow'] }}</p>
                     </div>
 
                     <div class="my-6 text-sm">

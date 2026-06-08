@@ -6,6 +6,34 @@ use App\Models\Event;
 
 class SimpleTemplateBuilder
 {
+    public static function eventDisplay(?Event $event = null): array
+    {
+        $title = trim((string) ($event?->title ?? 'Acara'));
+        $groom = trim((string) ($event?->groom_name ?? ''));
+        $bride = trim((string) ($event?->bride_name ?? ''));
+        $hasCouple = $groom !== '' || $bride !== '';
+
+        if ($hasCouple) {
+            $lines = array_values(array_filter([$groom, $groom && $bride ? '&' : null, $bride]));
+
+            return [
+                'eyebrow' => 'Wedding Invitation',
+                'page_title' => trim(implode(' & ', array_filter([$groom, $bride]))) ?: $title,
+                'title_lines' => $lines,
+                'subtitle' => $title,
+                'is_couple' => true,
+            ];
+        }
+
+        return [
+            'eyebrow' => self::invitationLabel($title),
+            'page_title' => $title,
+            'title_lines' => self::titleLines($title),
+            'subtitle' => 'You are invited',
+            'is_couple' => false,
+        ];
+    }
+
     public static function getPresets(): array
     {
         return [
@@ -34,9 +62,11 @@ class SimpleTemplateBuilder
         $qrY = self::percentage($config['qr_position_y'] ?? 82);
         $includeQr = filter_var($config['include_qr'] ?? true, FILTER_VALIDATE_BOOLEAN);
 
-        $title = e($event?->title ?? 'Wedding Invitation');
-        $groom = e($event?->groom_name ?: 'Groom');
-        $bride = e($event?->bride_name ?: 'Bride');
+        $display = self::eventDisplay($event);
+        $title = e($display['page_title']);
+        $eyebrow = e($display['eyebrow']);
+        $subtitle = e($display['subtitle']);
+        $mainTitle = self::mainTitleHtml($display['title_lines'], $accent);
         $date = $event?->event_date ? e($event->event_date->format('d F Y')) : 'Tanggal acara';
         $time = $event?->event_time ? e($event->event_time->format('H:i')) . ' WIB' : 'Waktu acara';
         $venue = e($event?->venue_name ?? 'Lokasi acara');
@@ -91,14 +121,26 @@ class SimpleTemplateBuilder
             margin-bottom: 36px;
             font-weight: 700;
         }
-        .couple {
+        .main-title {
             font-size: 48px;
             line-height: 1.08;
             color: {$preset['heading']};
             margin: 0;
             font-weight: 700;
+            max-width: 330px;
+            overflow-wrap: anywhere;
         }
-        .amp { display: block; color: {$accent}; font-size: 34px; margin: 12px 0; }
+        .main-title .line { display: block; }
+        .main-title .amp { display: block; color: {$accent}; font-size: 34px; margin: 12px 0; }
+        .subtitle {
+            margin-top: 18px;
+            font-family: Arial, sans-serif;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: {$accent};
+            font-weight: 700;
+        }
         .details {
             margin-top: 38px;
             font-family: Arial, sans-serif;
@@ -148,8 +190,9 @@ class SimpleTemplateBuilder
 <body>
     <div class="invite-canvas">
         <div class="invite-content">
-            <div class="eyebrow">The Wedding Invitation</div>
-            <h1 class="couple">{$groom}<span class="amp">&amp;</span>{$bride}</h1>
+            <div class="eyebrow">{$eyebrow}</div>
+            <h1 class="main-title">{$mainTitle}</h1>
+            <div class="subtitle">{$subtitle}</div>
             <div class="details">
                 <strong>{$date}</strong><br>
                 {$time}<br>
@@ -259,5 +302,59 @@ HTML;
     private static function cleanColor(string $color): string
     {
         return preg_match('/^#[0-9a-fA-F]{6}$/', $color) ? $color : '#7a5d47';
+    }
+
+    private static function invitationLabel(string $title): string
+    {
+        $normalized = strtolower($title);
+
+        return match (true) {
+            str_contains($normalized, 'wisuda') || str_contains($normalized, 'graduation') => 'Graduation Invitation',
+            str_contains($normalized, 'seminar') || str_contains($normalized, 'workshop') => 'Seminar Invitation',
+            str_contains($normalized, 'ulang tahun') || str_contains($normalized, 'birthday') => 'Birthday Invitation',
+            str_contains($normalized, 'rapat') || str_contains($normalized, 'meeting') => 'Meeting Invitation',
+            str_contains($normalized, 'reuni') || str_contains($normalized, 'reunion') => 'Reunion Invitation',
+            str_contains($normalized, 'launching') || str_contains($normalized, 'grand opening') => 'Event Invitation',
+            default => 'Event Invitation',
+        };
+    }
+
+    private static function titleLines(string $title): array
+    {
+        $title = trim($title) ?: 'Acara';
+
+        if (mb_strlen($title) <= 26) {
+            return [$title];
+        }
+
+        $words = preg_split('/\s+/', $title);
+        $lines = [];
+        $current = '';
+
+        foreach ($words as $word) {
+            $candidate = trim($current . ' ' . $word);
+            if ($current !== '' && mb_strlen($candidate) > 24 && count($lines) < 2) {
+                $lines[] = $current;
+                $current = $word;
+                continue;
+            }
+            $current = $candidate;
+        }
+
+        if ($current !== '') {
+            $lines[] = $current;
+        }
+
+        return array_slice($lines, 0, 3);
+    }
+
+    private static function mainTitleHtml(array $lines, string $accent): string
+    {
+        return collect($lines)->map(function ($line) use ($accent) {
+            $class = $line === '&' ? 'amp' : 'line';
+            $style = $line === '&' ? ' style="color: ' . e($accent) . ';"' : '';
+
+            return '<span class="' . $class . '"' . $style . '>' . e($line) . '</span>';
+        })->implode('');
     }
 }

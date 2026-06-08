@@ -61,21 +61,23 @@
 
                 <div>
                     <label class="form-label">
-                        Nama Mempelai Pria
+                        Nama Pasangan 1
                         <span class="font-normal normal-case" style="color:var(--text-hint);">(Opsional)</span>
                     </label>
                     <input type="text" name="groom_name" class="form-input"
-                           value="{{ old('groom_name', $event->groom_name) }}">
+                           value="{{ old('groom_name', $event->groom_name) }}"
+                           placeholder="Khusus pernikahan">
                     @error('groom_name')<p class="text-xs mt-1.5" style="color:#ef4444;">{{ $message }}</p>@enderror
                 </div>
 
                 <div>
                     <label class="form-label">
-                        Nama Mempelai Wanita
+                        Nama Pasangan 2
                         <span class="font-normal normal-case" style="color:var(--text-hint);">(Opsional)</span>
                     </label>
                     <input type="text" name="bride_name" class="form-input"
-                           value="{{ old('bride_name', $event->bride_name) }}">
+                           value="{{ old('bride_name', $event->bride_name) }}"
+                           placeholder="Khusus pernikahan">
                     @error('bride_name')<p class="text-xs mt-1.5" style="color:#ef4444;">{{ $message }}</p>@enderror
                 </div>
 

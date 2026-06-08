@@ -2,6 +2,10 @@
 
 @section('title', 'Template Undangan - ' . $event->title)
 
+@php
+    $eventDisplay = \App\Services\SimpleTemplateBuilder::eventDisplay($event);
+@endphp
+
 @section('header')
 <div>
     <div class="flex items-center gap-2 mb-1">
@@ -44,15 +48,11 @@
             </div>
         </div>
 
-        <!-- Couple Names -->
+        <!-- Main Invitation Title -->
         <div class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-2xl p-6 border border-amber-100 shadow-sm">
-            <h3 class="text-[10px] font-bold text-amber-800 uppercase tracking-widest mb-3">The Couple</h3>
-            @if($event->groom_name || $event->bride_name)
-                <p class="font-bold text-amber-950 text-lg">{{ $event->groom_name ?? 'Groom' }} <span class="text-amber-700">&</span> {{ $event->bride_name ?? 'Bride' }}</p>
-            @else
-                <p class="text-sm text-amber-700/70 italic mb-2">Nama pasangan belum diatur.</p>
-                <a href="{{ route('events.edit', $event) }}" class="text-xs font-bold text-amber-700 hover:underline">Atur sekarang &rarr;</a>
-            @endif
+            <h3 class="text-[10px] font-bold text-amber-800 uppercase tracking-widest mb-3">Judul Undangan</h3>
+            <p class="font-bold text-amber-950 text-lg">{{ $eventDisplay['page_title'] }}</p>
+            <p class="text-xs text-amber-700/70 mt-2">{{ $eventDisplay['eyebrow'] }}</p>
         </div>
     </div>
 
@@ -80,13 +80,17 @@
                                 <div class="absolute inset-0" style="{{ $theme['background'] }}"></div>
                                 <div class="absolute inset-0 bg-gradient-to-b from-black/0 via-black/5 to-black/55"></div>
                                 <div class="absolute inset-x-0 top-9 text-center px-5">
-                                    <div class="text-[9px] uppercase tracking-[0.24em] font-bold" style="color: {{ $accent }}">Wedding Invitation</div>
+                                    <div class="text-[9px] uppercase tracking-[0.24em] font-bold" style="color: {{ $accent }}">{{ $eventDisplay['eyebrow'] }}</div>
                                 </div>
                                 <div class="absolute inset-x-0 top-[48%] -translate-y-1/2 text-center px-8">
-                                    <h4 class="serif-font text-[34px] leading-[1.16]" style="color: {{ $heading }};">
-                                        {{ $event->groom_name ?: 'Groom' }}<br>
-                                        <span style="color: {{ $accent }}">&amp;</span><br>
-                                        {{ $event->bride_name ?: 'Bride' }}
+                                    <h4 class="serif-font text-[30px] leading-[1.16]" style="color: {{ $heading }};">
+                                        @foreach($eventDisplay['title_lines'] as $line)
+                                            @if($line === '&')
+                                                <span style="color: {{ $accent }}">&amp;</span><br>
+                                            @else
+                                                {{ $line }}@if(!$loop->last)<br>@endif
+                                            @endif
+                                        @endforeach
                                     </h4>
                                 </div>
                                 <div class="absolute inset-x-0 bottom-8 text-center px-8">
