@@ -1,429 +1,364 @@
 @extends('layouts.main-layout')
 
-@section('title', $edit ? 'Edit Template' : 'Buat Template Baru')
+@section('title', $edit ? 'Ubah Templat' : 'Buat Templat Baru')
 
 @php
-    $customFields = is_array($template->custom_fields ?? null) ? $template->custom_fields : [];
-    $selectedType = old('invitation_type', $customFields['invitation_type'] ?? 'web');
-    $selectedPreset = old('design_preset', $customFields['design_preset'] ?? 'midnight_elegant');
-    $selectedFont = old('font', $customFields['font'] ?? 'serif');
-    $accentColor = old('accent_color', $customFields['accent_color'] ?? ($presets['templates'][$selectedPreset]['accent'] ?? '#e8d6b0'));
-    $textColor = old('text_color', $customFields['text_color'] ?? ($presets['templates'][$selectedPreset]['text'] ?? '#f8f4ea'));
-    $namePos = json_decode($template->guest_name_position ?? '{}', true) ?: [];
-    $qrPos = $customFields['qr_position'] ?? [];
-    $nameX = old('guest_name_position_x', $namePos['x'] ?? 50);
-    $nameY = old('guest_name_position_y', $namePos['y'] ?? 68);
-    $qrX = old('qr_position_x', $qrPos['x'] ?? 50);
-    $qrY = old('qr_position_y', $qrPos['y'] ?? 84);
+    $customFields   = is_array($template->custom_fields ?? null) ? $template->custom_fields : [];
+    $selectedType   = old('invitation_type',  $customFields['invitation_type']  ?? 'web');
+    $selectedPreset = old('design_preset',    $customFields['design_preset']    ?? 'midnight_elegant');
+    $selectedFont   = old('font',             $customFields['font']             ?? 'serif');
+    $accentColor    = old('accent_color',     $customFields['accent_color']     ?? '#e8d6b0');
+    $textColor      = old('text_color',       $customFields['text_color']       ?? '#f8f4ea');
+    $namePos        = json_decode($template->guest_name_position ?? '{}', true) ?: [];
+    $qrPos          = $customFields['qr_position'] ?? [];
+    $nameX          = old('guest_name_position_x', $namePos['x'] ?? 50);
+    $nameY          = old('guest_name_position_y', $namePos['y'] ?? 68);
+    $qrX            = old('qr_position_x', $qrPos['x'] ?? 50);
+    $qrY            = old('qr_position_y', $qrPos['y'] ?? 84);
 @endphp
-
-@section('styles')
-    .builder-shell {
-        display: grid;
-        grid-template-columns: minmax(0, 1fr) minmax(300px, 340px);
-        gap: 24px;
-        align-items: start;
-        width: 100%;
-    }
-
-    .builder-fields {
-        min-width: 0;
-    }
-
-    .builder-panel {
-        background: #ffffff;
-        border: 1px solid rgba(214, 211, 209, .75);
-        border-radius: 18px;
-        padding: 24px;
-        box-shadow: 0 8px 24px rgba(28, 25, 23, .04);
-    }
-
-    .theme-grid {
-        display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 16px;
-    }
-
-    .theme-button {
-        position: relative;
-        height: 210px;
-        border: 1px solid #e7e5e4;
-        border-radius: 16px;
-        overflow: hidden;
-        cursor: pointer;
-        transition: border-color .16s ease, box-shadow .16s ease, transform .16s ease;
-        padding: 0;
-        text-align: center;
-        background: transparent;
-    }
-
-    .theme-button:hover {
-        transform: translateY(-1px);
-        border-color: #8b6a50;
-    }
-
-    .theme-button.is-selected {
-        border-color: #7a5d47;
-        box-shadow: 0 0 0 3px rgba(122, 93, 71, .18);
-    }
-
-    .theme-content {
-        position: absolute;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        padding: 22px;
-    }
-
-    .source-button {
-        border: 1px solid #e7e5e4;
-        border-radius: 14px;
-        padding: 18px 20px;
-        text-align: left;
-        background: #fff;
-        cursor: pointer;
-        transition: border-color .16s ease, background .16s ease;
-    }
-
-    .source-button.is-selected {
-        border-color: #7a5d47;
-        background: rgba(122, 93, 71, .06);
-    }
-
-    .phone-frame {
-        position: sticky;
-        top: 16px;
-        width: 100%;
-        max-width: 340px;
-        justify-self: end;
-        background: #050505;
-        border-radius: 28px;
-        padding: 10px;
-        border: 1px solid #1c1917;
-        box-shadow: 0 24px 70px rgba(0, 0, 0, .22);
-    }
-
-    .phone-preview {
-        position: relative;
-        height: 560px;
-        border-radius: 22px;
-        overflow: hidden;
-        background: #111827;
-    }
-
-    .preview-bg,
-    .preview-shade,
-    .preview-canva {
-        position: absolute;
-        inset: 0;
-    }
-
-    .preview-canva {
-        width: 100%;
-        height: 100%;
-        object-fit: cover;
-        display: none;
-    }
-
-    .preview-top,
-    .preview-guest,
-    .preview-qr {
-        position: absolute;
-        z-index: 2;
-        text-align: center;
-    }
-
-    .preview-top {
-        inset-inline: 28px;
-        top: 54px;
-    }
-
-    .preview-guest {
-        width: 82%;
-        transform: translate(-50%, -50%);
-    }
-
-    .preview-qr {
-        transform: translate(-50%, -50%);
-        background: #fff;
-        border-radius: 16px;
-        padding: 12px;
-        box-shadow: 0 20px 50px rgba(0,0,0,.18);
-    }
-
-    @media (max-width: 780px) {
-        .builder-shell { grid-template-columns: 1fr; }
-        .phone-frame {
-            position: relative;
-            top: auto;
-            max-width: 380px;
-            justify-self: center;
-        }
-    }
-
-    @media (max-width: 760px) {
-        .theme-grid { grid-template-columns: 1fr; }
-    }
-@endsection
 
 @section('header')
 <div>
-    <div class="flex items-center gap-2 mb-1">
-        <a href="{{ route('invitation-templates.index', $event) }}" class="text-[#7a5d47] hover:text-[#6a4f3d] text-sm font-bold flex items-center gap-1">
-            <i class="fas fa-arrow-left"></i> Kembali
-        </a>
-        <span class="text-stone-300">/</span>
-        <span class="text-[10px] font-bold text-stone-500 uppercase tracking-widest">{{ $event->title }}</span>
-    </div>
-    <h2 class="serif-font text-3xl text-stone-900 font-bold">{{ $edit ? 'Edit Template' : 'Buat Template Baru' }}</h2>
+    <h2 class="text-xl font-bold" style="color:var(--text-main);">
+        {{ $edit ? 'Ubah Templat' : 'Buat Templat Baru' }}
+    </h2>
+    <p class="text-xs mt-0.5" style="color:var(--text-hint);">{{ $event->title }}</p>
 </div>
-<button form="templateForm" type="submit" class="flex items-center gap-2 px-5 py-2.5 bg-[#7a5d47] text-white rounded-xl hover:bg-[#6a4f3d] transition-colors font-bold shadow-sm">
-    <i class="fas fa-save text-sm"></i> Simpan Template
-</button>
+<div class="flex items-center gap-2">
+    <a href="{{ route('invitation-templates.index', $event) }}" class="btn-outline">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"/>
+        </svg>
+        Kembali
+    </a>
+    <button form="templateForm" type="submit" class="btn-brand">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+        </svg>
+        Simpan Templat
+    </button>
+</div>
 @endsection
 
 @section('content')
-<form id="templateForm" method="POST" enctype="multipart/form-data" action="{{ $edit ? route('invitation-templates.update', [$event, $template]) : route('invitation-templates.store', $event) }}" class="builder-shell">
+<form id="templateForm" method="POST" enctype="multipart/form-data"
+      action="{{ $edit ? route('invitation-templates.update', [$event, $template]) : route('invitation-templates.store', $event) }}"
+      class="grid grid-cols-1 xl:grid-cols-[1fr_440px] gap-6">
     @csrf
-    @if($edit)
-        @method('PUT')
-    @endif
+    @if($edit) @method('PUT') @endif
 
-    <div class="builder-fields space-y-6">
-        <section class="builder-panel">
-            <h3 class="font-bold text-stone-900 mb-4">Informasi Template</h3>
-            <label class="block text-sm font-bold text-stone-700 mb-2">Nama Template</label>
-            <input type="text" name="template_name" value="{{ old('template_name', $template->template_name ?? '') }}" placeholder="Contoh: Rose Modern" class="w-full px-4 py-3 border border-stone-300 rounded-xl focus:ring-2 focus:ring-[#7a5d47] focus:border-transparent" required>
-            <p class="text-xs text-stone-500 mt-3">Judul acara, tanggal, venue, nama tamu, dan QR otomatis dari database.</p>
-        </section>
+    {{-- ── Kolom Kiri: Form ───────────────────────────── --}}
+    <div class="space-y-5">
 
-        <section class="builder-panel">
-            <h3 class="font-bold text-stone-900 mb-4">Sumber Desain</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                <button type="button" class="source-button {{ $selectedType === 'web' ? 'is-selected' : '' }}" data-source="web">
-                    <div class="font-bold text-stone-900">Tema Siap Pakai</div>
-                    <p class="text-sm text-stone-500 mt-1">Full animasi, cover opening, detail, QR, dan RSVP.</p>
-                </button>
-                <button type="button" class="source-button {{ $selectedType === 'image' ? 'is-selected' : '' }}" data-source="image">
-                    <div class="font-bold text-stone-900">Import Canva</div>
-                    <p class="text-sm text-stone-500 mt-1">Upload export Canva lalu atur posisi nama dan QR.</p>
-                </button>
+        {{-- Nama Templat --}}
+        <div class="card p-6">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="w-1 h-4 rounded-full" style="background:var(--brand);"></span>
+                <h3 class="font-bold text-sm" style="color:var(--text-main);">Informasi Templat</h3>
             </div>
-        </section>
+            <label class="form-label">Nama Templat <span style="color:#ef4444;">*</span></label>
+            <input type="text" name="template_name"
+                   value="{{ old('template_name', $template->template_name ?? '') }}"
+                   placeholder="Contoh: Midnight Elegant"
+                   required class="form-input">
+            <p class="text-xs mt-2" style="color:var(--text-hint);">
+                Data acara, tanggal, nama tamu, dan QR otomatis diambil dari database.
+            </p>
+        </div>
 
-        <section class="builder-panel" id="presetPanel">
-            <h3 class="font-bold text-stone-900 mb-4">Pilih Tema</h3>
-            <div class="theme-grid">
+        {{-- Jenis Undangan --}}
+        <div class="card p-6">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="w-1 h-4 rounded-full" style="background:var(--brand);"></span>
+                <h3 class="font-bold text-sm" style="color:var(--text-main);">Sumber Desain</h3>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <label class="block cursor-pointer">
+                    <input type="radio" name="invitation_type" value="web" class="sr-only peer"
+                           {{ $selectedType === 'web' ? 'checked' : '' }}>
+                    <div class="p-4 rounded-xl border transition-all
+                                peer-checked:border-[--brand] peer-checked:shadow-sm"
+                         style="border-color:var(--border);
+                                peer-checked:background:var(--brand-light);">
+                        <p class="font-bold text-sm" style="color:var(--text-main);">Tema Siap Pakai</p>
+                        <p class="text-xs mt-1" style="color:var(--text-hint);">
+                            Animasi cover, section detail, QR, dan RSVP.
+                        </p>
+                    </div>
+                </label>
+                <label class="block cursor-pointer">
+                    <input type="radio" name="invitation_type" value="image" class="sr-only peer"
+                           {{ $selectedType === 'image' ? 'checked' : '' }}>
+                    <div class="p-4 rounded-xl border transition-all"
+                         style="border-color:var(--border);">
+                        <p class="font-bold text-sm" style="color:var(--text-main);">Import Canva</p>
+                        <p class="text-xs mt-1" style="color:var(--text-hint);">
+                            Upload hasil export Canva, atur posisi nama tamu dan QR.
+                        </p>
+                    </div>
+                </label>
+            </div>
+        </div>
+
+        {{-- Pilih Tema (khusus web) --}}
+        <div id="presetPanel" class="card p-6">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="w-1 h-4 rounded-full" style="background:var(--brand);"></span>
+                <h3 class="font-bold text-sm" style="color:var(--text-main);">Pilih Tema</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                 @foreach($presets['templates'] as $key => $preset)
-                    <button type="button"
-                        class="theme-button {{ $selectedPreset === $key ? 'is-selected' : '' }}"
-                        data-theme="{{ $key }}"
-                        data-accent="{{ $preset['accent'] }}"
-                        data-text="{{ $preset['text'] }}"
-                        data-font="{{ $preset['font'] }}"
-                        data-heading="{{ $preset['heading'] }}"
-                        data-background="{{ $preset['background'] }}">
-                        <div class="absolute inset-0" style="{{ $preset['background'] }}"></div>
-                        <div class="theme-content">
+                <label class="block cursor-pointer">
+                    <input type="radio" name="design_preset" value="{{ $key }}"
+                           class="sr-only peer"
+                           data-accent="{{ $preset['accent'] }}"
+                           data-text="{{ $preset['text'] }}"
+                           data-font="{{ $preset['font'] }}"
+                           {{ $selectedPreset === $key ? 'checked' : '' }}>
+                    <div class="rounded-xl overflow-hidden border transition-all
+                                peer-checked:ring-2"
+                         style="border-color:var(--border);
+                                --tw-ring-color:var(--brand);">
+                        {{-- Mini preview tema --}}
+                        <div class="h-28 flex items-center justify-center px-4 text-center"
+                             style="{{ $preset['background'] }}">
                             <div>
-                                <div class="text-[10px] uppercase tracking-widest font-bold" style="color: {{ $preset['accent'] }}">Wedding Invitation</div>
-                                <div class="serif-font text-[28px] mt-3 leading-[1.08]" style="color: {{ $preset['heading'] }}">
-                                    {{ $event->groom_name ?: 'Groom' }}<br>
-                                    <span style="color: {{ $preset['accent'] }}">&amp;</span><br>
-                                    {{ $event->bride_name ?: 'Bride' }}
-                                </div>
-                                <div class="mt-4 text-sm font-bold" style="color: {{ $preset['heading'] }}">{{ $preset['name'] }}</div>
+                                <p style="font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+                                          color:{{ $preset['accent'] }};">Undangan Digital</p>
+                                <p style="font-size:18px; font-weight:700; color:{{ $preset['heading'] }}; margin-top:4px;">
+                                    {{ $event->groom_name ?: 'Acara' }}
+                                    @if($event->bride_name) &amp; {{ $event->bride_name }} @endif
+                                </p>
                             </div>
                         </div>
-                    </button>
+                        <div class="p-3" style="background:var(--card-bg);">
+                            <p class="font-bold text-sm" style="color:var(--text-main);">{{ $preset['name'] }}</p>
+                        </div>
+                    </div>
+                </label>
                 @endforeach
             </div>
-        </section>
+        </div>
 
-        <section class="builder-panel" id="canvaPanel">
-            <h3 class="font-bold text-stone-900 mb-4">Import Desain Canva</h3>
-            <input type="file" name="template_image" accept="image/*" class="block w-full text-sm text-stone-600 file:mr-4 file:py-3 file:px-4 file:rounded-xl file:border-0 file:bg-[#7a5d47] file:text-white file:font-bold hover:file:bg-[#6a4f3d]">
-            @if($template->template_image)
-                <p class="text-xs text-stone-500 mt-3">File saat ini: {{ $template->template_image }}</p>
+        {{-- Upload Canva (khusus image) --}}
+        <div id="canvaPanel" class="card p-6">
+            <div class="flex items-center gap-2 mb-4">
+                <span class="w-1 h-4 rounded-full" style="background:var(--brand);"></span>
+                <h3 class="font-bold text-sm" style="color:var(--text-main);">Import Desain Canva</h3>
+            </div>
+            <input type="file" name="template_image" accept="image/*" class="form-input">
+            @if($template->template_image ?? false)
+            <div class="mt-3 flex items-center gap-3">
+                <img src="{{ asset('storage/' . $template->template_image) }}"
+                     class="w-16 h-16 object-cover rounded-xl" style="border:1px solid var(--border);">
+                <p class="text-xs" style="color:var(--text-hint);">
+                    Gambar saat ini. Upload baru untuk mengganti.
+                </p>
+            </div>
             @endif
-        </section>
+        </div>
 
-        <section class="builder-panel">
-            <h3 class="font-bold text-stone-900 mb-4">Atur Posisi Data Tamu</h3>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                <label class="block">
-                    <span class="text-sm font-bold text-stone-700">Nama Tamu X</span>
-                    <input type="range" name="guest_name_position_x" id="nameX" min="0" max="100" value="{{ $nameX }}" class="w-full mt-2">
-                </label>
-                <label class="block">
-                    <span class="text-sm font-bold text-stone-700">Nama Tamu Y</span>
-                    <input type="range" name="guest_name_position_y" id="nameY" min="0" max="100" value="{{ $nameY }}" class="w-full mt-2">
-                </label>
-                <label class="block">
-                    <span class="text-sm font-bold text-stone-700">QR Code X</span>
-                    <input type="range" name="qr_position_x" id="qrX" min="0" max="100" value="{{ $qrX }}" class="w-full mt-2">
-                </label>
-                <label class="block">
-                    <span class="text-sm font-bold text-stone-700">QR Code Y</span>
-                    <input type="range" name="qr_position_y" id="qrY" min="0" max="100" value="{{ $qrY }}" class="w-full mt-2">
-                </label>
+        {{-- Posisi & Warna --}}
+        <div class="card p-6">
+            <div class="flex items-center gap-2 mb-5">
+                <span class="w-1 h-4 rounded-full" style="background:var(--brand);"></span>
+                <h3 class="font-bold text-sm" style="color:var(--text-main);">Posisi & Warna</h3>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-5 mt-5">
-                <label class="block">
-                    <span class="text-sm font-bold text-stone-700">Warna Aksen</span>
-                    <input type="color" name="accent_color" id="accentColor" value="{{ $accentColor }}" class="w-full h-12 mt-2 rounded-xl border border-stone-200">
-                </label>
-                <label class="block">
-                    <span class="text-sm font-bold text-stone-700">Warna Teks</span>
-                    <input type="color" name="text_color" id="textColor" value="{{ $textColor }}" class="w-full h-12 mt-2 rounded-xl border border-stone-200">
-                </label>
+            <div class="grid grid-cols-2 gap-5 mb-5">
+                @foreach([
+                    ['nameX', 'guest_name_position_x', 'Nama Tamu — Horizontal (X)', $nameX],
+                    ['nameY', 'guest_name_position_y', 'Nama Tamu — Vertikal (Y)',   $nameY],
+                    ['qrX',  'qr_position_x',          'QR Code — Horizontal (X)',   $qrX],
+                    ['qrY',  'qr_position_y',           'QR Code — Vertikal (Y)',     $qrY],
+                ] as [$id, $name, $label, $val])
+                <div>
+                    <div class="flex items-center justify-between mb-2">
+                        <label class="form-label" style="margin:0;">{{ $label }}</label>
+                        <span id="{{ $id }}Val" class="text-xs font-bold"
+                              style="color:var(--brand);">{{ $val }}%</span>
+                    </div>
+                    <input type="range" name="{{ $name }}" id="{{ $id }}"
+                           min="0" max="100" value="{{ $val }}" class="w-full"
+                           oninput="document.getElementById('{{ $id }}Val').textContent = this.value + '%'">
+                </div>
+                @endforeach
             </div>
 
-            <div class="flex flex-wrap gap-4 mt-5">
-                <label class="inline-flex items-center gap-2 text-sm font-bold text-stone-700">
-                    <input type="checkbox" name="include_qr_code" id="includeQr" value="1" class="rounded" {{ old('include_qr_code', $template->exists ? $template->include_qr_code : true) ? 'checked' : '' }}>
-                    Tampilkan QR
+            <div class="grid grid-cols-2 gap-5 mb-5">
+                <div>
+                    <label class="form-label">Warna Aksen</label>
+                    <input type="color" name="accent_color" id="accentColor"
+                           value="{{ $accentColor }}"
+                           class="w-full rounded-xl border h-12"
+                           style="border-color:var(--border);">
+                </div>
+                <div>
+                    <label class="form-label">Warna Teks</label>
+                    <input type="color" name="text_color" id="textColor"
+                           value="{{ $textColor }}"
+                           class="w-full rounded-xl border h-12"
+                           style="border-color:var(--border);">
+                </div>
+            </div>
+
+            <div class="flex flex-wrap gap-5 pt-4" style="border-top:1px solid var(--border);">
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" name="include_qr_code" id="includeQr" value="1"
+                           class="rounded"
+                           {{ old('include_qr_code', $template->exists ? $template->include_qr_code : true) ? 'checked' : '' }}>
+                    <span class="text-sm font-bold" style="color:var(--text-main);">Tampilkan QR Code</span>
                 </label>
-                <label class="inline-flex items-center gap-2 text-sm font-bold text-stone-700">
-                    <input type="checkbox" name="include_map_link" value="1" class="rounded" {{ old('include_map_link', $template->exists ? $template->include_map_link : true) ? 'checked' : '' }}>
-                    Tampilkan Maps
+                <label class="inline-flex items-center gap-2 cursor-pointer">
+                    <input type="checkbox" name="include_map_link" value="1"
+                           class="rounded"
+                           {{ old('include_map_link', $template->exists ? $template->include_map_link : true) ? 'checked' : '' }}>
+                    <span class="text-sm font-bold" style="color:var(--text-main);">Tampilkan Google Maps</span>
                 </label>
             </div>
-        </section>
+        </div>
 
-        <input type="hidden" name="invitation_type" id="invitationTypeInput" value="{{ $selectedType }}">
-        <input type="hidden" name="design_preset" id="designPresetInput" value="{{ $selectedPreset }}">
         <input type="hidden" name="font" id="fontInput" value="{{ $selectedFont }}">
         <input type="hidden" name="qr_position" value="custom">
-        <input type="hidden" name="gjs_html" id="gjsHtml">
-        <input type="hidden" name="gjs_css" id="gjsCss">
+        <input type="hidden" name="gjs_html"       id="gjsHtml">
+        <input type="hidden" name="gjs_css"        id="gjsCss">
         <input type="hidden" name="gjs_components" id="gjsComponents">
     </div>
 
-    <aside class="phone-frame">
-        <div class="phone-preview" id="phonePreview">
-            <div class="preview-bg" id="previewBg"></div>
-            <img id="canvaPreviewImg" class="preview-canva" alt="Preview Canva">
-            <div class="preview-shade" id="previewShade"></div>
-
-            <div class="preview-top">
-                <div class="text-[10px] font-bold uppercase tracking-[0.28em]" style="color: var(--preview-accent)">Wedding Invitation</div>
-                <div class="serif-font text-4xl leading-tight mt-5" style="color: var(--preview-heading)">
-                    {{ $event->groom_name ?: 'Groom' }}<br>
-                    <span style="color: var(--preview-accent)">&amp;</span><br>
-                    {{ $event->bride_name ?: 'Bride' }}
+    {{-- ── Kolom Kanan: Pratinjau ─────────────────────── --}}
+    <aside class="xl:sticky xl:top-6 h-max">
+        <div class="rounded-[2rem] p-3 shadow-2xl" style="background:#1c1917; border:1px solid #292524;">
+            <div style="height:760px; border-radius:1.5rem; overflow:hidden; background:#000; position:relative;">
+                <iframe id="previewFrame" title="Pratinjau Templat"
+                        class="w-full h-full border-0"
+                        style="background:#000;"></iframe>
+                <div id="imagePreview" class="hidden absolute inset-0" style="background:#1c1917;">
+                    <img id="canvaPreviewImg"
+                         class="w-full h-full object-cover"
+                         style="opacity:.75;" alt="Pratinjau Canva">
+                    <div id="previewGuestName"
+                         class="absolute text-center w-[82%] -translate-x-1/2 -translate-y-1/2 text-white drop-shadow-2xl"
+                         style="left:50%; top:68%;">
+                        <div style="font-size:9px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+                                    color:var(--preview-accent, #e8d6b0);">Kepada Yth.</div>
+                        <div style="font-size:26px; font-weight:700; margin-top:4px;">Nama Tamu</div>
+                    </div>
+                    <div id="previewQr"
+                         class="absolute -translate-x-1/2 -translate-y-1/2"
+                         style="left:50%; top:84%; background:white; padding:8px; border-radius:12px;">
+                        <div style="width:72px; height:72px; display:grid; place-items:center;
+                                    font-size:36px; color:#111;">⠿</div>
+                    </div>
                 </div>
-                <div class="mt-8 text-sm font-bold" style="color: var(--preview-text)">
-                    {{ \Carbon\Carbon::parse($event->event_date)->format('d M Y') }}<br>
-                    {{ \Carbon\Carbon::parse($event->event_time)->format('H:i') }} WIB
-                </div>
-            </div>
-
-            <div class="preview-guest" id="previewGuest">
-                <div class="text-[10px] uppercase tracking-widest font-bold" style="color: var(--preview-accent)">Kepada Yth.</div>
-                <div class="serif-font text-3xl font-bold mt-2" style="color: var(--preview-heading)">Nama Tamu</div>
-            </div>
-
-            <div class="preview-qr" id="previewQr">
-                <div class="w-20 h-20 grid place-items-center text-stone-900 text-3xl"><i class="fas fa-qrcode"></i></div>
             </div>
         </div>
+        <p class="text-center text-xs mt-3" style="color:var(--text-hint);">
+            Pratinjau diperbarui otomatis saat mengubah pengaturan
+        </p>
     </aside>
+
 </form>
+@endsection
 
+@push('scripts')
 <script>
-const themes = @json($presets['templates']);
-const phonePreview = document.getElementById('phonePreview');
-const previewBg = document.getElementById('previewBg');
-const previewShade = document.getElementById('previewShade');
-const canvaPreviewImg = document.getElementById('canvaPreviewImg');
-const previewGuest = document.getElementById('previewGuest');
-const previewQr = document.getElementById('previewQr');
-const invitationTypeInput = document.getElementById('invitationTypeInput');
-const designPresetInput = document.getElementById('designPresetInput');
-const fontInput = document.getElementById('fontInput');
-const accentColor = document.getElementById('accentColor');
-const textColor = document.getElementById('textColor');
-const nameX = document.getElementById('nameX');
-const nameY = document.getElementById('nameY');
-const qrX = document.getElementById('qrX');
-const qrY = document.getElementById('qrY');
-const includeQr = document.getElementById('includeQr');
-const canvaInput = document.querySelector('input[name="template_image"]');
+const eventId      = {{ $event->id }};
+const previewFrame = document.getElementById('previewFrame');
+const imagePreview = document.getElementById('imagePreview');
+const canvaImg     = document.getElementById('canvaPreviewImg');
+const guestNameEl  = document.getElementById('previewGuestName');
+const qrEl         = document.getElementById('previewQr');
+const fontInput    = document.getElementById('fontInput');
+const accentColor  = document.getElementById('accentColor');
+const textColor    = document.getElementById('textColor');
+const nameX        = document.getElementById('nameX');
+const nameY        = document.getElementById('nameY');
+const qrX          = document.getElementById('qrX');
+const qrY          = document.getElementById('qrY');
+const includeQr    = document.getElementById('includeQr');
+const canvaInput   = document.querySelector('input[name="template_image"]');
 
-function setSource(type) {
-    invitationTypeInput.value = type;
-    document.querySelectorAll('.source-button').forEach((button) => {
-        button.classList.toggle('is-selected', button.dataset.source === type);
+function selectedType()   { return document.querySelector('input[name="invitation_type"]:checked')?.value  || 'web'; }
+function selectedPreset() { return document.querySelector('input[name="design_preset"]:checked')?.value    || 'midnight_elegant'; }
+
+function syncPanels() {
+    const isImg = selectedType() === 'image';
+    document.getElementById('presetPanel').classList.toggle('hidden', isImg);
+    document.getElementById('canvaPanel').classList.toggle('hidden', !isImg);
+    previewFrame.classList.toggle('hidden', isImg);
+    imagePreview.classList.toggle('hidden', !isImg);
+}
+
+async function updateWebPreview() {
+    try {
+        const res = await fetch(`/events/${eventId}/templates/simple/preview`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'X-CSRF-TOKEN': '{{ csrf_token() }}' },
+            body: JSON.stringify({
+                design_preset:          selectedPreset(),
+                font:                   fontInput.value,
+                accent_color:           accentColor.value,
+                text_color:             textColor.value,
+                guest_name_position_x:  nameX.value,
+                guest_name_position_y:  nameY.value,
+                qr_position_x:          qrX.value,
+                qr_position_y:          qrY.value,
+                include_qr:             includeQr.checked,
+            }),
+        });
+        const data = await res.json();
+        const html = (data.html || '')
+            .replaceAll('[[GUEST_NAME]]', 'Nama Tamu')
+            .replaceAll('[[QR_CODE]]', '<div style="width:96px;height:96px;display:grid;place-items:center;font-size:36px;color:#111;">⠿</div>');
+        previewFrame.srcdoc = html;
+        document.getElementById('gjsHtml').value = data.html;
+    } catch (e) { console.warn('Preview gagal:', e); }
+}
+
+function updateImagePreview() {
+    imagePreview.style.setProperty('--preview-accent', accentColor.value);
+    guestNameEl.style.left = `${nameX.value}%`;
+    guestNameEl.style.top  = `${nameY.value}%`;
+    qrEl.style.left        = `${qrX.value}%`;
+    qrEl.style.top         = `${qrY.value}%`;
+    qrEl.classList.toggle('hidden', !includeQr.checked);
+}
+
+let debounceTimer;
+function updatePreview() {
+    syncPanels();
+    updateImagePreview();
+    if (selectedType() === 'web') {
+        clearTimeout(debounceTimer);
+        debounceTimer = setTimeout(updateWebPreview, 350);
+    }
+}
+
+// Event listeners
+document.querySelectorAll('input[name="design_preset"]').forEach(input => {
+    input.addEventListener('change', () => {
+        if (input.dataset.accent) accentColor.value = input.dataset.accent;
+        if (input.dataset.text)   textColor.value   = input.dataset.text;
+        if (input.dataset.font)   fontInput.value   = input.dataset.font;
+        updatePreview();
     });
-    document.getElementById('presetPanel').hidden = type === 'image';
-    document.getElementById('canvaPanel').hidden = type !== 'image';
-    renderPreview();
-}
-
-function setTheme(key) {
-    const theme = themes[key] || themes.midnight_elegant;
-    designPresetInput.value = key;
-    accentColor.value = theme.accent;
-    textColor.value = theme.text;
-    fontInput.value = theme.font;
-    document.querySelectorAll('.theme-button').forEach((button) => {
-        button.classList.toggle('is-selected', button.dataset.theme === key);
-    });
-    renderPreview();
-}
-
-function renderPreview() {
-    const type = invitationTypeInput.value;
-    const theme = themes[designPresetInput.value] || themes.midnight_elegant;
-    const isDark = ['midnight_elegant', 'night_luxe'].includes(designPresetInput.value);
-
-    phonePreview.style.setProperty('--preview-accent', accentColor.value);
-    phonePreview.style.setProperty('--preview-text', textColor.value);
-    phonePreview.style.setProperty('--preview-heading', theme.heading || '#ffffff');
-
-    previewBg.setAttribute('style', theme.background || 'background: #050607;');
-    previewShade.style.background = isDark
-        ? 'linear-gradient(180deg, rgba(0,0,0,.04), rgba(0,0,0,.56))'
-        : 'linear-gradient(180deg, rgba(255,255,255,.02), rgba(255,255,255,.08))';
-
-    canvaPreviewImg.style.display = type === 'image' && canvaPreviewImg.src ? 'block' : 'none';
-    previewBg.style.display = type === 'image' && canvaPreviewImg.src ? 'none' : 'block';
-
-    previewGuest.style.left = `${nameX.value}%`;
-    previewGuest.style.top = `${nameY.value}%`;
-    previewQr.style.left = `${qrX.value}%`;
-    previewQr.style.top = `${qrY.value}%`;
-    previewQr.hidden = !includeQr.checked;
-}
-
-document.querySelectorAll('.source-button').forEach((button) => {
-    button.addEventListener('click', () => setSource(button.dataset.source));
 });
 
-document.querySelectorAll('.theme-button').forEach((button) => {
-    button.addEventListener('click', () => setTheme(button.dataset.theme));
+document.querySelectorAll('input, select').forEach(el => {
+    el.addEventListener('input',  updatePreview);
+    el.addEventListener('change', updatePreview);
 });
 
-[accentColor, textColor, nameX, nameY, qrX, qrY, includeQr].forEach((input) => {
-    input.addEventListener('input', renderPreview);
-    input.addEventListener('change', renderPreview);
-});
-
-canvaInput.addEventListener('change', (event) => {
-    const file = event.target.files?.[0];
+canvaInput?.addEventListener('change', e => {
+    const file = e.target.files?.[0];
     if (!file) return;
-
     const reader = new FileReader();
-    reader.onload = (e) => {
-        canvaPreviewImg.src = e.target.result;
-        renderPreview();
-    };
+    reader.onload = ev => { canvaImg.src = ev.target.result; updatePreview(); };
     reader.readAsDataURL(file);
 });
 
-setSource(invitationTypeInput.value);
-renderPreview();
+syncPanels();
+updatePreview();
 </script>
+@endpush
 @endsection
