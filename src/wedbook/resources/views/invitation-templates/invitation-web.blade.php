@@ -3,7 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Wedding Invitation - {{ $event->groom_name ?? $event->title }} & {{ $event->bride_name ?? '' }}</title>
+    @php
+        $eventDisplay = \App\Services\SimpleTemplateBuilder::eventDisplay($event);
+    @endphp
+    <title>{{ $eventDisplay['eyebrow'] }} - {{ $eventDisplay['page_title'] }}</title>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
 
     @php
@@ -21,33 +24,33 @@
             ],
             'classic_gold' => [
                 'accent' => '#b4874b',
-                'text' => '#fff7e8',
-                'body' => '#120d08',
-                'panel' => '#261a10',
-                'info' => 'linear-gradient(180deg, #21160d 0%, #3a2817 100%)',
-                'qr' => 'radial-gradient(circle at top, #5c4224, #130d08 72%)',
-                'rsvp' => 'linear-gradient(180deg, #120d08 0%, #2a1b10 100%)',
-                'overlay' => 'rgba(18,13,8,.82)',
+                'text' => '#34251b',
+                'body' => '#fffaf1',
+                'panel' => '#f4e5cf',
+                'info' => 'linear-gradient(180deg, #fffaf1 0%, #f3e5d2 100%)',
+                'qr' => 'linear-gradient(180deg, #f7ebd7 0%, #fffaf1 100%)',
+                'rsvp' => 'linear-gradient(180deg, #fffaf1 0%, #ead7bd 100%)',
+                'overlay' => 'rgba(255,250,241,.22)',
             ],
             'sage_minimal' => [
-                'accent' => '#a9c2a4',
-                'text' => '#f4fff1',
-                'body' => '#07100b',
-                'panel' => '#142018',
-                'info' => 'linear-gradient(180deg, #08110c 0%, #1c2d21 100%)',
-                'qr' => 'radial-gradient(circle at top, #334d38, #07100b 72%)',
-                'rsvp' => 'linear-gradient(180deg, #07100b 0%, #17261b 100%)',
-                'overlay' => 'rgba(7,16,11,.82)',
+                'accent' => '#6f8a72',
+                'text' => '#243128',
+                'body' => '#f7fbf5',
+                'panel' => '#dbe7d5',
+                'info' => 'linear-gradient(180deg, #f7fbf5 0%, #dbe7d5 100%)',
+                'qr' => 'linear-gradient(180deg, #e9f2e4 0%, #f7fbf5 100%)',
+                'rsvp' => 'linear-gradient(180deg, #f7fbf5 0%, #dbe7d5 100%)',
+                'overlay' => 'rgba(247,251,245,.22)',
             ],
             'rose_modern' => [
-                'accent' => '#f1a7ae',
-                'text' => '#fff5f6',
-                'body' => '#14090b',
-                'panel' => '#2a1116',
-                'info' => 'linear-gradient(180deg, #170a0d 0%, #351820 100%)',
-                'qr' => 'radial-gradient(circle at top, #5a2630, #14090b 72%)',
-                'rsvp' => 'linear-gradient(180deg, #14090b 0%, #2a1116 100%)',
-                'overlay' => 'rgba(20,9,11,.82)',
+                'accent' => '#be6f75',
+                'text' => '#3b2326',
+                'body' => '#fff7f7',
+                'panel' => '#f4d6d8',
+                'info' => 'linear-gradient(180deg, #fff7f7 0%, #f4d6d8 100%)',
+                'qr' => 'linear-gradient(180deg, #f9e2e4 0%, #fff7f7 100%)',
+                'rsvp' => 'linear-gradient(180deg, #fff7f7 0%, #f4d6d8 100%)',
+                'overlay' => 'rgba(255,247,247,.22)',
             ],
             'night_luxe' => [
                 'accent' => '#d6b56d',
@@ -70,8 +73,6 @@
         $qrPosX = $qrPos['x'] ?? 50;
         $qrPosY = $qrPos['y'] ?? 84;
         $heroImage = $template->template_image ? asset('storage/' . $template->template_image) : ($event->cover_image ? asset('storage/' . $event->cover_image) : null);
-        $groom = $event->groom_name ?: 'Groom';
-        $bride = $event->bride_name ?: 'Bride';
         $eventDate = \Carbon\Carbon::parse($event->event_date)->translatedFormat('d F Y');
         $eventTime = \Carbon\Carbon::parse($event->event_time)->format('H:i') . ' WIB';
     @endphp
@@ -130,7 +131,7 @@
             z-index: 50;
             display: grid;
             grid-template-columns: 1fr minmax(360px, 34vw);
-            background: #000;
+            background: var(--ink);
             transition: transform 1s cubic-bezier(.77, 0, .18, 1), opacity .7s ease;
         }
 
@@ -185,7 +186,7 @@
                 @if($heroImage)
                     url("{{ $heroImage }}")
                 @else
-                    radial-gradient(circle at 50% 45%, rgba(255,255,255,.18), transparent 34%)
+                    var(--info-bg)
                 @endif;
             background-size: cover;
             background-position: center;
@@ -263,7 +264,7 @@
                 @if($heroImage)
                     url("{{ $heroImage }}")
                 @else
-                    radial-gradient(circle at 50% 35%, rgba(72,91,104,.75), #050607 64%)
+                    var(--info-bg)
                 @endif;
             background-size: cover;
             background-position: center;
@@ -295,11 +296,16 @@
         }
 
         .couple {
-            font-size: clamp(42px, 10vw, 92px);
+            font-size: clamp(38px, 8vw, 82px);
             line-height: .98;
             margin: 0;
             text-shadow: 0 14px 55px rgba(0,0,0,.82);
+            max-width: 860px;
+            overflow-wrap: anywhere;
         }
+
+        .couple span { display: block; }
+        .couple .amp { color: var(--accent); }
 
         .date {
             margin-top: 24px;
@@ -499,16 +505,16 @@
         <div class="cover-stage">
             <div class="stars"></div>
             <div class="cover-title">
-                <p>Wedding Invitation</p>
-                <h1 class="serif">{{ $groom }} &amp; {{ $bride }}</h1>
+                <p>{{ $eventDisplay['eyebrow'] }}</p>
+                <h1 class="serif">{{ $eventDisplay['page_title'] }}</h1>
             </div>
         </div>
 
         <div class="cover-phone">
             <div class="phone-bg"></div>
             <div class="phone-hero">
-                <p>Wedding Invitation</p>
-                <h1 class="serif">{{ $groom }} &amp; {{ $bride }}</h1>
+                <p>{{ $eventDisplay['eyebrow'] }}</p>
+                <h1 class="serif">{{ $eventDisplay['page_title'] }}</h1>
                 <p style="margin-top: 14px;">{{ $eventDate }}</p>
                 <div class="spacer"></div>
                 <div class="guest-cover">
@@ -526,8 +532,12 @@
     <main class="main" id="invitationContent">
         <section class="hero">
             <div class="hero-card reveal">
-                <div class="eyebrow">Wedding Invitation</div>
-                <h1 class="couple serif">{{ $groom }}<br>&amp;<br>{{ $bride }}</h1>
+                <div class="eyebrow">{{ $eventDisplay['eyebrow'] }}</div>
+                <h1 class="couple serif">
+                    @foreach($eventDisplay['title_lines'] as $line)
+                        <span class="{{ $line === '&' ? 'amp' : '' }}">{{ $line }}</span>
+                    @endforeach
+                </h1>
                 <div class="date">{{ $eventDate }}</div>
             </div>
         </section>

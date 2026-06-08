@@ -1,0 +1,79 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Event;
+use App\Models\Guest;
+use Illuminate\Support\Facades\Auth;
+use Illuminate\Http\Request;
+
+class LaporanController extends Controller
+{
+    public function index(Request $request)
+    {
+        $user = Auth::user();
+
+        // ── Semua event milik user ─────────────────────────────
+        $events = Event::where('user_id', $user->id)
+            ->withCount([
+                'guests',
+                'guests as checked_in_count' => fn($q) => $q->where('check_in_status', true),
+                'guests as souvenir_count'    => fn($q) => $q->where('souvenir_taken', true),
+            ])
+            ->latest()
+            ->get();
+
+        // ── Statistik global ───────────────────────────────────
+        $totalEvents    = $events->count();
+        $totalGuests    = $events->sum('guests_count');
+        $totalCheckedIn = $events->sum('checked_in_count');
+        $totalSouvenir  = $events->sum('souvenir_count');
+        $attendRate     = $totalGuests > 0 ? round(($totalCheckedIn / $totalGuests) * 100) : 0;
+        $souvenirRate   = $totalGuests > 0 ? round(($totalSouvenir  / $totalGuests) * 100) : 0;
+
+        // ── Tren per bulan (12 bulan terakhir) ────────────────
+        $trendData = [];
+        for ($i = 11; $i >= 0; $i--) {
+            $month = now()->subMonths($i);
+            $monthEvents = Event::where('user_id', $user->id)
+                ->whereYear('event_date', $month->year)
+                ->whereMonth('event_date', $month->month)
+                ->withCount('guests')
+                ->get();
+
+            $trendData[] = [
+                'bulan'       => $month->locale('id')->translatedFormat('M Y'),
+                'total_acara' => $monthEvents->count(),
+                'total_tamu'  => $monthEvents->sum('guests_count'),
+            ];
+        }
+
+        // ── Event yang dipilih untuk detail (opsional) ────────
+        $selectedEventId = $request->get('event_id');
+        $selectedEvent   = null;
+        $detailGuests    = collect();
+
+        if ($selectedEventId) {
+            $selectedEvent = Event::where('user_id', $user->id)
+                ->where('id', $selectedEventId)
+                ->firstOrFail();
+
+            $detailGuests = Guest::where('event_id', $selectedEventId)
+                ->orderBy('name')
+                ->get();
+        }
+
+        return view('laporan.index', compact(
+            'events',
+            'totalEvents',
+            'totalGuests',
+            'totalCheckedIn',
+            'totalSouvenir',
+            'attendRate',
+            'souvenirRate',
+            'trendData',
+            'selectedEvent',
+            'detailGuests'
+        ));
+    }
+}

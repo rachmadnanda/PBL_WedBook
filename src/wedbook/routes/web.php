@@ -16,6 +16,7 @@ use App\Models\Event;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\LaporanController;
 
 // Landing Page
 Route::get('/', [LandingController::class, 'index'])->name('landing');
@@ -32,6 +33,7 @@ Route::middleware(['auth'])->group(function () {
 
     // Settings (profile)
     Route::get('/settings', [ProfileController::class, 'edit'])->name('settings');
+    Route::view('/help', 'help.index')->name('help.index');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -87,7 +89,7 @@ Route::middleware(['auth'])->group(function () {
         });
 
         // Scanner Management (Admin/Super Admin only)
-        Route::prefix('admin/scanners')->name('admin.scanners.')->group(function () {
+        Route::prefix('scanners')->name('scanners.')->group(function () {
             Route::get('/', [ScannerManagementController::class, 'index'])->name('index');
             Route::get('/create', [ScannerManagementController::class, 'create'])->name('create');
             Route::post('/', [ScannerManagementController::class, 'store'])->name('store');
@@ -141,3 +143,7 @@ Route::middleware(['auth', 'role:super_admin'])->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+// Laporan
+Route::get('/laporan', [LaporanController::class, 'index'])->name('laporan.index');
+Route::get('/laporan/export/excel', [LaporanController::class, 'exportExcel'])->name('laporan.export.excel');

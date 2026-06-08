@@ -29,6 +29,14 @@ class TestDataSeeder extends Seeder
         // Check if event already exists for this admin
         $existingEvent = Event::where('user_id', $admin->id)->first();
         if ($existingEvent) {
+            // Assign scanner to this event
+            $scanner = User::where('email', 'user@gmail.com')->first();
+            if ($scanner) {
+                EventScanner::firstOrCreate([
+                    'event_id' => $existingEvent->id,
+                    'user_id' => $scanner->id,
+                ]);
+            }
             return; // Event already created, skip
         }
 
