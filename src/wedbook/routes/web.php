@@ -33,6 +33,7 @@ Route::middleware(['auth'])->group(function () {
 
     // Settings (profile)
     Route::get('/settings', [ProfileController::class, 'edit'])->name('settings');
+    Route::view('/help', 'help.index')->name('help.index');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');

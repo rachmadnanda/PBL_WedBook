@@ -18,12 +18,16 @@
 @endphp
 
 @section('styles')
-<style>
     .builder-shell {
         display: grid;
-        grid-template-columns: minmax(0, 1fr) 420px;
-        gap: 32px;
+        grid-template-columns: minmax(0, 1fr) minmax(300px, 340px);
+        gap: 24px;
         align-items: start;
+        width: 100%;
+    }
+
+    .builder-fields {
+        min-width: 0;
     }
 
     .builder-panel {
@@ -88,18 +92,21 @@
 
     .phone-frame {
         position: sticky;
-        top: 0;
+        top: 16px;
+        width: 100%;
+        max-width: 340px;
+        justify-self: end;
         background: #050505;
-        border-radius: 34px;
-        padding: 14px;
+        border-radius: 28px;
+        padding: 10px;
         border: 1px solid #1c1917;
         box-shadow: 0 24px 70px rgba(0, 0, 0, .22);
     }
 
     .phone-preview {
         position: relative;
-        height: 670px;
-        border-radius: 26px;
+        height: 560px;
+        border-radius: 22px;
         overflow: hidden;
         background: #111827;
     }
@@ -144,15 +151,19 @@
         box-shadow: 0 20px 50px rgba(0,0,0,.18);
     }
 
-    @media (max-width: 1200px) {
+    @media (max-width: 780px) {
         .builder-shell { grid-template-columns: 1fr; }
-        .phone-frame { position: relative; }
+        .phone-frame {
+            position: relative;
+            top: auto;
+            max-width: 380px;
+            justify-self: center;
+        }
     }
 
     @media (max-width: 760px) {
         .theme-grid { grid-template-columns: 1fr; }
     }
-</style>
 @endsection
 
 @section('header')
@@ -178,7 +189,7 @@
         @method('PUT')
     @endif
 
-    <div class="space-y-6">
+    <div class="builder-fields space-y-6">
         <section class="builder-panel">
             <h3 class="font-bold text-stone-900 mb-4">Informasi Template</h3>
             <label class="block text-sm font-bold text-stone-700 mb-2">Nama Template</label>

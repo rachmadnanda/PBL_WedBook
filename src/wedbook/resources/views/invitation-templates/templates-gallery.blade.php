@@ -78,19 +78,19 @@
                                 <img src="{{ asset('storage/' . $template->template_image) }}" alt="{{ $template->template_name }}" class="w-full h-full object-cover">
                             @else
                                 <div class="absolute inset-0" style="{{ $theme['background'] }}"></div>
-                                <div class="absolute inset-0 bg-gradient-to-b from-black/0 via-black/5 to-black/45"></div>
-                                <div class="absolute inset-x-0 top-8 text-center px-5">
+                                <div class="absolute inset-0 bg-gradient-to-b from-black/0 via-black/5 to-black/55"></div>
+                                <div class="absolute inset-x-0 top-9 text-center px-5">
                                     <div class="text-[9px] uppercase tracking-[0.24em] font-bold" style="color: {{ $accent }}">Wedding Invitation</div>
-                                    <h4 class="serif-font text-3xl leading-tight mt-4" style="color: {{ $heading }};">
+                                </div>
+                                <div class="absolute inset-x-0 top-[48%] -translate-y-1/2 text-center px-8">
+                                    <h4 class="serif-font text-[34px] leading-[1.16]" style="color: {{ $heading }};">
                                         {{ $event->groom_name ?: 'Groom' }}<br>
                                         <span style="color: {{ $accent }}">&amp;</span><br>
                                         {{ $event->bride_name ?: 'Bride' }}
                                     </h4>
-                                    <p class="text-xs font-bold mt-4" style="color: {{ $theme['text'] ?? '#ffffff' }}">{{ \Carbon\Carbon::parse($event->event_date)->format('d M Y') }}</p>
                                 </div>
-                                <div class="absolute bottom-5 left-1/2 -translate-x-1/2 text-center w-[80%]">
-                                    <div class="text-[8px] uppercase tracking-widest font-bold" style="color: {{ $accent }}">Kepada Yth.</div>
-                                    <div class="serif-font text-xl font-bold drop-shadow" style="color: {{ $heading }}">Nama Tamu</div>
+                                <div class="absolute inset-x-0 bottom-8 text-center px-8">
+                                    <p class="text-xs font-bold tracking-[0.12em]" style="color: {{ $theme['text'] ?? '#ffffff' }}">{{ \Carbon\Carbon::parse($event->event_date)->format('d M Y') }}</p>
                                 </div>
                             @endif
                             <div class="absolute top-3 right-3">
