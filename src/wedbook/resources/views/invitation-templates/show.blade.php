@@ -15,6 +15,9 @@
     </style>
 </head>
 <body class="min-h-screen py-8 px-4">
+    @php
+        $eventDisplay = \App\Services\SimpleTemplateBuilder::eventDisplay($event);
+    @endphp
     <div class="max-w-2xl mx-auto">
         <!-- Header -->
         <div class="text-center mb-8 no-print">
@@ -39,15 +42,11 @@
 
                     <!-- Main Text -->
                     <div class="mb-10">
-                        <p class="text-sm tracking-widest uppercase opacity-75 mb-4">Together with their parents</p>
+                        <p class="text-sm tracking-widest uppercase opacity-75 mb-4">{{ $eventDisplay['eyebrow'] }}</p>
                         <h1 class="text-5xl font-bold mb-4">
-                            <span style="color: {{ $template->accent_color }}">{{ $event->groom_name ?? 'Groom' }}</span>
+                            <span style="color: {{ $template->accent_color }}">{{ $eventDisplay['page_title'] }}</span>
                         </h1>
-                        <p class="text-3xl opacity-75">&</p>
-                        <h1 class="text-5xl font-bold mt-4">
-                            <span style="color: {{ $template->accent_color }}">{{ $event->bride_name ?? 'Bride' }}</span>
-                        </h1>
-                        <p class="text-xl mt-6 opacity-90">Request the honour of your presence</p>
+                        <p class="text-xl mt-6 opacity-90">Mengundang Anda untuk hadir</p>
                     </div>
 
                     <!-- Invitation Message -->

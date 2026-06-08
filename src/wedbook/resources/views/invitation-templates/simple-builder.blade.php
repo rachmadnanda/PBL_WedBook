@@ -15,6 +15,7 @@
     $nameY = old('guest_name_position_y', $namePos['y'] ?? 68);
     $qrX = old('qr_position_x', $qrPos['x'] ?? 50);
     $qrY = old('qr_position_y', $qrPos['y'] ?? 84);
+    $eventDisplay = \App\Services\SimpleTemplateBuilder::eventDisplay($event);
 @endphp
 
 @section('styles')
@@ -226,11 +227,15 @@
                         <div class="absolute inset-0" style="{{ $preset['background'] }}"></div>
                         <div class="theme-content">
                             <div>
-                                <div class="text-[10px] uppercase tracking-widest font-bold" style="color: {{ $preset['accent'] }}">Wedding Invitation</div>
-                                <div class="serif-font text-[28px] mt-3 leading-[1.08]" style="color: {{ $preset['heading'] }}">
-                                    {{ $event->groom_name ?: 'Groom' }}<br>
-                                    <span style="color: {{ $preset['accent'] }}">&amp;</span><br>
-                                    {{ $event->bride_name ?: 'Bride' }}
+                                <div class="text-[10px] uppercase tracking-widest font-bold" style="color: {{ $preset['accent'] }}">{{ $eventDisplay['eyebrow'] }}</div>
+                                <div class="serif-font text-[25px] mt-3 leading-[1.12]" style="color: {{ $preset['heading'] }}">
+                                    @foreach($eventDisplay['title_lines'] as $line)
+                                        @if($line === '&')
+                                            <span style="color: {{ $preset['accent'] }}">&amp;</span><br>
+                                        @else
+                                            {{ $line }}@if(!$loop->last)<br>@endif
+                                        @endif
+                                    @endforeach
                                 </div>
                                 <div class="mt-4 text-sm font-bold" style="color: {{ $preset['heading'] }}">{{ $preset['name'] }}</div>
                             </div>
@@ -308,11 +313,15 @@
             <div class="preview-shade" id="previewShade"></div>
 
             <div class="preview-top">
-                <div class="text-[10px] font-bold uppercase tracking-[0.28em]" style="color: var(--preview-accent)">Wedding Invitation</div>
-                <div class="serif-font text-4xl leading-tight mt-5" style="color: var(--preview-heading)">
-                    {{ $event->groom_name ?: 'Groom' }}<br>
-                    <span style="color: var(--preview-accent)">&amp;</span><br>
-                    {{ $event->bride_name ?: 'Bride' }}
+                <div class="text-[10px] font-bold uppercase tracking-[0.28em]" style="color: var(--preview-accent)">{{ $eventDisplay['eyebrow'] }}</div>
+                <div class="serif-font text-3xl leading-tight mt-5" style="color: var(--preview-heading)">
+                    @foreach($eventDisplay['title_lines'] as $line)
+                        @if($line === '&')
+                            <span style="color: var(--preview-accent)">&amp;</span><br>
+                        @else
+                            {{ $line }}@if(!$loop->last)<br>@endif
+                        @endif
+                    @endforeach
                 </div>
                 <div class="mt-8 text-sm font-bold" style="color: var(--preview-text)">
                     {{ \Carbon\Carbon::parse($event->event_date)->format('d M Y') }}<br>
