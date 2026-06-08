@@ -53,8 +53,11 @@ Route::middleware(['auth'])->group(function () {
         Route::get('/events/{event}/export/guest-list', [ExportController::class, 'guestListCsv'])->name('export.guest-list');
         Route::get('/events/{event}/export/guest-list-excel', [ExportController::class, 'guestListExcel'])->name('export.guest-list-excel');
         Route::get('/events/{event}/export/checkin-report', [ExportController::class, 'checkInReportCsv'])->name('export.checkin-report');
+        Route::get('/events/{event}/export/checkin-report/pdf', [ExportController::class, 'checkInReportPdf'])->name('export.checkin-report-pdf');
         Route::get('/events/{event}/export/souvenir-report', [ExportController::class, 'souvenirReportCsv'])->name('export.souvenir-report');
         Route::get('/events/{event}/export/comprehensive', [ExportController::class, 'comprehensiveReportCsv'])->name('export.comprehensive');
+        Route::get('/events/{event}/export/comprehensive/pdf', [ExportController::class, 'comprehensiveReportPdf'])->name('export.comprehensive-pdf');
+        Route::get('/reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
 
         // Monitoring dashboard
         Route::get('/events/{event}/monitor', function ($id) {

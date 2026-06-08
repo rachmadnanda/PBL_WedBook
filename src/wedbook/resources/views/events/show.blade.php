@@ -77,13 +77,19 @@
                         Guest List (Excel)
                     </a>
                     <a href="{{ route('export.checkin-report', $event) }}" class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-xl text-sm text-center font-bold transition">
-                        Check-in Report
+                        Check-in Report (CSV)
+                    </a>
+                    <a href="{{ route('export.checkin-report-pdf', $event) }}" class="bg-blue-900 hover:bg-blue-950 text-white px-4 py-2 rounded-xl text-sm text-center font-bold transition">
+                        Check-in Report (PDF)
                     </a>
                     <a href="{{ route('export.souvenir-report', $event) }}" class="bg-purple-600 hover:bg-purple-700 text-white px-4 py-2 rounded-xl text-sm text-center font-bold transition">
-                        Souvenir Report
+                        Souvenir Report (CSV)
                     </a>
-                    <a href="{{ route('export.comprehensive', $event) }}" class="bg-[#7a5d47] hover:bg-[#6a4f3d] text-white px-4 py-2 rounded-xl text-sm text-center font-bold transition col-span-2">
-                        Full Report (All Data)
+                    <a href="{{ route('export.comprehensive', $event) }}" class="bg-[#7a5d47] hover:bg-[#6a4f3d] text-white px-4 py-2 rounded-xl text-sm text-center font-bold transition">
+                        Full Report (CSV)
+                    </a>
+                    <a href="{{ route('export.comprehensive-pdf', $event) }}" class="bg-[#4b6c30] hover:bg-[#3f5a28] text-white px-4 py-2 rounded-xl text-sm text-center font-bold transition col-span-2">
+                        Full Report (PDF)
                     </a>
                 </div>
             </div>

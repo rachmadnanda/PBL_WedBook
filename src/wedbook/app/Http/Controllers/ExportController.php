@@ -6,6 +6,7 @@ use App\Models\Event;
 use App\Models\Guest;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Barryvdh\DomPDF\Facade\Pdf;
 use Maatwebsite\Excel\Facades\Excel;
 
 class ExportController extends Controller
@@ -85,7 +86,26 @@ class ExportController extends Controller
     }
 
     /**
-     * Export souvenir distribution report to CSV
+     * Export check-in report to PDF
+     */
+    public function checkInReportPdf($eventId)
+    {
+        $event = Event::findOrFail($eventId);
+        $this->authorize('view', $event);
+
+        $guests = $event->guests()
+            ->where('check_in_status', true)
+            ->orderBy('check_in_at', 'desc')
+            ->get();
+
+        $pdf = Pdf::loadView('reports.pdf.checkin-report', compact('event', 'guests'));
+        $filename = "check-in-report-{$event->slug}-" . now()->format('YmdHis') . ".pdf";
+
+        return $pdf->download($filename);
+    }
+
+    /**
+     * Export souvenir distribution report to PDF
      */
     public function souvenirReportCsv($eventId)
     {
@@ -173,6 +193,26 @@ class ExportController extends Controller
 
             fclose($handle);
         }, $filename, ['Content-Type' => 'text/csv']);
+    }
+
+    /**
+     * Export comprehensive report to PDF
+     */
+    public function comprehensiveReportPdf($eventId)
+    {
+        $event = Event::findOrFail($eventId);
+        $this->authorize('view', $event);
+
+        $guests = $event->guests()->orderBy('name')->get();
+        $totalGuests = $guests->count();
+        $checkedIn = $guests->where('check_in_status', true)->count();
+        $souvenirGiven = $guests->where('souvenir_taken', true)->count();
+        $attendanceRate = $totalGuests > 0 ? round(($checkedIn / $totalGuests) * 100, 2) : 0;
+
+        $pdf = Pdf::loadView('reports.pdf.comprehensive-report', compact('event', 'guests', 'totalGuests', 'checkedIn', 'souvenirGiven', 'attendanceRate'));
+        $filename = "comprehensive-report-{$event->slug}-" . now()->format('YmdHis') . ".pdf";
+
+        return $pdf->download($filename);
     }
 
     /**
