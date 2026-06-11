@@ -200,12 +200,13 @@
                             @php
                                 $rsvp = $guest->rsvp()->first();
                                 $waNumber = preg_replace('/[^0-9]/', '', $guest->phone);
-                                if(str_starts_with($waNumber, '0')) {
+                                if (str_starts_with($waNumber, '0')) {
                                     $waNumber = '62' . substr($waNumber, 1);
+                                } elseif (str_starts_with($waNumber, '8')) {
+                                    $waNumber = '62' . $waNumber;
                                 }
-                                $invitationLink = route('invitation.show', [$event->slug, $guest->id]) . '?template_id=__TEMPLATE_ID__';
+                                $invitationLink = route('invitation.show', [$event->slug, $guest->id, 'template_id' => '__TEMPLATE_ID__']);
                                 $message = "Halo {$guest->name},\n\nKami mengundang Anda untuk hadir di acara {$event->title}.\n\nSilakan lihat detail undangan dan konfirmasi kehadiran (RSVP) Anda melalui tautan berikut:\n{$invitationLink}\n\nTerima kasih!";
-                                $waLink = "https://wa.me/{$waNumber}?text=" . urlencode($message);
                             @endphp
                             <tr class="hover:bg-stone-50/50">
                                 <td class="px-4 py-3 font-bold text-stone-900">{{ $guest->name }}</td>
@@ -225,7 +226,9 @@
                                 </td>
                                 <td class="px-4 py-3 text-right">
                                     <div class="flex justify-end gap-2">
-                                        <a href="#" class="wa-btn px-3 py-1.5 bg-green-500 hover:bg-green-600 text-white rounded-lg text-xs font-bold transition shadow-sm flex items-center gap-1" data-link-template="{{ $waLink }}">
+                                        <a href="#" target="_blank" class="wa-btn px-3 py-1.5 bg-green-500 hover:bg-green-600 text-white rounded-lg text-xs font-bold transition shadow-sm flex items-center gap-1"
+                                           data-phone="{{ $waNumber }}"
+                                           data-message="{{ $message }}">
                                             <i class="fab fa-whatsapp"></i> WA
                                         </a>
                                         <a href="#" class="pdf-btn px-3 py-1.5 bg-white hover:bg-stone-50 border border-stone-200 text-stone-700 rounded-lg text-xs font-bold transition shadow-sm flex items-center gap-1" data-guest-id="{{ $guest->id }}">
@@ -265,11 +268,13 @@ function openBroadcastModal(templateId, templateName) {
     
     // Update all WA links to open in new tab
     document.querySelectorAll('.wa-btn').forEach(btn => {
-        btn.onclick = function(e) {
-            e.preventDefault();
-            const link = this.getAttribute('data-link-template').replace('__TEMPLATE_ID__', templateId);
-            window.open(link, '_blank');
-        };
+        let phone = btn.getAttribute('data-phone');
+        let message = btn.getAttribute('data-message');
+        let finalMessage = message.replace('__TEMPLATE_ID__', templateId);
+        let waLink = `https://api.whatsapp.com/send?phone=${phone}&text=` + encodeURIComponent(finalMessage);
+        
+        btn.href = waLink;
+        btn.onclick = null;
     });
 }
 

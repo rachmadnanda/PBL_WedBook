@@ -12,9 +12,15 @@ class LaporanController extends Controller
     public function index(Request $request)
     {
         $user = Auth::user();
+        $isSuperAdmin = $user->role === 'super_admin';
 
         // ── Semua event milik user ─────────────────────────────
-        $events = Event::where('user_id', $user->id)
+        $eventsQuery = Event::query()->with('user');
+        if (!$isSuperAdmin) {
+            $eventsQuery->where('user_id', $user->id);
+        }
+
+        $events = $eventsQuery
             ->withCount([
                 'guests',
                 'guests as checked_in_count' => fn($q) => $q->where('check_in_status', true),
@@ -35,9 +41,16 @@ class LaporanController extends Controller
         $trendData = [];
         for ($i = 11; $i >= 0; $i--) {
             $month = now()->subMonths($i);
-            $monthEvents = Event::where('user_id', $user->id)
+            
+            $monthEventsQuery = Event::query()
                 ->whereYear('event_date', $month->year)
-                ->whereMonth('event_date', $month->month)
+                ->whereMonth('event_date', $month->month);
+
+            if (!$isSuperAdmin) {
+                $monthEventsQuery->where('user_id', $user->id);
+            }
+
+            $monthEvents = $monthEventsQuery
                 ->withCount('guests')
                 ->get();
 
@@ -54,13 +67,29 @@ class LaporanController extends Controller
         $detailGuests    = collect();
 
         if ($selectedEventId) {
-            $selectedEvent = Event::where('user_id', $user->id)
-                ->where('id', $selectedEventId)
-                ->firstOrFail();
+            $selectedEventQuery = Event::query()->where('id', $selectedEventId);
+            if (!$isSuperAdmin) {
+                $selectedEventQuery->where('user_id', $user->id);
+            }
+
+            $selectedEvent = $selectedEventQuery->firstOrFail();
 
             $detailGuests = Guest::where('event_id', $selectedEventId)
                 ->orderBy('name')
                 ->get();
+        }
+
+        if ($isSuperAdmin) {
+            return view('superadmin.laporan', compact(
+                'events',
+                'totalEvents',
+                'totalGuests',
+                'totalCheckedIn',
+                'totalSouvenir',
+                'attendRate',
+                'souvenirRate',
+                'trendData'
+            ));
         }
 
         return view('laporan.index', compact(

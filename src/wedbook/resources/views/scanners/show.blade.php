@@ -226,8 +226,9 @@
                                     </span>
                                 </td>
                                 <td class="text-center">
-                                    <span class="badge" style="background:{{ $log->scan_type === 'check-in' ? '#d1fae5' : '#fef3c7' }};
-                                                             color:{{ $log->scan_type === 'check-in' ? '#065f46' : '#92400e' }};">
+                                    <span class="badge"
+                                        style="background:{{ $log->scan_type === 'check-in' ? '#d1fae5' : '#fef3c7' }};
+                                                                                     color:{{ $log->scan_type === 'check-in' ? '#065f46' : '#92400e' }};">
                                         {{ $log->scan_type === 'check-in' ? 'Lapor Masuk' : 'Suvenir' }}
                                     </span>
                                 </td>

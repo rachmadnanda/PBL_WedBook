@@ -39,6 +39,7 @@ const client = new Client({
     dataPath: './sessions',
   }),
   puppeteer: {
+    executablePath: 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
     headless: false,
     args: ['--no-sandbox', '--disable-setuid-sandbox'],
   },
