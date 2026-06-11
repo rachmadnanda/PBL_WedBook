@@ -27,6 +27,8 @@
         $titleLower = strtolower($event->title);
         if ($event->cover_image) {
             $imgUrl = asset('storage/' . $event->cover_image);
+        } elseif ($event->activeTemplate() && $event->activeTemplate()->template_image) {
+            $imgUrl = asset('storage/' . $event->activeTemplate()->template_image);
         } elseif (str_contains($titleLower, 'nikah') || str_contains($titleLower, 'wedding') || str_contains($titleLower, 'kawin')) {
             $imgUrl = 'https://images.unsplash.com/photo-1519741497674-611481863552?w=500&h=400&fit=crop';
         } elseif (str_contains($titleLower, 'wisuda') || str_contains($titleLower, 'graduation') || str_contains($titleLower, 'kelulusan')) {
