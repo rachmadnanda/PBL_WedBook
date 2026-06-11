@@ -124,10 +124,10 @@ return [
         |
         */
         'csv'          => [
-            'delimiter'        => '',
-            'enclosure'        => '"',
-            'escape_character' => '\\',
-            'contiguous'       => false,
+            'delimiter'                => ',',
+            'enclosure'                => '"',
+            'escape_character'         => '\\',
+            'contiguous'               => false,
             'input_encoding'   => Csv::GUESS_ENCODING,
         ],
 

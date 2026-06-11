@@ -31,8 +31,18 @@ class Event extends Model
     protected static function boot()
     {
         parent::boot();
+
         static::creating(function ($event) {
             $event->slug = Str::slug($event->title . '-' . Str::random(5));
+        });
+
+        static::deleting(function (Event $event) {
+            // Delete scanner users assigned only to this event
+            $event->eventScanners()->with('user')->get()->each(function ($es) {
+                if ($es->user) {
+                    $es->user->delete();
+                }
+            });
         });
     }
 
