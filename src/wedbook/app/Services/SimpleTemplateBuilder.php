@@ -47,7 +47,6 @@ class SimpleTemplateBuilder
     {
         $templates = self::getTemplates();
         $fonts = self::getFonts();
-        $colors = self::getColors();
 
         $presetKey = $config['design_preset'] ?? 'midnight_elegant';
         $preset = $templates[$presetKey] ?? $templates['midnight_elegant'];
@@ -57,22 +56,30 @@ class SimpleTemplateBuilder
         $accent = self::cleanColor($config['accent_color'] ?? $preset['accent']);
         $textColor = self::cleanColor($config['text_color'] ?? $preset['text']);
         $nameX = self::percentage($config['guest_name_position_x'] ?? 50);
-        $nameY = self::percentage($config['guest_name_position_y'] ?? 62);
+        $nameY = self::percentage($config['guest_name_position_y'] ?? 68);
         $qrX = self::percentage($config['qr_position_x'] ?? 50);
-        $qrY = self::percentage($config['qr_position_y'] ?? 82);
+        $qrY = self::percentage($config['qr_position_y'] ?? 84);
         $includeQr = filter_var($config['include_qr'] ?? true, FILTER_VALIDATE_BOOLEAN);
 
         $display = self::eventDisplay($event);
         $title = e($display['page_title']);
-        $eyebrow = e($display['eyebrow']);
-        $subtitle = e($display['subtitle']);
-        $mainTitle = self::mainTitleHtml($display['title_lines'], $accent);
-        $date = $event?->event_date ? e($event->event_date->format('d F Y')) : 'Tanggal acara';
-        $time = $event?->event_time ? e($event->event_time->format('H:i')) . ' WIB' : 'Waktu acara';
-        $venue = e($event?->venue_name ?? 'Lokasi acara');
-
-        $qrHtml = $includeQr ? self::qrBlock($qrX, $qrY, $accent) : '';
         $fontImport = $font['import'] ?? '';
+        $customFields = array_merge($config, [
+            'design_preset' => $presetKey,
+            'font' => $fontKey,
+            'accent_color' => $accent,
+            'text_color' => $textColor,
+            'guest_name_position' => ['x' => $nameX, 'y' => $nameY],
+            'qr_position' => ['x' => $qrX, 'y' => $qrY],
+        ]);
+
+        $card = view('invitation-templates.partials.card', [
+            'event' => $event,
+            'customFields' => $customFields,
+            'guestName' => '[[GUEST_NAME]]',
+            'qrHtml' => '<div class="wb-card-qr-placeholder">••<br>••<br>••</div>',
+            'includeQr' => $includeQr,
+        ])->render();
 
         return <<<HTML
 <!DOCTYPE html>
@@ -85,123 +92,10 @@ class SimpleTemplateBuilder
         {$fontImport}
         * { box-sizing: border-box; }
         body { margin: 0; background: #f5f1eb; font-family: {$font['family']}; }
-        .invite-canvas {
-            position: relative;
-            width: min(100%, 430px);
-            min-height: 760px;
-            margin: 0 auto;
-            overflow: hidden;
-            color: {$textColor};
-            {$preset['background']}
-        }
-        .invite-canvas:before {
-            content: "";
-            position: absolute;
-            inset: 18px;
-            border: 1px solid {$accent};
-            opacity: .55;
-            pointer-events: none;
-        }
-        .invite-content {
-            position: relative;
-            z-index: 1;
-            min-height: 760px;
-            padding: 64px 38px 42px;
-            text-align: center;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-        .eyebrow {
-            font-family: Arial, sans-serif;
-            font-size: 11px;
-            letter-spacing: 3px;
-            text-transform: uppercase;
-            color: {$accent};
-            margin-bottom: 36px;
-            font-weight: 700;
-        }
-        .main-title {
-            font-size: 48px;
-            line-height: 1.08;
-            color: {$preset['heading']};
-            margin: 0;
-            font-weight: 700;
-            max-width: 330px;
-            overflow-wrap: anywhere;
-        }
-        .main-title .line { display: block; }
-        .main-title .amp { display: block; color: {$accent}; font-size: 34px; margin: 12px 0; }
-        .subtitle {
-            margin-top: 18px;
-            font-family: Arial, sans-serif;
-            font-size: 11px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            color: {$accent};
-            font-weight: 700;
-        }
-        .details {
-            margin-top: 38px;
-            font-family: Arial, sans-serif;
-            font-size: 13px;
-            line-height: 1.8;
-            max-width: 280px;
-        }
-        .guest-name {
-            position: absolute;
-            left: {$nameX}%;
-            top: {$nameY}%;
-            transform: translate(-50%, -50%);
-            width: 82%;
-            z-index: 3;
-            text-align: center;
-            color: {$preset['heading']};
-            text-shadow: 0 2px 14px rgba(255, 255, 255, .85);
-        }
-        .guest-name span {
-            display: block;
-            font-family: Arial, sans-serif;
-            font-size: 10px;
-            letter-spacing: 2px;
-            text-transform: uppercase;
-            margin-bottom: 6px;
-            color: {$accent};
-        }
-        .guest-name strong {
-            font-size: 28px;
-            line-height: 1.2;
-        }
-        .qr-slot {
-            position: absolute;
-            left: {$qrX}%;
-            top: {$qrY}%;
-            transform: translate(-50%, -50%);
-            z-index: 4;
-            background: rgba(255, 255, 255, .92);
-            padding: 10px;
-            border-radius: 10px;
-            border: 1px solid rgba(0, 0, 0, .08);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, .12);
-        }
-        .qr-slot svg, .qr-slot img { display: block; width: 96px; height: 96px; }
     </style>
 </head>
 <body>
-    <div class="invite-canvas">
-        <div class="invite-content">
-            <div class="eyebrow">{$eyebrow}</div>
-            <h1 class="main-title">{$mainTitle}</h1>
-            <div class="subtitle">{$subtitle}</div>
-            <div class="details">
-                <strong>{$date}</strong><br>
-                {$time}<br>
-                {$venue}
-            </div>
-        </div>
-        <div class="guest-name"><span>Kepada Yth.</span><strong>[[GUEST_NAME]]</strong></div>
-        {$qrHtml}
-    </div>
+    {$card}
 </body>
 </html>
 HTML;

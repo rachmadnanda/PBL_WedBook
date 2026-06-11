@@ -35,4 +35,10 @@ return [
         ],
     ],
 
+    'whatsapp' => [
+        'url' => env('WHATSAPP_SERVICE_URL', 'http://127.0.0.1:3001'),
+        'timeout' => (int) env('WHATSAPP_SERVICE_TIMEOUT', 120),
+        'path' => env('WHATSAPP_SERVICE_PATH', base_path('../../whatsapp-service')),
+    ],
+
 ];

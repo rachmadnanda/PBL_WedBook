@@ -7,6 +7,7 @@ use App\Models\Guest;
 use App\Models\InvitationTemplate;
 use App\Models\RSVP;
 use App\Services\SimpleTemplateBuilder;
+use App\Services\WhatsAppInvitationService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -76,7 +77,7 @@ class InvitationTemplateController extends Controller
             'text_color' => $validated['text_color'] ?? '#1a1a1a',
             'qr_position' => [
                 'x' => $validated['qr_position_x'] ?? 50,
-                'y' => $validated['qr_position_y'] ?? 82,
+                'y' => $validated['qr_position_y'] ?? 84,
             ],
             'custom_css' => $request->gjs_css,
             'gjs_data' => $request->gjs_components,
@@ -84,7 +85,7 @@ class InvitationTemplateController extends Controller
 
         $guestNamePosition = [
             'x' => $validated['guest_name_position_x'] ?? 50,
-            'y' => $validated['guest_name_position_y'] ?? 62,
+            'y' => $validated['guest_name_position_y'] ?? 68,
         ];
 
         $html = $validated['invitation_type'] === 'web'
@@ -158,7 +159,7 @@ class InvitationTemplateController extends Controller
         $customFields['text_color'] = $validated['text_color'] ?? ($customFields['text_color'] ?? '#1a1a1a');
         $customFields['qr_position'] = [
             'x' => $validated['qr_position_x'] ?? ($customFields['qr_position']['x'] ?? 50),
-            'y' => $validated['qr_position_y'] ?? ($customFields['qr_position']['y'] ?? 82),
+            'y' => $validated['qr_position_y'] ?? ($customFields['qr_position']['y'] ?? 84),
         ];
         
         if ($validated['invitation_type'] === 'web') {
@@ -168,7 +169,7 @@ class InvitationTemplateController extends Controller
 
         $guestNamePosition = [
             'x' => $validated['guest_name_position_x'] ?? 50,
-            'y' => $validated['guest_name_position_y'] ?? 62,
+            'y' => $validated['guest_name_position_y'] ?? 68,
         ];
 
         $templateData = [
@@ -216,7 +217,9 @@ class InvitationTemplateController extends Controller
     {
         if ($event->user_id !== Auth::id()) abort(403);
         $guests = $event->guests;
-        $guest = $event->guests()->first();
+        $guest = $event->guests()
+            ->when(request('guest_id'), fn ($query, $guestId) => $query->where('id', $guestId))
+            ->first() ?? $event->guests()->first();
         
         if (!$guest) {
             return redirect()->route('invitation-templates.index', $event)
@@ -226,7 +229,32 @@ class InvitationTemplateController extends Controller
         return view('invitation-templates.preview', compact('event', 'template', 'guest', 'guests'));
     }
 
-    public function showInvitation($eventSlug, $guestId)
+    public function sendBulkWhatsApp(Event $event, InvitationTemplate $template, WhatsAppInvitationService $whatsApp)
+    {
+        if ($event->user_id !== Auth::id()) abort(403);
+        if ($template->event_id !== $event->id) abort(403);
+
+        $result = $whatsApp->sendBulk($event, $event->guests()->get(), $template);
+        $sentIds = collect($result['sent'] ?? [])->pluck('guest_id')->filter()->all();
+
+        if (!empty($sentIds)) {
+            Guest::whereIn('id', $sentIds)->update([
+                'invitation_sent' => true,
+                'sent_at' => now(),
+            ]);
+        }
+
+        $sentCount = count($result['sent'] ?? []);
+        $failedCount = count($result['failed'] ?? []);
+
+        if (!($result['success'] ?? false)) {
+            return back()->with('error', $result['message'] ?? 'Gagal mengirim undangan WhatsApp.');
+        }
+
+        return back()->with('success', "Pengiriman selesai. Berhasil: {$sentCount}, gagal: {$failedCount}.");
+    }
+
+    public function showInvitation(Request $request, $eventSlug, $guestId)
     {
         $event = Event::where('slug', $eventSlug)->firstOrFail();
         $guest = Guest::findOrFail($guestId);
@@ -235,7 +263,9 @@ class InvitationTemplateController extends Controller
             abort(403);
         }
         
-        $template = $event->activeTemplate() ?? $event->invitationTemplates()->first();
+        $template = $request->filled('template_id')
+            ? $event->invitationTemplates()->whereKey($request->query('template_id'))->first()
+            : ($event->activeTemplate() ?? $event->invitationTemplates()->latest()->first());
         
         if (!$template) {
             abort(404, 'No invitation template found');
@@ -292,8 +322,8 @@ class InvitationTemplateController extends Controller
 
         $pdf = Pdf::loadView('invitation-templates.pdf', compact('event', 'template', 'guest', 'customFields', 'invitationType'));
         
-        // Setup paper size, e.g. A5 for invitation
-        $pdf->setPaper('a5', 'portrait');
+        // 9:16 digital invitation size, aligned with Canva 1080x1920 exports.
+        $pdf->setPaper([0, 0, 306.14, 544.25], 'portrait');
 
         return $pdf->download("Invitation_{$event->title}_{$guest->name}.pdf");
     }

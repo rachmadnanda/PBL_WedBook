@@ -124,7 +124,7 @@
                             </div>
 
                             <div class="mt-auto border-t border-stone-100 pt-4">
-                                <button onclick="openBroadcastModal({{ $template->id }}, '{{ $template->template_name }}')" class="w-full bg-[#7a5d47] hover:bg-[#6a4f3d] text-white font-bold py-2.5 rounded-xl transition shadow-sm text-sm flex items-center justify-center gap-2">
+                                <button onclick='openBroadcastModal({{ $template->id }}, @json($template->template_name))' class="w-full bg-[#7a5d47] hover:bg-[#6a4f3d] text-white font-bold py-2.5 rounded-xl transition shadow-sm text-sm flex items-center justify-center gap-2">
                                     <i class="fab fa-whatsapp text-lg"></i> Kirim ke Tamu
                                 </button>
                             </div>
@@ -156,8 +156,8 @@
                 <h2 class="serif-font text-2xl text-stone-900 font-bold">Kirim Undangan</h2>
                 <p class="text-xs text-stone-500 font-bold mt-1 uppercase tracking-widest" id="modalTemplateName"></p>
             </div>
-            <button onclick="closeModal()" class="w-8 h-8 flex items-center justify-center bg-stone-200 text-stone-600 rounded-full hover:bg-stone-300 transition">
-                <i class="fas fa-times"></i>
+            <button type="button" onclick="closeModal()" aria-label="Tutup modal" class="w-10 h-10 flex items-center justify-center bg-stone-200 text-stone-700 rounded-full hover:bg-stone-300 transition text-2xl leading-none font-bold">
+                &times;
             </button>
         </div>
         
@@ -166,13 +166,19 @@
                 <i class="fas fa-info-circle text-blue-600 mt-0.5"></i>
                 <div class="text-sm text-blue-800">
                     <p class="font-bold mb-1">Cara Pengiriman via WhatsApp</p>
-                    <p>Klik tombol WhatsApp untuk membuka <b>WhatsApp Web</b> atau aplikasi WhatsApp dengan pesan yang sudah diformat otomatis untuk masing-masing tamu.</p>
+                    <p>Klik <b>Kirim WA ke Semua</b> untuk mengirim otomatis lewat service Venom. Tombol WA per tamu tetap bisa dipakai untuk membuka WhatsApp Web manual.</p>
                 </div>
             </div>
 
             <div class="flex justify-between items-end mb-4">
                 <h4 class="font-bold text-stone-900">Daftar Tamu ({{ $event->guests->count() }})</h4>
-                <div class="flex gap-2">
+                <div class="flex flex-wrap justify-end gap-2">
+                    <form id="bulkWaForm" method="POST" action="#">
+                        @csrf
+                        <button type="submit" class="px-4 py-2 bg-green-600 hover:bg-green-700 text-white text-xs font-bold rounded-lg transition shadow-sm">
+                            <i class="fab fa-whatsapp mr-1"></i> Kirim WA ke Semua
+                        </button>
+                    </form>
                     <button onclick="downloadAllPdf()" class="px-4 py-2 bg-stone-100 hover:bg-stone-200 text-stone-700 text-xs font-bold rounded-lg transition border border-stone-200">
                         <i class="fas fa-file-pdf mr-1 text-red-500"></i> Download Semua PDF
                     </button>
@@ -197,7 +203,7 @@
                                 if(str_starts_with($waNumber, '0')) {
                                     $waNumber = '62' . substr($waNumber, 1);
                                 }
-                                $invitationLink = route('invitation.show', [$event->slug, $guest->id]);
+                                $invitationLink = route('invitation.show', [$event->slug, $guest->id, 'template_id' => $template->id]);
                                 $message = "Halo {$guest->name},\n\nKami mengundang Anda untuk hadir di acara {$event->title}.\n\nSilakan lihat detail undangan dan konfirmasi kehadiran (RSVP) Anda melalui tautan berikut:\n{$invitationLink}\n\nTerima kasih!";
                                 $waLink = "https://wa.me/{$waNumber}?text=" . urlencode($message);
                             @endphp
@@ -249,6 +255,7 @@ function openBroadcastModal(templateId, templateName) {
     currentTemplateId = templateId;
     document.getElementById('modalTemplateName').textContent = "Template: " + templateName;
     document.getElementById('broadcastModal').classList.remove('hidden');
+    document.getElementById('bulkWaForm').action = `/events/{{ $event->id }}/templates/${templateId}/send-whatsapp`;
     
     // Update all PDF links with the correct template ID
     document.querySelectorAll('.pdf-btn').forEach(btn => {
@@ -269,6 +276,18 @@ function closeModal() {
     document.getElementById('broadcastModal').classList.add('hidden');
     currentTemplateId = null;
 }
+
+document.getElementById('bulkWaForm').addEventListener('submit', function(e) {
+    if (!currentTemplateId) {
+        e.preventDefault();
+        alert('Pilih template terlebih dahulu.');
+        return;
+    }
+
+    if (!confirm('Kirim undangan WhatsApp ke semua tamu yang punya nomor HP? Pastikan service WhatsApp sudah login.')) {
+        e.preventDefault();
+    }
+});
 
 function downloadAllPdf() {
     if(!currentTemplateId) return;

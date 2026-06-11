@@ -73,8 +73,10 @@
         $qrPosX = $qrPos['x'] ?? 50;
         $qrPosY = $qrPos['y'] ?? 84;
         $heroImage = $template->template_image ? asset('storage/' . $template->template_image) : ($event->cover_image ? asset('storage/' . $event->cover_image) : null);
+        $templateImageSrc = $template->template_image ? asset('storage/' . $template->template_image) : null;
         $eventDate = \Carbon\Carbon::parse($event->event_date)->translatedFormat('d F Y');
         $eventTime = \Carbon\Carbon::parse($event->event_time)->format('H:i') . ' WIB';
+        $cardQrHtml = $template->include_qr_code ? QrCode::size(96)->generate(route('guest.show', $guest->qr_code)) : '';
     @endphp
 
     <style>
@@ -172,10 +174,13 @@
             position: relative;
             min-height: 100vh;
             display: flex;
-            align-items: stretch;
+            flex-direction: column;
+            align-items: center;
             justify-content: center;
+            gap: 14px;
             overflow: hidden;
-            background: linear-gradient(180deg, rgba(57, 73, 82, .7), rgba(0, 0, 0, .94));
+            background: var(--info-bg);
+            padding: 16px 22px;
         }
 
         .phone-bg {
@@ -192,17 +197,41 @@
             background-position: center;
             filter: saturate(.7);
             transform: scale(1.04);
+            display: none;
         }
 
         .phone-hero {
             position: relative;
             z-index: 1;
-            width: 100%;
-            padding: 10vh 34px 40px;
+            width: min(100%, 430px);
             text-align: center;
             display: flex;
             flex-direction: column;
             align-items: center;
+        }
+
+        .cover-card-wrap {
+            position: relative;
+            z-index: 1;
+            width: min(100%, 360px);
+            height: min(calc(100vh - 116px), 640px);
+        }
+
+        .cover-card-wrap > div {
+            width: 100% !important;
+            height: 100% !important;
+            min-height: 0 !important;
+            box-shadow: none !important;
+        }
+
+        .cover-card-wrap .wb-card-content {
+            min-height: 100% !important;
+            padding-top: 56px !important;
+            padding-bottom: 220px !important;
+        }
+
+        .cover-card-wrap .wb-card-bottom {
+            bottom: 42px !important;
         }
 
         .phone-hero .spacer { flex: 1; }
@@ -479,6 +508,22 @@
 
             .cover-phone {
                 width: 100vw;
+                padding: 0 0 14px;
+            }
+
+            .cover-card-wrap {
+                width: min(100%, 430px);
+                height: auto;
+            }
+
+            .cover-card-wrap > div {
+                height: auto !important;
+                min-height: 693px !important;
+            }
+
+            .cover-card-wrap .wb-card-content {
+                min-height: 693px !important;
+                padding-bottom: 238px !important;
             }
 
             .info-grid,
@@ -512,15 +557,18 @@
 
         <div class="cover-phone">
             <div class="phone-bg"></div>
+            <div class="cover-card-wrap">
+                @include('invitation-templates.partials.card', [
+                    'event' => $event,
+                    'template' => $template,
+                    'customFields' => $customFields,
+                    'guestName' => $guest->name,
+                    'qrHtml' => $cardQrHtml,
+                    'includeQr' => $template->include_qr_code,
+                    'templateImageSrc' => $templateImageSrc,
+                ])
+            </div>
             <div class="phone-hero">
-                <p>{{ $eventDisplay['eyebrow'] }}</p>
-                <h1 class="serif">{{ $eventDisplay['page_title'] }}</h1>
-                <p style="margin-top: 14px;">{{ $eventDate }}</p>
-                <div class="spacer"></div>
-                <div class="guest-cover">
-                    <span>To:</span>
-                    <strong>{{ $guest->name }}</strong>
-                </div>
                 <button class="open-btn" type="button" id="openInvitation">
                     <span style="font-size: 22px;">&#9993;</span>
                     Open Invitation
@@ -531,32 +579,18 @@
 
     <main class="main" id="invitationContent">
         <section class="hero">
-            <div class="hero-card reveal">
-                <div class="eyebrow">{{ $eventDisplay['eyebrow'] }}</div>
-                <h1 class="couple serif">
-                    @foreach($eventDisplay['title_lines'] as $line)
-                        <span class="{{ $line === '&' ? 'amp' : '' }}">{{ $line }}</span>
-                    @endforeach
-                </h1>
-                <div class="date">{{ $eventDate }}</div>
+            <div class="hero-card reveal" style="width: min(100%, 430px); padding: 0;">
+                @include('invitation-templates.partials.card', [
+                    'event' => $event,
+                    'template' => $template,
+                    'customFields' => $customFields,
+                    'guestName' => $guest->name,
+                    'qrHtml' => $cardQrHtml,
+                    'includeQr' => $template->include_qr_code,
+                    'templateImageSrc' => $templateImageSrc,
+                ])
             </div>
         </section>
-
-        @if($invitationType === 'image' && $template->template_image)
-            <section class="hero" style="background-image: linear-gradient(180deg, rgba(0,0,0,.2), rgba(0,0,0,.78)), url('{{ asset('storage/' . $template->template_image) }}');">
-                <div class="reveal" style="position: relative; width: min(100%, 430px); min-height: 720px;">
-                    <div style="position: absolute; left: {{ $namePosX }}%; top: {{ $namePosY }}%; transform: translate(-50%, -50%); width: 84%; text-align: center; text-shadow: 0 8px 34px rgba(0,0,0,.85);">
-                        <div style="font-size: 12px; letter-spacing: 2px; text-transform: uppercase; color: var(--accent); font-weight: 900;">Kepada Yth.</div>
-                        <div class="serif" style="font-size: 34px; font-weight: 800;">{{ $guest->name }}</div>
-                    </div>
-                    @if($template->include_qr_code)
-                        <div style="position: absolute; left: {{ $qrPosX }}%; top: {{ $qrPosY }}%; transform: translate(-50%, -50%); background: white; padding: 10px; border-radius: 14px;">
-                            {!! QrCode::size(110)->generate(route('guest.show', $guest->qr_code)) !!}
-                        </div>
-                    @endif
-                </div>
-            </section>
-        @endif
 
         <section class="info-band">
             <div class="info-grid">

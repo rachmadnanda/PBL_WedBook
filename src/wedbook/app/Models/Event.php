@@ -64,7 +64,7 @@ class Event extends Model
     public function activeTemplate()
     {
         try {
-            return $this->invitationTemplates()->first();
+            return $this->invitationTemplates()->latest()->first();
         } catch (\Exception $e) {
             return null;
         }

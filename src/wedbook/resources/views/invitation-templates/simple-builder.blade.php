@@ -146,6 +146,10 @@
                 <span class="w-1 h-4 rounded-full" style="background:var(--brand);"></span>
                 <h3 class="font-bold text-sm" style="color:var(--text-main);">Import Desain Canva</h3>
             </div>
+            <div class="mb-4 rounded-xl p-4 text-sm" style="background:#eff6ff; color:#1e40af; border:1px solid #bfdbfe;">
+                <p class="font-bold mb-1">Ukuran Canva yang disarankan</p>
+                <p>Gunakan desain portrait <b>1080 x 1920 px</b> atau rasio <b>9:16</b>. Export sebagai PNG/JPG kualitas tinggi. Sisakan area aman sekitar 80 px dari tepi untuk nama tamu dan QR agar tidak terpotong di mobile maupun PDF.</p>
+            </div>
             <input type="file" name="template_image" accept="image/*" class="form-input">
             @if($template->template_image ?? false)
             <div class="mt-3 flex items-center gap-3">
@@ -228,7 +232,7 @@
     {{-- ── Kolom Kanan: Pratinjau ─────────────────────── --}}
     <aside class="xl:sticky xl:top-6 h-max">
         <div class="rounded-[2rem] p-3 shadow-2xl" style="background:#1c1917; border:1px solid #292524;">
-            <div style="height:760px; border-radius:1.5rem; overflow:hidden; background:#000; position:relative;">
+            <div style="height:760px; aspect-ratio:9/16; max-width:100%; margin:0 auto; border-radius:1.5rem; overflow:hidden; background:#000; position:relative;">
                 <iframe id="previewFrame" title="Pratinjau Templat"
                         class="w-full h-full border-0"
                         style="background:#000;"></iframe>

@@ -92,11 +92,23 @@
             @php
                 $waNumber = preg_replace('/[^0-9]/', '', $guest->phone ?? '');
                 if (str_starts_with($waNumber, '0')) $waNumber = '62' . substr($waNumber, 1);
-                $invLink  = route('invitation.show', [$event->slug, $guest->id]);
+                $invLink  = route('invitation.show', [$event->slug, $guest->id, 'template_id' => $template->id]);
                 $waMsg    = "Halo {$guest->name},\n\nKami mengundang Anda untuk hadir di acara *{$event->title}*.\n\nSilakan lihat detail undangan dan konfirmasi kehadiran (RSVP) melalui tautan berikut:\n{$invLink}\n\nTerima kasih!";
                 $waLink   = "https://wa.me/{$waNumber}?text=" . urlencode($waMsg);
             @endphp
             <div class="space-y-2">
+                <form action="{{ route('invitation-templates.send-whatsapp', [$event, $template]) }}" method="POST"
+                      onsubmit="return confirm('Kirim undangan WhatsApp ke semua tamu yang punya nomor HP? Pastikan service WhatsApp sudah login.')" class="block">
+                    @csrf
+                    <button type="submit"
+                       class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl font-bold text-sm text-white transition-opacity hover:opacity-90"
+                       style="background:#16a34a;">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M7.5 8.25h9m-9 3.75h6m-8.25 8.25l2.72-2.72a1.5 1.5 0 011.06-.44h7.47A4.5 4.5 0 0021 12.59V7.5A4.5 4.5 0 0016.5 3h-9A4.5 4.5 0 003 7.5v5.09a4.5 4.5 0 004.5 4.5h.25v3.16z"/>
+                        </svg>
+                        Kirim ke Semua Tamu
+                    </button>
+                </form>
                 <a href="{{ $waLink }}" target="_blank"
                    class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl font-bold text-sm text-white transition-opacity hover:opacity-90"
                    style="background:#22c55e;">
@@ -114,6 +126,9 @@
                     Buka Link Undangan
                 </a>
             </div>
+            <p class="text-xs mt-3" style="color:var(--text-hint);">
+                Tombol semua tamu memakai service Venom lokal. Tombol per tamu tetap tersedia sebagai cadangan manual.
+            </p>
             @if(!$guest->phone)
             <p class="text-xs mt-2" style="color:#f59e0b;">
                 ⚠ Tamu ini belum memiliki nomor HP.
@@ -133,7 +148,7 @@
                 <div class="absolute top-0 inset-x-0 h-6 flex justify-center z-10">
                     <div class="w-32 h-5 rounded-b-xl" style="background:#1c1917;"></div>
                 </div>
-                <iframe src="{{ route('invitation.show', [$event->slug, $guest->id]) }}"
+                <iframe src="{{ route('invitation.show', [$event->slug, $guest->id, 'template_id' => $template->id]) }}"
                         frameborder="0"
                         class="w-full rounded-[2.5rem]"
                         style="height:812px; background:white;">

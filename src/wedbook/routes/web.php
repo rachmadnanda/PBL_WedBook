@@ -78,6 +78,7 @@ Route::middleware(['auth'])->group(function () {
             Route::put('/{template}', [InvitationTemplateController::class, 'update'])->name('invitation-templates.update');
             Route::delete('/{template}', [InvitationTemplateController::class, 'destroy'])->name('invitation-templates.destroy');
             Route::get('/{template}/preview', [InvitationTemplateController::class, 'preview'])->name('invitation-templates.preview');
+            Route::post('/{template}/send-whatsapp', [InvitationTemplateController::class, 'sendBulkWhatsApp'])->name('invitation-templates.send-whatsapp');
             Route::get('/{template}/pdf/{guest}', [InvitationTemplateController::class, 'downloadPdf'])->name('invitation-templates.pdf');
             
             // Simple Builder API endpoints
