@@ -36,6 +36,8 @@ Berikut adalah pembagian tugas dalam pengembangan proyek:
 - Penyusunan dokumen SKPL (Spesifikasi Kebutuhan Perangkat Lunak)
 
 ### 4. Rachmad Febriananda
-- Perancangan database
-- Pengembangan sistem Admin dan Scanner
-- Backend development
+- Perancangan dan implementasi Database
+- Pengembangan sistem kelola Admin dan Petugas Scanner
+- Pengembangan sistem Scanner & Admin (integrasi dengan Guest & Event)
+- Pengembangan sistem verifikasi tamu dengan fitur check-in menggunakan QR Code
+- Persetujuan acara oleh Superadmin untuk pengelolaan acara

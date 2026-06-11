@@ -427,8 +427,9 @@
             </div>
         </div>
 
-        <div
-            class="flex overflow-x-auto snap-x snap-mandatory gap-4 sm:gap-6 px-4 sm:px-6 lg:px-8 md:px-12 lg:px-24 pb-8 sm:pb-12 hide-scrollbar">
+        <div id="portfolio-container" class="relative w-full overflow-hidden">
+            <div id="portfolio-track"
+                class="flex gap-4 sm:gap-6 px-4 sm:px-6 lg:px-8 md:px-12 lg:px-24 pb-8 sm:pb-12 transition-transform duration-500 ease-out">
             @php
                 $portfolios = [
                     ['img' => 'photo-1519741497674-611481863552', 'category' => 'Pernikahan', 'title' => 'Daud & Rosa di Latar Ijen', 'color' => 'bg-pink-500'],
@@ -455,6 +456,7 @@
                     </div>
                 </div>
             @endforeach
+            </div>
         </div>
 
         <div class="text-center mt-6 sm:mt-8">
@@ -834,6 +836,35 @@
                     }
                 });
             });
+
+            // Portfolio Slider
+            const portfolioTrack = document.getElementById('portfolio-track');
+            const portfolioContainer = document.getElementById('portfolio-container');
+            if (portfolioTrack && portfolioContainer) {
+                const originalCards = portfolioTrack.innerHTML;
+                portfolioTrack.innerHTML = originalCards + originalCards;
+
+                let scrollAmount = 0;
+                const step = 0.8; // Speed coefficient
+                const speed = 20; // Ms between steps
+                let isHovered = false;
+
+                portfolioContainer.addEventListener('mouseenter', () => isHovered = true);
+                portfolioContainer.addEventListener('mouseleave', () => isHovered = false);
+                portfolioContainer.addEventListener('touchstart', () => isHovered = true);
+                portfolioContainer.addEventListener('touchend', () => isHovered = false);
+
+                setInterval(() => {
+                    if (!isHovered) {
+                        scrollAmount += step;
+                        const halfWidth = portfolioTrack.scrollWidth / 2;
+                        if (scrollAmount >= halfWidth) {
+                            scrollAmount = 0;
+                        }
+                        portfolioTrack.style.transform = `translateX(-${scrollAmount}px)`;
+                    }
+                }, speed);
+            }
 
         });
     </script>
