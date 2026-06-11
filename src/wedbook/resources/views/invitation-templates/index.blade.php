@@ -30,14 +30,36 @@
             'completed' => ['label'=>'Selesai',  'bg'=>'#e0f2fe','color'=>'#075985'],
         ];
         $sm = $statusMap[$event->status] ?? ['label'=>ucfirst($event->status),'bg'=>'#f5f5f4','color'=>'#78716c'];
+
+        $activeTemplate = $event->activeTemplate();
+        $coverImg = null;
+        $presetBackground = null;
+
+        if ($activeTemplate) {
+            if ($activeTemplate->template_image) {
+                $coverImg = asset('storage/' . $activeTemplate->template_image);
+            } else {
+                $customFields = is_array($activeTemplate->custom_fields) 
+                    ? $activeTemplate->custom_fields 
+                    : (json_decode($activeTemplate->custom_fields ?? '[]', true) ?: []);
+                $presetKey = $customFields['design_preset'] ?? 'midnight_elegant';
+                $presets = \App\Services\SimpleTemplateBuilder::getPresets();
+                $theme = $presets['templates'][$presetKey] ?? $presets['templates']['midnight_elegant'];
+                $presetBackground = $theme['background'] ?? null;
+            }
+        }
+
+        if (!$coverImg && !$presetBackground && $event->cover_image) {
+            $coverImg = asset('storage/' . $event->cover_image);
+        }
     @endphp
     <div class="card overflow-hidden card-hover flex flex-col">
 
         {{-- Cover header --}}
         <div class="relative h-36 overflow-hidden flex-shrink-0"
-             style="background:linear-gradient(135deg, var(--brand-light) 0%, var(--brand-border) 100%);">
-            @if($event->cover_image)
-            <img src="{{ asset('storage/' . $event->cover_image) }}"
+             style="{{ $presetBackground ? $presetBackground : 'background:linear-gradient(135deg, var(--brand-light) 0%, var(--brand-border) 100%);' }}">
+            @if($coverImg)
+            <img src="{{ $coverImg }}"
                  class="absolute inset-0 w-full h-full object-cover opacity-60">
             @endif
             <div class="absolute inset-0"

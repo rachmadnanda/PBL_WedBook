@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('rsvps', function (Blueprint $table) {
             $table->bigIncrements('id');
             $table->foreignId('guest_id')->constrained('guests')->onDelete('cascade');
-            $table->enum('attendance_status', ['hadir', 'tidak_hadir', 'ragu']);
+            $table->enum('attendance_status', ['hadir', 'tidak_hadir']);
             $table->integer('total_person')->default(1);
             $table->text('message')->nullable();
             $table->timestamps();

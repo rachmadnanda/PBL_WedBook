@@ -294,7 +294,7 @@ class InvitationTemplateController extends Controller
         }
 
         $validated = $request->validate([
-            'attendance_status' => 'required|in:hadir,tidak_hadir,ragu',
+            'attendance_status' => 'required|in:hadir,tidak_hadir',
             'total_person' => 'required|integer|min:1',
             'message' => 'nullable|string'
         ]);

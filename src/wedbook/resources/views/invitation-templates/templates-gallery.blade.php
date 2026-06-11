@@ -77,7 +77,14 @@
                             @if($invType === 'image' && $template->template_image)
                                 <img src="{{ asset('storage/' . $template->template_image) }}" alt="{{ $template->template_name }}" class="w-full h-full object-cover">
                             @else
-                                <div class="absolute inset-0" style="{{ $theme['background'] }}"></div>
+                                @php
+                                    $bgImg = $template->template_image ? asset('storage/' . $template->template_image) : ($event->cover_image ? asset('storage/' . $event->cover_image) : null);
+                                @endphp
+                                @if($bgImg)
+                                    <img src="{{ $bgImg }}" alt="{{ $template->template_name }}" class="absolute inset-0 w-full h-full object-cover filter brightness-[0.5] saturate-[0.85]">
+                                @else
+                                    <div class="absolute inset-0" style="{{ $theme['background'] }}"></div>
+                                @endif
                                 <div class="absolute inset-0 bg-gradient-to-b from-black/0 via-black/5 to-black/55"></div>
                                 <div class="absolute inset-x-0 top-9 text-center px-5">
                                     <div class="text-[9px] uppercase tracking-[0.24em] font-bold" style="color: {{ $accent }}">{{ $eventDisplay['eyebrow'] }}</div>
