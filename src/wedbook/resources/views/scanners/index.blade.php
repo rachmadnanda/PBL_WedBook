@@ -81,14 +81,10 @@
 
                 {{-- Acara --}}
                 <td>
-                    @if($scanner->eventScanners->count() > 0)
-                        <div class="flex flex-wrap gap-1">
-                            @foreach($scanner->eventScanners as $assignment)
-                            <span class="badge badge-selesai">
-                                {{ $assignment->event->title }}
-                            </span>
-                            @endforeach
-                        </div>
+                    @if($scanner->eventScanners->isNotEmpty())
+                        <span class="badge badge-selesai">
+                            {{ $scanner->eventScanners->first()->event->title }}
+                        </span>
                     @else
                         <span class="text-xs italic" style="color:var(--text-hint);">Belum ditugaskan</span>
                     @endif

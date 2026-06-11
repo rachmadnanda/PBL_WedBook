@@ -65,8 +65,8 @@
             {{-- Acara yang ditugaskan --}}
             <div>
                 <p class="text-[10px] font-bold uppercase tracking-widest mb-3" style="color:var(--text-hint);">Acara yang Ditugaskan</p>
-                @if($scanner->eventScanners->count() > 0)
-                    @foreach($scanner->eventScanners as $assignment)
+                @if($scanner->eventScanners->isNotEmpty())
+                    @php $assignment = $scanner->eventScanners->first(); @endphp
                     <div class="flex items-start gap-3 p-4 rounded-xl" style="background:var(--brand-light); border:1px solid var(--brand-border);">
                         <div class="w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 mt-0.5"
                              style="background:var(--brand);">
@@ -82,7 +82,6 @@
                             </p>
                         </div>
                     </div>
-                    @endforeach
                 @else
                     <div class="flex items-center gap-2.5 p-4 rounded-xl"
                          style="background:var(--warning-bg); border:1px solid #fde68a;">

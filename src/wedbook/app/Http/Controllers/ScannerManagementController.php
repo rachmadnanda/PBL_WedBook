@@ -12,13 +12,18 @@ use Illuminate\Support\Facades\Hash;
 class ScannerManagementController extends Controller
 {
     /**
-     * Display a listing of all scanner users
+     * Display a listing of all scanner users assigned to the admin's events
      */
     public function index()
     {
+        $adminEventIds = Event::where('user_id', Auth::id())->pluck('id');
+
         $scanners = User::where('role', 'scanner')
-            ->with(['eventScanners' => function($query) {
-                $query->with('event');
+            ->whereHas('eventScanners', function($query) use ($adminEventIds) {
+                $query->whereIn('event_id', $adminEventIds);
+            })
+            ->with(['eventScanners' => function($query) use ($adminEventIds) {
+                $query->whereIn('event_id', $adminEventIds)->with('event');
             }])
             ->paginate(15);
 
@@ -30,7 +35,7 @@ class ScannerManagementController extends Controller
      */
     public function create(Request $request)
     {
-        $events = Event::orderByDesc('event_date')->get();
+        $events = Event::where('user_id', Auth::id())->orderByDesc('event_date')->get();
         $preselectedEventId = $request->query('event_id');
 
         return view('scanners.create', compact('events', 'preselectedEventId'));
@@ -41,11 +46,21 @@ class ScannerManagementController extends Controller
      */
     public function store(Request $request)
     {
+        $adminEventIds = Event::where('user_id', Auth::id())->pluck('id');
+
         $validated = $request->validate([
             'name' => 'required|string|min:3|max:255',
             'email' => 'required|email|unique:users,email',
             'password' => 'required|string|min:6|confirmed',
-            'event_id' => 'required|exists:events,id',
+            'event_id' => [
+                'required',
+                'exists:events,id',
+                function ($attribute, $value, $fail) use ($adminEventIds) {
+                    if (!$adminEventIds->contains($value)) {
+                        $fail('Acara yang dipilih tidak valid atau bukan milik Anda.');
+                    }
+                }
+            ],
         ]);
 
         // Create scanner user
@@ -75,7 +90,15 @@ class ScannerManagementController extends Controller
             abort(404);
         }
 
-        $scanner->load(['eventScanners.event', 'scanLogs.guest']);
+        $adminEventIds = Event::where('user_id', Auth::id())->pluck('id');
+        $hasAccess = $scanner->eventScanners()->whereIn('event_id', $adminEventIds)->exists();
+        if (!$hasAccess) {
+            abort(403);
+        }
+
+        $scanner->load(['eventScanners' => function($query) use ($adminEventIds) {
+            $query->whereIn('event_id', $adminEventIds)->with('event');
+        }, 'scanLogs.guest']);
         
         return view('scanners.show', compact('scanner'));
     }
@@ -89,8 +112,14 @@ class ScannerManagementController extends Controller
             abort(404);
         }
 
-        $events = Event::orderByDesc('event_date')->get();
-        $assignedEvent = $scanner->eventScanners()->first();
+        $adminEventIds = Event::where('user_id', Auth::id())->pluck('id');
+        $hasAccess = $scanner->eventScanners()->whereIn('event_id', $adminEventIds)->exists();
+        if (!$hasAccess) {
+            abort(403);
+        }
+
+        $events = Event::where('user_id', Auth::id())->orderByDesc('event_date')->get();
+        $assignedEvent = $scanner->eventScanners()->whereIn('event_id', $adminEventIds)->first();
 
         return view('scanners.edit', compact('scanner', 'events', 'assignedEvent'));
     }
@@ -104,11 +133,25 @@ class ScannerManagementController extends Controller
             abort(404);
         }
 
+        $adminEventIds = Event::where('user_id', Auth::id())->pluck('id');
+        $hasAccess = $scanner->eventScanners()->whereIn('event_id', $adminEventIds)->exists();
+        if (!$hasAccess) {
+            abort(403);
+        }
+
         $validated = $request->validate([
             'name' => 'required|string|min:3|max:255',
             'email' => 'required|email|unique:users,email,' . $scanner->id,
             'password' => 'nullable|string|min:6',
-            'event_id' => 'required|exists:events,id',
+            'event_id' => [
+                'required',
+                'exists:events,id',
+                function ($attribute, $value, $fail) use ($adminEventIds) {
+                    if (!$adminEventIds->contains($value)) {
+                        $fail('Acara yang dipilih tidak valid atau bukan milik Anda.');
+                    }
+                }
+            ],
         ]);
 
         $scanner->update([
@@ -139,6 +182,12 @@ class ScannerManagementController extends Controller
             abort(404);
         }
 
+        $adminEventIds = Event::where('user_id', Auth::id())->pluck('id');
+        $hasAccess = $scanner->eventScanners()->whereIn('event_id', $adminEventIds)->exists();
+        if (!$hasAccess) {
+            abort(403);
+        }
+
         $name = $scanner->name;
 
         // Delete event scanner assignments
@@ -160,8 +209,22 @@ class ScannerManagementController extends Controller
             abort(404);
         }
 
+        $adminEventIds = Event::where('user_id', Auth::id())->pluck('id');
+        $hasAccess = $scanner->eventScanners()->whereIn('event_id', $adminEventIds)->exists();
+        if (!$hasAccess) {
+            abort(403);
+        }
+
         $validated = $request->validate([
-            'event_id' => 'required|exists:events,id',
+            'event_id' => [
+                'required',
+                'exists:events,id',
+                function ($attribute, $value, $fail) use ($adminEventIds) {
+                    if (!$adminEventIds->contains($value)) {
+                        $fail('Acara yang dipilih tidak valid atau bukan milik Anda.');
+                    }
+                }
+            ],
         ]);
 
         EventScanner::updateOrCreate(
