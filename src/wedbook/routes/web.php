@@ -24,6 +24,9 @@ Route::get('/', [LandingController::class, 'index'])->name('landing');
 // Gallery Page
 Route::get('/gallery', [LandingController::class, 'gallery'])->name('gallery');
 
+// Help Page (public)
+Route::view('/help', 'help.index')->name('help.index');
+
 // Redirect ke landing jika user belum login, ke dashboard jika sudah
 Route::redirect('/home', '/dashboard');
 
@@ -33,7 +36,6 @@ Route::middleware(['auth'])->group(function () {
 
     // Settings (profile)
     Route::get('/settings', [ProfileController::class, 'edit'])->name('settings');
-    Route::view('/help', 'help.index')->name('help.index');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
@@ -46,19 +48,7 @@ Route::middleware(['auth'])->group(function () {
         // Guest Import
         Route::get('/guests/import/form', [GuestController::class, 'importForm'])->name('guests.import-form');
         Route::post('/guests/import', [GuestController::class, 'import'])->name('guests.import');
-
-        // Export routes - Guests
-        Route::get('/guests/export/excel', [ExportController::class, 'allGuestsExcel'])->name('export.all-guests-excel');
-        Route::get('/guests/export/excel/{event}', [ExportController::class, 'guestsByEventExcel'])->name('export.guests-by-event-excel');
-
-        // Export routes - Events
-        Route::get('/events/{event}/export/guest-list', [ExportController::class, 'guestListCsv'])->name('export.guest-list');
-        Route::get('/events/{event}/export/guest-list-excel', [ExportController::class, 'guestListExcel'])->name('export.guest-list-excel');
-        Route::get('/events/{event}/export/checkin-report', [ExportController::class, 'checkInReportCsv'])->name('export.checkin-report');
-        Route::get('/events/{event}/export/checkin-report/pdf', [ExportController::class, 'checkInReportPdf'])->name('export.checkin-report-pdf');
-        Route::get('/events/{event}/export/souvenir-report', [ExportController::class, 'souvenirReportCsv'])->name('export.souvenir-report');
-        Route::get('/events/{event}/export/comprehensive', [ExportController::class, 'comprehensiveReportCsv'])->name('export.comprehensive');
-        Route::get('/events/{event}/export/comprehensive/pdf', [ExportController::class, 'comprehensiveReportPdf'])->name('export.comprehensive-pdf');
+        
         Route::get('/reports', [\App\Http\Controllers\ReportController::class, 'index'])->name('reports.index');
 
         // Monitoring dashboard
@@ -100,6 +90,23 @@ Route::middleware(['auth'])->group(function () {
             Route::delete('/{scanner}', [ScannerManagementController::class, 'destroy'])->name('destroy');
             Route::post('/{scanner}/reassign', [ScannerManagementController::class, 'reassign'])->name('reassign');
         });
+    });
+
+    // Export routes accessible to both Admin and Super Admin
+    Route::middleware('role:admin,super_admin')->group(function () {
+        // Export routes - Guests
+        Route::get('/guests/export/excel', [ExportController::class, 'allGuestsExcel'])->name('export.all-guests-excel');
+        Route::get('/guests/export/excel/{event}', [ExportController::class, 'guestsByEventExcel'])->name('export.guests-by-event-excel');
+        Route::get('/guests/export/template', [ExportController::class, 'guestTemplateExcel'])->name('export.guests-template-excel');
+
+        // Export routes - Events
+        Route::get('/events/{event}/export/guest-list', [ExportController::class, 'guestListCsv'])->name('export.guest-list');
+        Route::get('/events/{event}/export/guest-list-excel', [ExportController::class, 'guestListExcel'])->name('export.guest-list-excel');
+        Route::get('/events/{event}/export/checkin-report', [ExportController::class, 'checkInReportCsv'])->name('export.checkin-report');
+        Route::get('/events/{event}/export/checkin-report/pdf', [ExportController::class, 'checkInReportPdf'])->name('export.checkin-report-pdf');
+        Route::get('/events/{event}/export/souvenir-report', [ExportController::class, 'souvenirReportCsv'])->name('export.souvenir-report');
+        Route::get('/events/{event}/export/comprehensive', [ExportController::class, 'comprehensiveReportCsv'])->name('export.comprehensive');
+        Route::get('/events/{event}/export/comprehensive/pdf', [ExportController::class, 'comprehensiveReportPdf'])->name('export.comprehensive-pdf');
     });
 
     // SuperAdmin Interface

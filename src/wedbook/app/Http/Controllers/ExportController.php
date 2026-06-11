@@ -241,4 +241,48 @@ class ExportController extends Controller
             'tamu-' . $event->slug . '-' . now()->format('YmdHis') . '.xlsx'
         );
     }
+
+    /**
+     * Unduh templat Excel kosong untuk impor tamu
+     */
+    public function guestTemplateExcel()
+    {
+        return Excel::download(
+            new \App\Exports\GuestTemplateExport(),
+            'template-impor-tamu.xlsx'
+        );
+    }
+
+    /**
+     * Ekspor laporan check-in ke PDF
+     */
+    public function checkInReportPdf($eventId)
+    {
+        $event = Event::findOrFail($eventId);
+        $this->verifyEventAccess($event);
+        $guests = $event->guests()->where('check_in_status', true)->orderBy('check_in_at', 'desc')->get();
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('reports.pdf.checkin-report', compact('event', 'guests'));
+        return $pdf->download('laporan-kehadiran-' . $event->slug . '-' . now()->format('YmdHis') . '.pdf');
+    }
+
+    /**
+     * Ekspor laporan komprehensif ke PDF
+     */
+    public function comprehensiveReportPdf($eventId)
+    {
+        $event = Event::findOrFail($eventId);
+        $this->verifyEventAccess($event);
+        
+        $guests = $event->guests()->orderBy('name')->get();
+        $totalGuests = $guests->count();
+        $checkedIn = $guests->where('check_in_status', true)->count();
+        $souvenirGiven = $guests->where('souvenir_taken', true)->count();
+        $attendanceRate = $totalGuests > 0 ? round(($checkedIn / $totalGuests) * 100) : 0;
+
+        $pdf = \Barryvdh\DomPDF\Facade\Pdf::loadView('reports.pdf.comprehensive-report', compact(
+            'event', 'guests', 'totalGuests', 'checkedIn', 'souvenirGiven', 'attendanceRate'
+        ));
+        return $pdf->download('laporan-lengkap-' . $event->slug . '-' . now()->format('YmdHis') . '.pdf');
+    }
 }

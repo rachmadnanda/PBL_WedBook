@@ -78,7 +78,7 @@ class ScannerManagementController extends Controller
         ]);
 
         return redirect()->route('scanners.index')
-            ->with('success', "Scanner '{$user->name}' created and assigned to event successfully!");
+            ->with('success', "Pemindai '{$user->name}' berhasil dibuat dan ditugaskan ke acara!");
     }
 
     /**
@@ -170,7 +170,7 @@ class ScannerManagementController extends Controller
         );
 
         return redirect()->route('scanners.show', $scanner)
-            ->with('success', 'Scanner updated successfully!');
+            ->with('success', 'Pemindai berhasil diperbarui!');
     }
 
     /**
@@ -197,7 +197,7 @@ class ScannerManagementController extends Controller
         $scanner->delete();
 
         return redirect()->route('scanners.index')
-            ->with('success', "Scanner '{$name}' has been deleted.");
+            ->with('success', "Pemindai '{$name}' berhasil dihapus.");
     }
 
     /**
@@ -233,6 +233,6 @@ class ScannerManagementController extends Controller
         );
 
         return redirect()->route('scanners.show', $scanner)
-            ->with('success', 'Scanner reassigned to new event successfully!');
+            ->with('success', 'Pemindai berhasil ditugaskan kembali ke acara baru!');
     }
 }

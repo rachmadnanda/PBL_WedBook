@@ -59,7 +59,7 @@ class EventController extends Controller
         Event::create($validated);
 
         return redirect()->route('events.index')
-            ->with('success', 'Event created successfully!');
+            ->with('success', 'Acara berhasil dibuat!');
     }
 
     /**
@@ -117,7 +117,7 @@ class EventController extends Controller
         $event->update($validated);
 
         return redirect()->route('events.index')
-            ->with('success', 'Event updated successfully!');
+            ->with('success', 'Acara berhasil diperbarui!');
     }
 
     /**
@@ -132,6 +132,6 @@ class EventController extends Controller
         $event->delete();
 
         return redirect()->route('events.index')
-            ->with('success', 'Event deleted successfully!');
+            ->with('success', 'Acara berhasil dihapus!');
     }
 }

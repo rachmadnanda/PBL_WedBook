@@ -118,7 +118,7 @@ class InvitationTemplateController extends Controller
 
         InvitationTemplate::create($templateData);
 
-        return redirect()->route('invitation-templates.index', $event->id)->with('success', 'Template berhasil dibuat!');
+        return redirect()->route('invitation-templates.index', $event->id)->with('success', 'Templat berhasil dibuat!');
     }
 
     public function edit(Event $event, InvitationTemplate $template)
@@ -202,7 +202,7 @@ class InvitationTemplateController extends Controller
 
         $template->update($templateData);
 
-        return redirect()->route('invitation-templates.index', $event->id)->with('success', 'Template updated successfully!');
+        return redirect()->route('invitation-templates.index', $event->id)->with('success', 'Templat berhasil diperbarui!');
     }
 
     public function destroy(Event $event, InvitationTemplate $template)
@@ -213,7 +213,7 @@ class InvitationTemplateController extends Controller
             Storage::disk('public')->delete($template->template_image);
         }
         $template->delete();
-        return redirect()->route('invitation-templates.index', $event->id)->with('success', 'Template deleted successfully!');
+        return redirect()->route('invitation-templates.index', $event->id)->with('success', 'Templat berhasil dihapus!');
     }
 
     public function preview(Event $event, InvitationTemplate $template)
@@ -227,7 +227,7 @@ class InvitationTemplateController extends Controller
         
         if (!$guest) {
             return redirect()->route('invitation-templates.index', $event)
-                ->with('error', 'Silakan tambahkan tamu terlebih dahulu untuk melihat preview');
+                ->with('error', 'Silakan tambahkan tamu terlebih dahulu untuk melihat pratinjau');
         }
         
         return view('invitation-templates.preview', compact('event', 'template', 'guest', 'guests'));
@@ -272,7 +272,7 @@ class InvitationTemplateController extends Controller
             : ($event->activeTemplate() ?? $event->invitationTemplates()->latest()->first());
         
         if (!$template) {
-            abort(404, 'No invitation template found');
+            abort(404, 'Templat undangan tidak ditemukan');
         }
         
         $customFields = $this->templateCustomFields($template);

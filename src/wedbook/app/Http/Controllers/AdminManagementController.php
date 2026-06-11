@@ -50,7 +50,7 @@ class AdminManagementController extends Controller
         ]);
 
         return redirect()->route('superadmin.admins.index')
-            ->with('success', "Admin '{$validated['name']}' created successfully!");
+            ->with('success', "Admin '{$validated['name']}' berhasil dibuat!");
     }
 
     /**
@@ -90,7 +90,7 @@ class AdminManagementController extends Controller
         $admin->save();
 
         return redirect()->route('superadmin.admins.index')
-            ->with('success', "Admin '{$admin->name}' updated successfully!");
+            ->with('success', "Admin '{$admin->name}' berhasil diperbarui!");
     }
 
     /**
@@ -106,7 +106,7 @@ class AdminManagementController extends Controller
         $admin->delete();
 
         return redirect()->route('superadmin.admins.index')
-            ->with('success', "Admin '{$adminName}' deleted successfully!");
+            ->with('success', "Admin '{$adminName}' berhasil dihapus!");
     }
 
     /**

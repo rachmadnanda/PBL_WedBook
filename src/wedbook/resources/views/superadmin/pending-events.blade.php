@@ -23,20 +23,36 @@
 @if($pendingEvents->count() > 0)
 <div class="space-y-4">
     @foreach($pendingEvents as $event)
+    @php
+        $titleLower = strtolower($event->title);
+        if ($event->cover_image) {
+            $imgUrl = asset('storage/' . $event->cover_image);
+        } elseif (str_contains($titleLower, 'nikah') || str_contains($titleLower, 'wedding') || str_contains($titleLower, 'kawin')) {
+            $imgUrl = 'https://images.unsplash.com/photo-1519741497674-611481863552?w=500&h=400&fit=crop';
+        } elseif (str_contains($titleLower, 'wisuda') || str_contains($titleLower, 'graduation') || str_contains($titleLower, 'kelulusan')) {
+            $imgUrl = 'https://images.unsplash.com/photo-1533900298318-6b8da08a523e?w=600&h=400&fit=crop';
+        } elseif (str_contains($titleLower, 'ulang') || str_contains($titleLower, 'ultah') || str_contains($titleLower, 'birthday') || str_contains($titleLower, 'sweet')) {
+            $imgUrl = 'https://images.unsplash.com/photo-1530103862676-de8c9debad1d?w=600&h=400&fit=crop';
+        } elseif (str_contains($titleLower, 'seminar') || str_contains($titleLower, 'workshop') || str_contains($titleLower, 'webinar')) {
+            $imgUrl = 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500&h=400&fit=crop';
+        } elseif (str_contains($titleLower, 'rapat') || str_contains($titleLower, 'meeting') || str_contains($titleLower, 'konferensi') || str_contains($titleLower, 'conference')) {
+            $imgUrl = 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&h=400&fit=crop';
+        } else {
+            $imgUrl = 'https://images.unsplash.com/photo-1511578314322-379afb476865?w=600&h=400&fit=crop';
+        }
+    @endphp
     <div class="rounded-2xl overflow-hidden" style="background:var(--card-bg); border:1px solid var(--border);">
         <div class="grid grid-cols-1 lg:grid-cols-4 gap-0">
 
             {{-- Gambar --}}
-            @if($event->cover_image)
             <div class="lg:col-span-1">
-                <img src="{{ asset('storage/' . $event->cover_image) }}"
+                <img src="{{ $imgUrl }}"
                      alt="{{ $event->title }}"
                      class="w-full h-full object-cover min-h-[160px] max-h-[200px]">
             </div>
-            @endif
 
             {{-- Detail --}}
-            <div class="{{ $event->cover_image ? 'lg:col-span-2' : 'lg:col-span-3' }} p-6">
+            <div class="lg:col-span-2 p-6">
                 <div class="flex items-start gap-3 mb-3">
                     <div class="flex-1">
                         <h3 class="font-bold text-base" style="color:var(--text-main);">{{ $event->title }}</h3>

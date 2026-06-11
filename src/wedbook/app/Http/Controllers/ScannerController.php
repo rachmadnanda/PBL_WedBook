@@ -19,7 +19,7 @@ class ScannerController extends Controller
         $assignment = EventScanner::where('user_id', Auth::id())->first();
         
         if (!$assignment) {
-            abort(403, 'You are not assigned to any event');
+            abort(403, 'Anda tidak ditugaskan ke acara apa pun.');
         }
         
         return $assignment->event;
@@ -52,17 +52,24 @@ class ScannerController extends Controller
     {
         $event = $this->getAssignedEvent();
         
-        $guest = Guest::where('qr_code', $request->qr_code)
+        $qrCode = $request->qr_code;
+        if (filter_var($qrCode, FILTER_VALIDATE_URL) || str_contains($qrCode, '/guest/')) {
+            $parts = explode('/guest/', $qrCode);
+            $qrCode = end($parts);
+            $qrCode = explode('?', $qrCode)[0];
+        }
+        
+        $guest = Guest::where('qr_code', $qrCode)
             ->where('event_id', $event->id)
             ->first();
 
         if (!$guest) {
-            return response()->json(['error' => 'Guest tidak ditemukan di event ini'], 404);
+            return response()->json(['error' => 'Tamu tidak ditemukan di acara ini'], 404);
         }
 
         // Prevent double check-in
         if ($guest->check_in_status) {
-            return response()->json(['error' => 'Tamu sudah check-in sebelumnya'], 400);
+            return response()->json(['error' => 'Tamu sudah lapor masuk sebelumnya'], 400);
         }
 
         // Single scan: both check-in and souvenir taken
@@ -83,7 +90,7 @@ class ScannerController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' => "Selamat datang, {$guest->name}! Souvenir diberikan.",
+            'message' => "Selamat datang, {$guest->name}! Suvenir diberikan.",
             'guest' => $guest,
             'category' => $guest->category
         ]);
@@ -101,12 +108,19 @@ class ScannerController extends Controller
     {
         $event = $this->getAssignedEvent();
         
-        $guest = Guest::where('qr_code', $request->qr_code)
+        $qrCode = $request->qr_code;
+        if (filter_var($qrCode, FILTER_VALIDATE_URL) || str_contains($qrCode, '/guest/')) {
+            $parts = explode('/guest/', $qrCode);
+            $qrCode = end($parts);
+            $qrCode = explode('?', $qrCode)[0];
+        }
+        
+        $guest = Guest::where('qr_code', $qrCode)
             ->where('event_id', $event->id)
             ->first();
 
         if (!$guest) {
-            return response()->json(['error' => 'Invalid QR Code'], 404);
+            return response()->json(['error' => 'Kode QR tidak valid'], 404);
         }
 
         return response()->json([

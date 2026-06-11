@@ -69,7 +69,7 @@ class GuestController extends Controller
         Guest::create($validated);
 
         return redirect()->route('guests.index', ['event_id' => $validated['event_id']])
-            ->with('success', 'Guest added successfully!');
+            ->with('success', 'Tamu berhasil ditambahkan!');
     }
 
     /**
@@ -118,7 +118,7 @@ class GuestController extends Controller
         $guest->update($validated);
 
         return redirect()->route('guests.index')
-            ->with('success', 'Guest updated successfully!');
+            ->with('success', 'Tamu berhasil diperbarui!');
     }
 
     /**
@@ -133,7 +133,7 @@ class GuestController extends Controller
         $guest->delete();
 
         return redirect()->route('guests.index')
-            ->with('success', 'Guest deleted successfully!');
+            ->with('success', 'Tamu berhasil dihapus!');
     }
 
     /**
@@ -167,8 +167,8 @@ class GuestController extends Controller
             'check_in_at' => $guest->check_in_status ? null : now(),
         ]);
 
-        $status = $guest->check_in_status ? 'checked in' : 'checked out';
-        return back()->with('success', "Guest {$guest->name} has been {$status}.");
+        $status = $guest->check_in_status ? 'dilaporkan masuk' : 'dilaporkan keluar';
+        return back()->with('success', "Tamu {$guest->name} berhasil {$status}.");
     }
 
     /**
@@ -185,8 +185,8 @@ class GuestController extends Controller
             'souvenir_taken_at' => $guest->souvenir_taken ? null : now(),
         ]);
 
-        $status = $guest->souvenir_taken ? 'taken' : 'returned';
-        return back()->with('success', "Souvenir for {$guest->name} has been marked as {$status}.");
+        $status = $guest->souvenir_taken ? 'diambil' : 'dikembalikan';
+        return back()->with('success', "Suvenir untuk {$guest->name} berhasil ditandai sebagai {$status}.");
     }
 
     /**
@@ -224,11 +224,11 @@ class GuestController extends Controller
 
         if (count($errors) > 0) {
             return redirect()->route('guests.index', ['event_id' => $event->id])
-                ->with('success', "Imported {$successfully} guests successfully!")
+                ->with('success', "Berhasil mengimpor {$successfully} tamu!")
                 ->with('errors', $errors);
         }
 
         return redirect()->route('guests.index', ['event_id' => $event->id])
-            ->with('success', "Successfully imported {$successfully} guests!");
+            ->with('success', "Berhasil mengimpor {$successfully} tamu!");
     }
 }

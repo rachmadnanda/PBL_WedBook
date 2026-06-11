@@ -150,3 +150,38 @@
             </div>
         </div>
     </section>
+
+    @push('scripts')
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const testiTrack = document.getElementById('testi-track');
+            const testiContainer = document.getElementById('testi-container');
+            if (testiTrack && testiContainer) {
+                // Duplicate cards for a seamless infinite loop
+                const originalCards = testiTrack.innerHTML;
+                testiTrack.innerHTML = originalCards + originalCards;
+
+                let scrollAmount = 0;
+                const step = 0.8; // Speed coefficient
+                const speed = 20; // Ms between steps
+                let isHovered = false;
+
+                testiContainer.addEventListener('mouseenter', () => isHovered = true);
+                testiContainer.addEventListener('mouseleave', () => isHovered = false);
+                testiContainer.addEventListener('touchstart', () => isHovered = true);
+                testiContainer.addEventListener('touchend', () => isHovered = false);
+
+                setInterval(() => {
+                    if (!isHovered) {
+                        scrollAmount += step;
+                        const halfWidth = testiTrack.scrollWidth / 2;
+                        if (scrollAmount >= halfWidth) {
+                            scrollAmount = 0;
+                        }
+                        testiTrack.style.transform = `translateX(-${scrollAmount}px)`;
+                    }
+                }, speed);
+            }
+        });
+    </script>
+    @endpush

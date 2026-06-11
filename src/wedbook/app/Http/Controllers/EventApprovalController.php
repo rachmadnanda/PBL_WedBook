@@ -25,7 +25,7 @@ class EventApprovalController extends Controller
         $event->status = 'published';
         $event->save();
 
-        return redirect()->back()->with('success', 'Event approved successfully.');
+        return redirect()->back()->with('success', 'Acara berhasil disetujui.');
     }
 
     /**
@@ -37,6 +37,6 @@ class EventApprovalController extends Controller
         $event->status = 'archived';
         $event->save();
 
-        return redirect()->back()->with('success', 'Event rejected successfully.');
+        return redirect()->back()->with('success', 'Acara berhasil ditolak.');
     }
 }

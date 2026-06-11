@@ -1,7 +1,8 @@
-@extends('layouts.main-layout')
+@extends(auth()->check() ? 'layouts.main-layout' : 'layouts.main')
 
 @section('title', 'Pusat Bantuan')
 
+@if(auth()->check())
 @section('header')
 <div>
     <p class="text-[10px] font-bold text-stone-500 uppercase tracking-widest mb-1">Dukungan Pengguna</p>
@@ -14,9 +15,25 @@
     Kembali ke Dasbor
 </a>
 @endsection
+@endif
 
 @section('content')
-<div class="max-w-6xl mx-auto space-y-6">
+<div class="max-w-6xl mx-auto space-y-6 {{ auth()->check() ? '' : 'py-12 px-4' }}">
+    @if(!auth()->check())
+        <div class="flex items-center justify-between border-b border-stone-200 pb-5 mb-6">
+            <div>
+                <p class="text-[10px] font-bold text-stone-500 uppercase tracking-widest mb-1">Dukungan Pengguna</p>
+                <h2 class="serif-font text-3xl text-[#8b5a2b] font-bold">Pusat Bantuan</h2>
+            </div>
+            <a href="{{ route('landing') }}" class="inline-flex items-center gap-2 px-4 py-2 border border-stone-300 rounded-xl text-sm font-semibold hover:bg-stone-100 text-stone-700 transition">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"/>
+                </svg>
+                Kembali ke Beranda
+            </a>
+        </div>
+    @endif
+
     <section class="rounded-2xl border border-stone-200 bg-white p-6 shadow-sm">
         <div class="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-6 items-center">
             <div>
@@ -32,15 +49,15 @@
             <div class="rounded-2xl bg-[#f8f6f4] border border-stone-200 p-5">
                 <p class="text-xs font-bold uppercase tracking-widest text-stone-500 mb-3">Butuh cepat?</p>
                 <div class="space-y-3 text-sm text-stone-700">
-                    <a href="{{ route('events.index') }}" class="flex items-center justify-between rounded-xl bg-white px-4 py-3 font-bold hover:text-[#8b5a2b]">
+                    <a href="{{ auth()->check() ? route('events.index') : route('login') }}" class="flex items-center justify-between rounded-xl bg-white px-4 py-3 font-bold hover:text-[#8b5a2b]">
                         Kelola acara
                         <span>&rarr;</span>
                     </a>
-                    <a href="{{ route('guests.index') }}" class="flex items-center justify-between rounded-xl bg-white px-4 py-3 font-bold hover:text-[#8b5a2b]">
+                    <a href="{{ auth()->check() ? route('guests.index') : route('login') }}" class="flex items-center justify-between rounded-xl bg-white px-4 py-3 font-bold hover:text-[#8b5a2b]">
                         Tambah tamu
                         <span>&rarr;</span>
                     </a>
-                    <a href="{{ route('invitation-templates.home') }}" class="flex items-center justify-between rounded-xl bg-white px-4 py-3 font-bold hover:text-[#8b5a2b]">
+                    <a href="{{ auth()->check() ? route('invitation-templates.home') : route('login') }}" class="flex items-center justify-between rounded-xl bg-white px-4 py-3 font-bold hover:text-[#8b5a2b]">
                         Buat undangan
                         <span>&rarr;</span>
                     </a>
@@ -109,7 +126,7 @@
             <div class="rounded-2xl border border-[#d6c4a8] bg-[#f5ede0] p-6">
                 <h3 class="font-bold text-stone-900 mb-2">Masih bingung?</h3>
                 <p class="text-sm text-stone-700 leading-6 mb-4">Kalau masalahnya terkait akun, nama admin, email, atau password, buka halaman pengaturan profil.</p>
-                <a href="{{ route('settings') }}" class="btn-brand w-full justify-center">Buka Pengaturan Profil</a>
+                <a href="{{ auth()->check() ? route('settings') : route('login') }}" class="btn-brand w-full justify-center">Buka Pengaturan Profil</a>
             </div>
         </aside>
     </section>
