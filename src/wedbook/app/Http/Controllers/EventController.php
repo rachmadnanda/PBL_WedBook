@@ -106,7 +106,7 @@ class EventController extends Controller
             'venue_address' => 'required|string',
             'google_maps_link' => 'nullable|url',
             'cover_image' => 'nullable|image|mimes:jpeg,png,jpg|max:2048',
-            'status' => 'required|in:draft,published,archived',
+            'status' => 'required|in:draft,published,completed,archived,cancelled',
         ]);
 
         // Handle cover image upload
