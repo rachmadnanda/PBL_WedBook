@@ -17,23 +17,23 @@ class ScannerController extends Controller
     private function getAssignedEvent()
     {
         $assignment = EventScanner::where('user_id', Auth::id())->first();
-        
+
         if (!$assignment) {
             abort(403, 'Anda tidak ditugaskan ke acara apa pun.');
         }
-        
+
         return $assignment->event;
     }
 
     public function index()
     {
         $event = $this->getAssignedEvent();
-        
+
         $totalGuests = $event->guests()->count();
         $checkedIn = $event->guests()->where('check_in_status', true)->count();
         $souvenirGiven = $event->guests()->where('souvenir_taken', true)->count();
         $pending = $totalGuests - $checkedIn;
-        
+
         // Get recent scans from this event
         $recentScans = ScanLog::whereIn('guest_id', $event->guests()->pluck('id'))
             ->where('scanner_id', Auth::id())
@@ -41,7 +41,7 @@ class ScannerController extends Controller
             ->limit(10)
             ->with('guest')
             ->get();
-        
+
         return view('scanner.index', compact('event', 'totalGuests', 'checkedIn', 'souvenirGiven', 'pending', 'recentScans'));
     }
 
@@ -51,14 +51,14 @@ class ScannerController extends Controller
     public function checkIn(Request $request)
     {
         $event = $this->getAssignedEvent();
-        
+
         $qrCode = $request->qr_code;
         if (filter_var($qrCode, FILTER_VALIDATE_URL) || str_contains($qrCode, '/guest/')) {
             $parts = explode('/guest/', $qrCode);
             $qrCode = end($parts);
             $qrCode = explode('?', $qrCode)[0];
         }
-        
+
         $guest = Guest::where('qr_code', $qrCode)
             ->where('event_id', $event->id)
             ->first();
@@ -107,14 +107,14 @@ class ScannerController extends Controller
     public function scan(Request $request)
     {
         $event = $this->getAssignedEvent();
-        
+
         $qrCode = $request->qr_code;
         if (filter_var($qrCode, FILTER_VALIDATE_URL) || str_contains($qrCode, '/guest/')) {
             $parts = explode('/guest/', $qrCode);
             $qrCode = end($parts);
             $qrCode = explode('?', $qrCode)[0];
         }
-        
+
         $guest = Guest::where('qr_code', $qrCode)
             ->where('event_id', $event->id)
             ->first();
