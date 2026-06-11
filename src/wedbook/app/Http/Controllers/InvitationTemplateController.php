@@ -124,6 +124,7 @@ class InvitationTemplateController extends Controller
     public function edit(Event $event, InvitationTemplate $template)
     {
         if ($event->user_id !== Auth::id()) abort(403);
+        if ($template->event_id !== $event->id) abort(403);
         $edit = true;
         $presets = SimpleTemplateBuilder::getPresets();
         return view('invitation-templates.simple-builder', compact('event', 'template', 'edit', 'presets'));
@@ -132,6 +133,7 @@ class InvitationTemplateController extends Controller
     public function update(Request $request, Event $event, InvitationTemplate $template)
     {
         if ($event->user_id !== Auth::id()) abort(403);
+        if ($template->event_id !== $event->id) abort(403);
         
         $validated = $request->validate([
             'template_name' => 'required|string|max:255',
@@ -206,6 +208,7 @@ class InvitationTemplateController extends Controller
     public function destroy(Event $event, InvitationTemplate $template)
     {
         if ($event->user_id !== Auth::id()) abort(403);
+        if ($template->event_id !== $event->id) abort(403);
         if ($template->template_image) {
             Storage::disk('public')->delete($template->template_image);
         }
@@ -216,6 +219,7 @@ class InvitationTemplateController extends Controller
     public function preview(Event $event, InvitationTemplate $template)
     {
         if ($event->user_id !== Auth::id()) abort(403);
+        if ($template->event_id !== $event->id) abort(403);
         $guests = $event->guests;
         $guest = $event->guests()
             ->when(request('guest_id'), fn ($query, $guestId) => $query->where('id', $guestId))
@@ -315,6 +319,7 @@ class InvitationTemplateController extends Controller
     public function downloadPdf(Event $event, InvitationTemplate $template, Guest $guest)
     {
         if ($event->user_id !== Auth::id()) abort(403);
+        if ($template->event_id !== $event->id) abort(403);
         if ($guest->event_id !== $event->id) abort(403);
 
         $customFields = $this->templateCustomFields($template);

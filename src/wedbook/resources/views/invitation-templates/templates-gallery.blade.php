@@ -203,7 +203,7 @@
                                 if(str_starts_with($waNumber, '0')) {
                                     $waNumber = '62' . substr($waNumber, 1);
                                 }
-                                $invitationLink = route('invitation.show', [$event->slug, $guest->id, 'template_id' => $template->id]);
+                                $invitationLink = route('invitation.show', [$event->slug, $guest->id]) . '?template_id=__TEMPLATE_ID__';
                                 $message = "Halo {$guest->name},\n\nKami mengundang Anda untuk hadir di acara {$event->title}.\n\nSilakan lihat detail undangan dan konfirmasi kehadiran (RSVP) Anda melalui tautan berikut:\n{$invitationLink}\n\nTerima kasih!";
                                 $waLink = "https://wa.me/{$waNumber}?text=" . urlencode($message);
                             @endphp
@@ -225,7 +225,7 @@
                                 </td>
                                 <td class="px-4 py-3 text-right">
                                     <div class="flex justify-end gap-2">
-                                        <a href="#" class="wa-btn px-3 py-1.5 bg-green-500 hover:bg-green-600 text-white rounded-lg text-xs font-bold transition shadow-sm flex items-center gap-1" data-link="{{ $waLink }}">
+                                        <a href="#" class="wa-btn px-3 py-1.5 bg-green-500 hover:bg-green-600 text-white rounded-lg text-xs font-bold transition shadow-sm flex items-center gap-1" data-link-template="{{ $waLink }}">
                                             <i class="fab fa-whatsapp"></i> WA
                                         </a>
                                         <a href="#" class="pdf-btn px-3 py-1.5 bg-white hover:bg-stone-50 border border-stone-200 text-stone-700 rounded-lg text-xs font-bold transition shadow-sm flex items-center gap-1" data-guest-id="{{ $guest->id }}">
@@ -267,7 +267,8 @@ function openBroadcastModal(templateId, templateName) {
     document.querySelectorAll('.wa-btn').forEach(btn => {
         btn.onclick = function(e) {
             e.preventDefault();
-            window.open(this.getAttribute('data-link'), '_blank');
+            const link = this.getAttribute('data-link-template').replace('__TEMPLATE_ID__', templateId);
+            window.open(link, '_blank');
         };
     });
 }

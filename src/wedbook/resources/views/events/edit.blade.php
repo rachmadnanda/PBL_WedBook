@@ -34,18 +34,6 @@
                 </div>
 
                 <div>
-                    <label class="form-label">Status <span style="color:#ef4444;">*</span></label>
-                    <select name="status" class="form-select">
-                        <option value="draft"      {{ $event->status == 'draft'      ? 'selected' : '' }}>Draf</option>
-                        <option value="published"  {{ $event->status == 'published'  ? 'selected' : '' }}>Aktif</option>
-                        <option value="completed"  {{ $event->status == 'completed'  ? 'selected' : '' }}>Selesai</option>
-                        <option value="archived"   {{ $event->status == 'archived'   ? 'selected' : '' }}>Diarsipkan</option>
-                        <option value="cancelled"  {{ $event->status == 'cancelled'  ? 'selected' : '' }}>Dibatalkan</option>
-                    </select>
-                    @error('status')<p class="text-xs mt-1.5" style="color:#ef4444;">{{ $message }}</p>@enderror
-                </div>
-
-                <div>
                     <label class="form-label">Tanggal Acara <span style="color:#ef4444;">*</span></label>
                     <input type="date" name="event_date" class="form-input"
                            value="{{ old('event_date', $event->event_date->format('Y-m-d')) }}" required>

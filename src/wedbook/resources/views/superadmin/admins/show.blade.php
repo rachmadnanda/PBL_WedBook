@@ -17,7 +17,7 @@
     <aside class="w-64 bg-[#f8f6f4] h-full flex flex-col shadow-[4px_0_24px_rgba(0,0,0,0.02)] z-20 flex-shrink-0">
         <div class="p-8 pb-4">
             <h1 class="serif-font text-2xl text-[#8b7355] mb-1">Evently</h1>
-            <p class="text-[10px] text-stone-500 font-bold uppercase tracking-widest">SuperAdmin</p>
+            <p class="text-[10px] text-stone-500 font-bold uppercase tracking-widest">Admin Utama</p>
         </div>
 
         <nav class="flex-1 px-4 pt-6 space-y-1">
@@ -31,7 +31,11 @@
             </a>
             <a href="{{ route('superadmin.admins.index') }}" class="flex items-center gap-3 px-4 py-3 bg-white rounded-xl shadow-sm text-[#7a5d47] font-bold">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
-                Kelola Admin
+                Kelola Pengelola
+            </a>
+            <a href="{{ route('laporan.index') }}" class="flex items-center gap-3 px-4 py-3 text-stone-600 hover:bg-stone-200/50 rounded-xl transition-colors">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg>
+                Laporan
             </a>
         </nav>
 
@@ -55,7 +59,7 @@
             <div class="flex items-center gap-4">
                 <div class="text-right">
                     <p class="text-sm font-bold text-stone-900">{{ Auth::user()->name }}</p>
-                    <p class="text-[10px] font-bold text-stone-500 uppercase tracking-widest">SuperAdmin</p>
+                    <p class="text-[10px] font-bold text-stone-500 uppercase tracking-widest">Admin Utama</p>
                 </div>
                 <img src="https://ui-avatars.com/api/?name={{ urlencode(Auth::user()->name) }}&background=1c1917&color=fff" alt="Profile" class="w-10 h-10 rounded-full border border-stone-200">
             </div>
