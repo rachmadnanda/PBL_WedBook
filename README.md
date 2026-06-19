@@ -4,7 +4,8 @@ Website project untuk kebutuhan PBL (Project Based Learning).
 
 ## Nama Kelompok
 
-Kelompok **PBL WedBook**
+Kelompok **PBL Evently**
+Sistem manajemen tamu digital berbasis web yang dilengkapi dengan check-in kode QR, pelacakan suvenir secara real-time, dan undangan WhatsApp otomatis.
 
 ## Anggota Kelompok
 
@@ -18,26 +19,25 @@ Kelompok **PBL WedBook**
 Berikut adalah pembagian tugas dalam pengembangan proyek:
 
 ### 1. Achmad Daud Roichan
-- Perancangan database
-- Pengembangan sistem
-- Implementasi hak akses Superadmin
-- Pengelolaan template undangan
-- Pengembangan fitur event terintegrasi
+- Pengembangan Infrastruktur Backend & Akses: Merancang arsitektur dan membangun fondasi sistem backend, termasuk implementasi Role-Based Access Control (RBAC) tingkat Superadmin.
+- Integrasi Modul & Template: Mengembangkan core logic untuk modul pengelolaan template undangan dinamis dan fitur event terintegrasi.
+- Automasi Notifikasi (WA Blast): Mengimplementasikan algoritma distribusi pesan otomatis (WhatsApp Blast) menggunakan library Puppeteer Venom untuk mengirimkan undangan dan notifikasi kepada tamu secara massal.
+- Optimasi Alur Sistem: Menyusun endpoint API untuk sinkronisasi data antar entitas (Event, Guest, dan Scanner) guna memastikan sistem berjalan tanpa hambatan.
 
 ### 2. Mochamad Reza Firdaus
-- Redesign landing page
-- Pengembangan tampilan Admin Scanner
-- Pengembangan tampilan Superadmin dengan tema klasik
+- UI/UX Redesign: Melakukan refactoring dan merancang ulang (redesign) antarmuka Landing Page untuk meningkatkan interaktivitas dan User Experience (UX).
+- Pengembangan Antarmuka Modul (Admin & Scanner): Mengimplementasikan desain responsif pada halaman Petugas Scanner dan mengintegrasikan data dari API ke komponen frontend.
+- Theming & Styling Superadmin: Membangun User Interface (UI) untuk dashboard Superadmin dengan menerapkan pendekatan desain bertema klasik (Classic Theme) yang elegan dan intuitif.
+- Penyusunan Dokumentasi: Berkontribusi dalam penyusunan laporan akhir, manual penggunaan aplikasi, dan dokumentasi aset visual.
 
 ### 3. Nur Alfiyanti
-- Desain halaman login
-- Desain dashboard admin
-- Desain landing page dengan tema modern
-- Penyusunan dokumen SKPL (Spesifikasi Kebutuhan Perangkat Lunak)
+- System Analysis & Requirements: Melakukan analisis kebutuhan sistem dan bertanggung jawab penuh dalam penyusunan dokumen Spesifikasi Kebutuhan Perangkat Lunak (SKPL) yang komprehensif.
+- Perancangan UI/UX (Modern Theme): Merancang wireframe, mockup, dan mengembangkan antarmuka Landing Page yang mengusung tema desain modern dan minimalis.
+- Pengembangan Halaman Autentikasi & Dashboard: Membangun antarmuka halaman Login yang aman serta mengembangkan struktur layout Dashboard Admin yang ergonomis.
+- Integrasi Komponen Navigasi: Merancang dan mengimplementasikan komponen visual untuk fitur navigasi (sidebar) pada panel Admin (meliputi menu Event, Tamu, dan Template Undangan).
 
 ### 4. Rachmad Febriananda
-- Perancangan dan implementasi Database
-- Pengembangan sistem kelola Admin dan Petugas Scanner
-- Pengembangan sistem Scanner & Admin (integrasi dengan Guest & Event)
-- Pengembangan sistem verifikasi tamu dengan fitur check-in menggunakan QR Code
-- Persetujuan acara oleh Superadmin untuk pengelolaan acara
+- Database & Workflow Architecture: Merancang skema relasi, melakukan migrasi database PostgreSQL, serta merumuskan alur kerja aplikasi (Application Workflow) secara end-to-end.
+- Pengembangan Sistem Smart Check-in: Merancang algoritma generator dan verifikasi token QR Code untuk modul pemindaian tamu (Scanner) yang terintegrasi secara real-time dengan basis data.
+- Manajemen Entitas & Sidebar Fitur: Mengembangkan backend logic (CRUD) untuk manajemen event, direktori tamu, serta konfigurasi template undangan pada menu panel Admin.
+- Pengembangan Modul Superadmin: Membangun fungsionalitas tingkat tinggi, termasuk sistem persetujuan (Approval System) pengelolaan acara, serta fitur untuk menambah dan mengelola hak akses Admin dan Petugas Scanner.
