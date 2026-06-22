@@ -104,7 +104,7 @@
                 gratis.
             </p>
             <div class="flex flex-col sm:flex-row gap-4 justify-center">
-                <a href="https://wa.me/6287872420425?text=Halo%20Evently,%20saya%20ingin%20konsultasi%20acara"
+                <a href="https://wa.me/000000000000?text=Halo%20Evently,%20saya%20ingin%20konsultasi%20acara"
                     target="_blank"
                     class="inline-flex items-center justify-center px-8 py-4 bg-[#8b7355] hover:bg-[#9a836a] text-white rounded-xl font-medium text-sm transition-all duration-300 active:scale-95">
                     Hubungi Kami Sekarang

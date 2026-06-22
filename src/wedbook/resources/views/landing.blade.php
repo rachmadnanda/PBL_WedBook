@@ -527,7 +527,7 @@
                         @endforeach
                     </ul>
                     {{-- Arahkan ke register, bukan /order/basic yang belum ada --}}
-                    <a href="https://wa.me/6287872420425?text=Halo%20Evently%2C%20saya%20tertarik%20dengan%20Paket%20Pemula."
+                    <a href="https://wa.me/000000000000?text=Halo%20Evently%2C%20saya%20tertarik%20dengan%20Paket%20Pemula."
                         target="_blank"
                         class="block text-center w-full px-6 py-3 border border-stone-300 text-stone-700 rounded-xl font-medium text-sm hover:bg-stone-50 hover:border-stone-400 transition-all duration-200 active:scale-95">
                         Mulai dengan Paket Ini
@@ -572,7 +572,7 @@
                             </li>
                         @endforeach
                     </ul>
-                    <a href="https://wa.me/6287872420425?text=Halo%20Evently%2C%20saya%20tertarik%20dengan%20Paket%20Profesional."
+                    <a href="https://wa.me/000000000000?text=Halo%20Evently%2C%20saya%20tertarik%20dengan%20Paket%20Profesional."
                         target="_blank"
                         class="block text-center w-full px-6 py-3 text-white rounded-xl font-medium text-sm transition-all duration-200 active:scale-95 hover:opacity-90"
                         style="background:#8b5a2b;">
@@ -611,7 +611,7 @@
                         @endforeach
                     </ul>
                     {{-- Paket Korporat langsung ke WhatsApp karena perlu negosiasi --}}
-                    <a href="https://wa.me/6287872420425?text=Halo%20Evently%2C%20saya%20tertarik%20dengan%20Paket%20Korporat."
+                    <a href="https://wa.me/000000000000?text=Halo%20Evently%2C%20saya%20tertarik%20dengan%20Paket%20Korporat."
                         target="_blank"
                         class="block text-center w-full px-6 py-3 border border-stone-300 text-stone-700 rounded-xl font-medium text-sm hover:bg-stone-50 hover:border-stone-400 transition-all duration-200 active:scale-95">
                         Diskusikan Kebutuhan Anda
